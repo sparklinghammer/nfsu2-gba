@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le monde : secteurs et piste — NFSU2 GBA</title><link rel="stylesheet" href="../style.css"></head>
+<body><a class="skip" href="#contenu">Aller au contenu</a><div class="layout">
+<!-- wiki:nav -->
+<script src="../media.js"></script>
+<div class="langbar" role="navigation" aria-label="Langue"><a href="../engine-world.html" hreflang="en" lang="en" onclick="this.href=this.href.split('#')[0]+location.hash">English</a> · <strong aria-current="true" lang="fr">Français</strong></div>
+<nav class="side" aria-label="Navigation du wiki">
+<a class="brand" href="index.html">NFSU2 GBA — wiki du moteur</a>
+<h2>Wiki</h2><ul>
+<li><a href="index.html"><span>Accueil</span><span class="st st-redige">rédigé</span></a></li>
+</ul>
+<h2>Moteur</h2><ul>
+<li><a href="engine-overview.html"><span>Vue d&#x27;ensemble et mémoire</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-states.html"><span>États et écrans</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-world.html" aria-current="page"><span>Le monde : secteurs et piste</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-entities.html"><span>Entités</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-cars.html"><span>Voitures : état et habillage</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-physics.html"><span>Physique des voitures</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-opponents.html"><span>Adversaires et trafic</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-rendering.html"><span>Rendu</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-hud.html"><span>HUD et affichage de course</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-audio.html"><span>Pilote audio</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-link.html"><span>Jeu en lien</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-career.html"><span>Carrière, profil et sauvegarde</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-front-end.html"><span>Front end, titre et générique</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-libraries.html"><span>Bibliothèques</span><span class="st st-redige">rédigé</span></a></li>
+</ul>
+<h2>Assets</h2><ul>
+<li><a href="assets-models.html"><span>Modèles et textures</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-tracks.html"><span>Circuits et cartes</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-pictures.html"><span>Images et écrans</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-text.html"><span>Polices et texte</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-audio.html"><span>Musiques et effets</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-animations.html"><span>Animations et film-titre</span><span class="st st-redige">rédigé</span></a></li>
+</ul>
+<h2>Décompilation</h2><ul>
+<li><a href="rebuild-and-modify.html"><span>Reconstruire et modifier</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="hidden-content.html"><span>Contenu caché et version augmentée</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="progress.html"><span>Progression</span><span class="st st-genere">généré</span></a></li>
+</ul>
+</nav>
+<!-- /wiki:nav -->
+<main id="contenu">
+<div class="eyebrow">MOTEUR · LE MONDE</div>
+<h1>Le monde : secteurs, portails et piste</h1>
+<p class="intro">Il n'y a pas de modèle de piste. Une scène est un ensemble de <strong>secteurs</strong>, convexes sauf 27 sur 1 572, reliés par des arêtes <strong>portails</strong> : la route est le sol d'un secteur, un immeuble est un mur posé sur une arête, un plafond peut couvrir le ciel. Le code qui marche sur ce monde (hauteur du sol, murs, chemin, plateformes) est écrit en C.</p>
+
+<h2 id="scenes">Scènes et pistes</h2>
+<ul>
+<li><strong>Cinq scènes</strong> dans une table à <code>rom:0x786A58</code> ; chacune porte ses secteurs, arêtes, pages de sol et de mur, et le répertoire d'images de ses écrans.</li>
+<li><strong>32 pistes</strong> dans une table à <code>rom:0x786618</code> ; <code>+0x08</code> est l'image de la carte de la piste. Portes, placements et itinéraires sont décodés pour les 32. <span class="ev ev-read">lu</span></li>
+<li>Les <strong>placements</strong> : le type 40 est un décor (<code>+0x36</code> un numéro de maillage compté à partir de 1, <code>+0x2C</code> un cap de 64 unités au tour, <code>+0x78</code> le secteur) ; les types 42 et 45 sont des points d'apparition du trafic.</li>
+<li>Le <strong>trafic</strong> : sept genres de véhicules appariés aux assets 744–750 par une table à <code>rom:0x78C210</code> ; niveaux de trafic à <code>rom:0x78C190</code>.</li>
+<li>La course d'attraction de l'écran-titre roule sur la piste 21, Stadium.</li>
+</ul>
+<div class="shots">
+<figure class="wide"><a href="../../assets/native/maps/previews/scene2_complete_overview.png"><img src="../../assets/native/maps/previews/scene2_complete_overview.png" alt="Vue d'ensemble de la scène 2 et de ses décors"></a><figcaption>Scène 2, carte complète avec décors. <span class="ev ev-recon">rendu de présentation</span> (vue et lumière choisies)</figcaption></figure>
+<figure><a href="../../assets/native/track/scene2_sectors.png"><img src="../../assets/native/track/scene2_sectors.png" alt="Plan des secteurs de la scène 2"></a><figcaption>Les secteurs de la scène 2, vus de dessus. <span class="ev ev-recon">plan tracé depuis les données</span></figcaption></figure>
+<figure><a href="../../assets/native/track/track_gates.png"><img src="../../assets/native/track/track_gates.png" alt="Portes et itinéraires des pistes"></a><figcaption>Portes et itinéraires des pistes. <span class="ev ev-recon">plan tracé depuis les données</span></figcaption></figure>
+</div>
+<p>Toutes les cartes, en GLB et en plans : page <a href="assets-tracks.html">Circuits et cartes</a>.</p>
+
+<h2 id="contexte">Le contexte du monde</h2>
+<figure class="wide"><a href="../screenshots/sectors-and-camera.png"><img src="../screenshots/sectors-and-camera.png" alt="Un circuit vu de haut, avec les secteurs que dessine une image et la caméra"></a><figcaption>Les secteurs que dessine une image, vus de haut, à côté de cette image. Texte en anglais.</figcaption></figure>
+<p>Le contexte du monde (le contexte d'un écran, à <code>0x030000C0</code> pour celui affiché) porte la piste :</p>
+<div class="scroll"><table>
+<tr><th>Décalage</th><th>Enregistrements</th><th>Contenu</th></tr>
+<tr><td><code>+0x10</code></td><td>68 octets</td><td>les points des murs : x, z, le numéro d'une pièce mobile ou aucune (<code>+0x2A</code>), une normale (<code>+0x34</code>), une hauteur (<code>+0x38</code>)</td></tr>
+<tr><td><code>+0x14</code></td><td>48 octets</td><td>les secteurs (nœuds de piste) : premier point et nombre de points</td></tr>
+<tr><td><code>+0x18</code></td><td>32 octets</td><td>les vingt pièces mobiles : ce que chacune ajoute aux hauteurs du sol, du plafond et du mur de son point, et ses drapeaux. La liste est faite en mémoire au chargement ; seule la ville 0 en a une (<a href="#plateformes">plus bas</a>)</td></tr>
+<tr><td><code>+0x1C</code></td><td>20 octets</td><td>les sols (plans) : une normale à <code>+0x0C</code></td></tr>
+<tr><td><code>+0x38</code></td><td>—</td><td>les placements</td></tr>
+<tr><td><code>+0x3C</code></td><td>164 octets</td><td>les entités (voir <a href="engine-entities.html">Entités</a>)</td></tr>
+<tr><td><code>+0x40</code>, <code>+0x44</code></td><td>8 et 24 octets</td><td>le chemin : segments, puis points</td></tr>
+<tr><td><code>+0x48</code></td><td>8 octets</td><td>un état d'animation par image : temps, image, défilement x et y</td></tr>
+<tr><td><code>+0xDA</code></td><td>—</td><td>le nombre de secteurs</td></tr>
+<tr><td><code>+0xFC</code></td><td>48 octets</td><td>64 transformations de sol par trame, distribuées par <code>0x0300553C</code></td></tr>
+</table></div>
+<p>Une unité fait 1,25 cm : 80 au mètre. Les en-têtes <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/include/world.h"><code>world.h</code></a> et <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/include/track.h"><code>track.h</code></a> donnent chaque champ.</p>
+
+<h2 id="sol">La hauteur du sol <span class="ev ev-match">apparié</span></h2>
+<p>Un secteur est un nœud de piste de 48 octets, qu'un autre nœud peut représenter (<code>+0x20</code>, quand son <code>+0x08</code> vaut 0 et que le bit 5 de <code>+0x12</code> est clair). La hauteur du sol en un lieu est le <code>+0x38</code> de son premier point plus le <code>+0x26</code> du nœud (plus le <code>+0x06</code> d'un plan et d'une arête, sur un plan du monde), déplacée le long du plan par</p>
+<pre><code>-(dx · nx + dz · nz) / ny</code></pre>
+<p>où <code>1/ny</code> est lu dans la table à <code>0x0875B738</code>. Le résultat est en 256<sup>es</sup> et peut être pris en un point en avant d'un autre (la recherche de secteur du code IWRAM trouvant son secteur). Une routine que rien n'appelle (<code>Quad_GetNormal</code>) calcule la normale d'un quadrilatère en <em>doubles</em> (flottants logiciels de libgcc), puis la ramène à 4096. La normale d'un secteur vient de trois de ses points (deux triangles moyennés pour quatre), en vecteur unitaire à douze bits de fraction.</p>
+
+<h2 id="murs">Les murs <span class="ev ev-match">apparié</span></h2>
+<p>Les murs d'un secteur sont ses côtés marqués du bit 12. Un objet mobile est testé contre eux dans un rayon carré de 10 000 ; s'il entre dans un mur (sa vitesse contre la normale du mur, au <code>+0x34</code> du point), sa vitesse est passée à <code>Math_PullBack</code> avec 0x80. Une arête rencontrée dans une distance carrée garde la sortie à <code>0x03006508</code> et la profondeur à <code>0x03006510</code>. Le choc d'une voiture contre un mur est décrit sur la page <a href="engine-physics.html#chocs">Physique</a>, le rebond de la caméra sur la page <a href="engine-entities.html#rebond">Entités</a>.</p>
+<p>Le même test existe pour un secteur donné par son numéro plutôt que par un objet (<code>track_queries.c</code>) : sans vitesse il répond 1 au premier mur ; avec une vitesse, chaque mur rencontré la repousse le long de la sortie (<code>0x03006508</code>) de 200 moins la profondeur, en 1/64, sans rebond. Le même fichier donne le nœud dont un secteur lit son sol, la normale de ce sol (celle de son plan, ou celle du nœud), et retire ou remet une entité dans la liste de son secteur.</p>
+<p><strong>Les directions.</strong> Un angle (un tour vaut <code>0x4000</code>) se lit en huitièmes ou en seizièmes de tour, au plus proche ; deux tables (<code>0x0878E66C</code>, 8 × 8, et <code>0x0878E6AC</code>, 16 × 16) tournent cette direction d'une rangée (elles valent (rangée + direction) mod 8 ou 16). Une direction (x, z) se lit aussi en huitièmes par ses seuls signes, et <code>Angle_GetCosSinPair</code> donne cos + sin et cos − sin d'un angle inversé. Ces routines sont cachées dans le remplissage et rien ne les appelle.</p>
+
+<h2 id="chemin">Le chemin <span class="ev ev-match">apparié</span></h2>
+<p>Les segments du chemin (monde <code>+0x40</code>, 8 octets, l'index du premier point à <code>+0x04</code>) et ses points (monde <code>+0x44</code>, 24 octets : x, z, une direction à <code>+0x0A</code>, un quart de tour décalée des caps des voitures). Une voiture garde son segment à <code>+0x72</code> et son point à <code>+0x92</code>. Mesurés à partir d'eux : la direction du chemin en cap ; le décalage de la voiture en travers et sa voie (ce décalage en 256<sup>es</sup>, arrondi, plus 2) ; si elle regarde à plus de 60 degrés du chemin ; si une autre voiture se trouve à moins de <code>0x17F</code> unités sur les deux axes et à environ 36 degrés devant. Une routine que rien n'appelle (<code>Entity_StepAlongPath</code>) ferait avancer une entité d'un point au suivant à sa période (<code>+0x76</code>, en trames) ; les segments au bit 1 la tourneraient aussi le long du chemin.</p>
+<p>Les adversaires et le trafic roulent le long de ce chemin : le point visé, les raccourcis et les voies sont sur <a href="engine-opponents.html#visee">Adversaires et trafic</a>. La même ligne sert à mesurer la distance dans le tour, donc le classement, et à repérer un joueur qui roule à contresens (<code>race_frame.c</code>).</p>
+
+<h2 id="noeuds">Les nœuds et la diffusion d'une valeur <span class="ev ev-match">apparié</span></h2>
+<p>Points à <code>+0x10</code>, nœuds à <code>+0x14</code> : une force divisée par la distance carrée à une entité, plafonnée sous 0x1000, est écrite pour chaque point de chaque nœud. Elle va dans la liste du <code>+0x18</code>, comme si celle-ci avait une ligne par point ; elle n'en a que vingt au plus, et le code écrirait donc hors de sa mémoire. Deux routines d'entité diffusent ainsi une valeur qui monte (<code>Burst_Run</code>, <code>Burst_RunLooping</code>), avec l'événement sonore 7 au départ. Aucune ne tourne dans le jeu : la première attend un objet lancé, et rien n'en lance ; aucune entité n'a le type de la seconde.</p>
+
+<h2 id="plateformes">Plateformes et images animées <span class="ev ev-match">apparié</span></h2>
+<p>Vingt pièces de la ville 0 bougent : 0 à 5 au quartier financier, 6 à 19 à l'hôtel de ville. Quatre fonctions, une par circuit et par sens, lèvent ou baissent un groupe entier et recalculent les sols posés dessus : ce sont les rampes du quartier financier (3,2 m de haut) et de l'hôtel de ville (de 1,6 à 6,4 m). Le sens du circuit décide lesquelles sont levées et quels passages sont ouverts. Quatre images de la piste sont animées à chaque trame (pas d'image et défilement, depuis l'entrée de l'image).</p>
+<p><strong>Sauter une rampe.</strong> À l'hôtel de ville, le tremplin finit à 6,4 m, le vide fait 15,4 m et le bord d'en face arrête une voiture qui passe sous 2,4 m. Dans le modèle, la voiture passe toujours à partir de 38 m/s (137 km/h) et jamais sous 34 m/s (122 km/h). Entre les deux, tout dépend de la façon dont elle touche le bord. Au quartier financier, c'est une marche de 3,2 m vers le bas : toutes les vitesses essayées passent, dès 15 m/s.</p>
+
+<h2 id="carte">La carte tracée <span class="ev ev-match">apparié</span></h2>
+<p>Le jeu contient de quoi tracer la piste en lignes dans un bitmap, mais rien ne l'appelle ; la carte des menus est une image. Ce code trace le contour de chaque nœud à l'échelle 1/40 autour d'un lieu, les côtés montrés selon le bit 12 du <code>+0x0E</code> de leur arête, découpés à 1..239 × 1..159 (<code>track_map.c</code>).</p>
+
+<h2 id="recherche">Trouver le secteur d'une place <span class="ev ev-match">apparié</span></h2>
+<p>Tout ce qui bouge doit savoir dans quel secteur il est. <code>render_search.c</code>, copié en IWRAM, essaie le secteur où l'objet était, puis ses voisins directs, au-delà des côtés sans mur ; si aucun ne contient la place, il ne trouve rien (<code>World_FindNestedSector</code> peut alors regarder deux secteurs plus loin) ; les routines du jeu l'appellent par son numéro. Sols et plafonds sont dessinés par le <a href="engine-rendering.html">rendu</a>.</p>
+
+<p class="source">Sources : sections 2 (« The world's entities », « The ground and the track map », « Walls, the path and traffic », « The track's geometry ») de <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a> ; overview §5 ; <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/specs/NFSU2_MODEL_FORMAT.md">model spec</a>.</p>
+
+<h2 id="fichiers-c">Fichiers C de ce sujet</h2>
+<!-- wiki:auto cfiles -->
+<p><strong>9</strong> fichier(s) C, <strong>7 004</strong> octets, <strong>64</strong> fonctions appariées sur ce sujet <span class="ev ev-match">apparié</span>. Chaque fichier se compile en octets identiques à la cartouche.</p><div class="scroll"><table><thead><tr><th>Fichier</th><th>Plage (bus)</th><th class="n">Octets</th><th class="n">Fonctions</th><th>Sujet</th></tr></thead><tbody><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/track_nodes.c"><code>track_nodes.c</code></a></td><td><code>0x0812D954..0x0812DBA4</code></td><td class="n">592</td><td class="n">3</td><td>a value spread over the track&#x27;s nodes by distance, two entities that spread a rising value</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/track_ground.c"><code>track_ground.c</code></a></td><td><code>0x0812FE80..0x08130434</code></td><td class="n">1 460</td><td class="n">4</td><td>a quad&#x27;s normal in doubles, the ground&#x27;s height, a place pushed off a wall</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/track_map.c"><code>track_map.c</code></a></td><td><code>0x0812FBC0..0x0812FE80</code></td><td class="n">704</td><td class="n">2</td><td>a clipped line, a node&#x27;s outline</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/track_queries.c"><code>track_queries.c</code></a></td><td><code>0x0813316C..0x081333D8</code></td><td class="n">620</td><td class="n">12</td><td>a sector&#x27;s walls with a push, its ground&#x27;s node and normal, an entity out of and into its sector, directions in eighths and sixteenths</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/track_sectors.c"><code>track_sectors.c</code></a></td><td><code>0x08130E38..0x08130F98</code></td><td class="n">352</td><td class="n">2</td><td>an entity copied, the sector that holds a place</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/track_path.c"><code>track_path.c</code></a></td><td><code>0x08107694..0x0810793C</code></td><td class="n">680</td><td class="n">7</td><td>a car against the track&#x27;s path, two nearest-value searches</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/track_platforms.c"><code>track_platforms.c</code></a></td><td><code>0x0810310C..0x0810355C</code></td><td class="n">1 104</td><td class="n">10</td><td>sector floors, platforms, animated pictures</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/track_routines.c"><code>track_routines.c</code></a></td><td><code>0x0812DBA4..0x0812DD9C</code></td><td class="n">504</td><td class="n">20</td><td>fifteen routines answering 1, entities on the ground, turned (one with the view) or outlined</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/track_tables.c"><code>track_tables.c</code></a></td><td><code>0x08100800..0x08100BDC</code></td><td class="n">988</td><td class="n">4</td><td>the edges and floors counted, the edges&#x27; flags and floors&#x27; values copied, the world loaded and given back</td></tr></tbody></table></div>
+<!-- /wiki:auto cfiles -->
+
+<!-- wiki:auto footer -->
+<footer><p>Blocs générés par <code>scripts/build_wiki.py build</code> depuis output/code_map.json (carte du 2026-12-26 02:28 UTC), le journal de décompilation, STATUS.md et les manifestes d'assets. Le texte hors des blocs est rédigé à la main d'après <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a> et les specs ; en cas de désaccord, ces documents font foi.</p><p>Les images, sons et modèles sont extraits de la cartouche et restent locaux (dossiers non versionnés) ; voir <a href="index.html#regenerer">comment les régénérer</a>.</p></footer>
+<!-- /wiki:auto footer -->
+</main></div></body></html>

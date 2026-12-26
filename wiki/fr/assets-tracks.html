@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Circuits et cartes — NFSU2 GBA</title><link rel="stylesheet" href="../style.css"></head>
+<body><a class="skip" href="#contenu">Aller au contenu</a><div class="layout">
+<!-- wiki:nav -->
+<script src="../media.js"></script>
+<div class="langbar" role="navigation" aria-label="Langue"><a href="../assets-tracks.html" hreflang="en" lang="en" onclick="this.href=this.href.split('#')[0]+location.hash">English</a> · <strong aria-current="true" lang="fr">Français</strong></div>
+<nav class="side" aria-label="Navigation du wiki">
+<a class="brand" href="index.html">NFSU2 GBA — wiki du moteur</a>
+<h2>Wiki</h2><ul>
+<li><a href="index.html"><span>Accueil</span><span class="st st-redige">rédigé</span></a></li>
+</ul>
+<h2>Moteur</h2><ul>
+<li><a href="engine-overview.html"><span>Vue d&#x27;ensemble et mémoire</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-states.html"><span>États et écrans</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-world.html"><span>Le monde : secteurs et piste</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-entities.html"><span>Entités</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-cars.html"><span>Voitures : état et habillage</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-physics.html"><span>Physique des voitures</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-opponents.html"><span>Adversaires et trafic</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-rendering.html"><span>Rendu</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-hud.html"><span>HUD et affichage de course</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-audio.html"><span>Pilote audio</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-link.html"><span>Jeu en lien</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-career.html"><span>Carrière, profil et sauvegarde</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-front-end.html"><span>Front end, titre et générique</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-libraries.html"><span>Bibliothèques</span><span class="st st-redige">rédigé</span></a></li>
+</ul>
+<h2>Assets</h2><ul>
+<li><a href="assets-models.html"><span>Modèles et textures</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-tracks.html" aria-current="page"><span>Circuits et cartes</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-pictures.html"><span>Images et écrans</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-text.html"><span>Polices et texte</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-audio.html"><span>Musiques et effets</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-animations.html"><span>Animations et film-titre</span><span class="st st-redige">rédigé</span></a></li>
+</ul>
+<h2>Décompilation</h2><ul>
+<li><a href="rebuild-and-modify.html"><span>Reconstruire et modifier</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="hidden-content.html"><span>Contenu caché et version augmentée</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="progress.html"><span>Progression</span><span class="st st-genere">généré</span></a></li>
+</ul>
+</nav>
+<!-- /wiki:nav -->
+<main id="contenu">
+<div class="eyebrow">ASSETS · CIRCUITS</div>
+<h1>Circuits et cartes</h1>
+<p class="intro">Quatre scènes, une par ville, portent les 32 pistes du jeu ; une cinquième est le monde des menus et du garage. Chaque scène est exportée deux fois en GLB : le circuit seul (sols, plafonds, murs texturés) et la carte complète avec ses décors posés là où les placements de course les mettent. Ces fichiers ont été comparés face par face avec ce que le jeu dessine (<a href="#comparees">voir plus bas</a>). Les rendus ci-dessous sont des <span class="ev ev-recon">rendus de présentation</span> : vue et lumière sont des choix de l'export, pas du jeu.</p>
+<div class="stats">
+<span><b>5</b>scènes</span>
+<span><b>32</b>pistes</span>
+<span><b>10</b>cartes GLB</span>
+<span><b>329</b>placements de décor vérifiés dans leur secteur</span>
+</div>
+
+<h2 id="principe">Comment un circuit est fait</h2>
+<ul>
+<li><strong>Pas de modèle de piste</strong> : une scène est un ensemble de secteurs au sol, presque tous convexes, reliés par des arêtes portails.</li>
+<li><strong>La route est le sol des secteurs</strong> : une page de texture par secteur, tracée par une boucle logicielle.</li>
+<li><strong>Un immeuble est un mur</strong> : une arête qui nomme une page, avec un haut et un bas à chacun de ses deux coins. Un drapeau peut en faire une ouverture malgré la page : les cartes la laissent vide, comme le jeu.</li>
+<li><strong>Des pièces fermées</strong> : au moins 24 secteurs des quatre villes ne communiquent avec rien, dont deux bâtiments en gradins dans la scène 0. Aucune course ne peut les montrer, et on ignore à quoi ils servaient. Les cartes les gardent.</li>
+<li><strong>Seuls les décors sont autre chose</strong> : quelques maillages (monuments) et des sprites plats tournés vers la caméra.</li>
+<li><strong>Échelle</strong> : une unité de modèle vaut une unité brute du monde (mesurée sur deux monuments et une voiture) ; un cap compte 64 unités au tour.</li>
+</ul>
+<h2 id="comparees">Les cartes et le jeu</h2>
+<p><span class="ev ev-emu">observé (émulateur)</span> <code>probe_map_files.py</code> fait dessiner par le jeu chaque sol, chaque plafond et chaque mur avec des images qui disent d'où elles sont lues, puis court sur les trente pistes et compare des images entières. Les 4 685 faces sont celles de la cartouche ; 0,05 % des pixels diffèrent face par face, 0,11 % en course. Ce que la comparaison a appris :</p>
+<ul>
+<li><strong>Une face a un côté.</strong> Un sol se voit d'en haut, un plafond d'en bas, un mur depuis l'intérieur de son secteur, sauf les murs marqués « retournés » ou « deux faces ». Vue du dehors, une rue n'a donc pas de murs.</li>
+<li><strong>Les flèches des virages appartiennent aux pistes</strong> : 246 petits secteurs, dont une course ne montre que les siens. Dans les cartes, un nœud par groupe de pistes (<code>tracks_04_05_arrows</code>).</li>
+<li><strong>Les deux sens d'un circuit n'ont pas les mêmes décors</strong> : une statue change de place de 112 à 896 unités. Les nœuds <code>tracks_12_scenery</code> et semblables se masquent un à un pour retrouver une course.</li>
+<li><strong>Le jeu peint, il ne trie pas</strong> : enseignes et lignes de départ sont peintes par-dessus leur mur ou leur route, même placées derrière. Les cartes les avancent de 4 unités pour qu'un lecteur 3D les montre.</li>
+<li><strong>Le jeu ne regarde qu'à travers les ouvertures</strong> : un immeuble derrière un muret, présent dans la carte, peut manquer à l'écran.</li>
+</ul>
+<p>Restent hors des fichiers : les manèges en mouvement, les images animées, le ciel, et les sprites, que le jeu tourne vers la caméra. Détail : spec des modèles, §8fg.</p>
+
+<p>Le code qui marche sur ce monde est décrit sur la page <a href="engine-world.html">Le monde</a>.</p>
+
+<h2 id="scene0">Scène 0</h2>
+<div class="shots">
+<figure class="wide"><a href="../../assets/native/maps/previews/scene0_complete_overview.png"><img loading="lazy" src="../../assets/native/maps/previews/scene0_complete_overview.png" alt="Scène 0, vue d'ensemble"></a><figcaption>Vue d'ensemble.</figcaption></figure>
+<figure class="wide"><a href="../../assets/native/maps/previews/scene0_complete_detail.png"><img loading="lazy" src="../../assets/native/maps/previews/scene0_complete_detail.png" alt="Scène 0, détail"></a><figcaption>Détail.</figcaption></figure>
+<figure><a href="../../assets/native/track/scene0_map.png"><img loading="lazy" src="../../assets/native/track/scene0_map.png" alt="Scène 0, plan"></a><figcaption>Plan.</figcaption></figure>
+</div>
+<p><a href="../../assets/native/maps/scene0_circuit.glb">circuit seul (GLB)</a> · <a href="../../assets/native/maps/scene0_complete.glb">carte complète (GLB)</a> · plans : <a href="../../assets/native/track/scene0_sectors.png">secteurs</a>, <a href="../../assets/native/track/scene0_floor.png">sols</a>, <a href="../../assets/native/track/scene0_materials.png">matériaux</a>, <a href="../../assets/native/track/scene0_headroom.png">hauteur libre</a>, <a href="../../assets/native/track/scene0_section.png">coupe</a></p>
+
+<h2 id="scene1">Scène 1</h2>
+<div class="shots">
+<figure class="wide"><a href="../../assets/native/maps/previews/scene1_complete_overview.png"><img loading="lazy" src="../../assets/native/maps/previews/scene1_complete_overview.png" alt="Scène 1, vue d'ensemble"></a><figcaption>Vue d'ensemble.</figcaption></figure>
+<figure class="wide"><a href="../../assets/native/maps/previews/scene1_complete_detail.png"><img loading="lazy" src="../../assets/native/maps/previews/scene1_complete_detail.png" alt="Scène 1, détail"></a><figcaption>Détail.</figcaption></figure>
+<figure><a href="../../assets/native/track/scene1_map.png"><img loading="lazy" src="../../assets/native/track/scene1_map.png" alt="Scène 1, plan"></a><figcaption>Plan.</figcaption></figure>
+</div>
+<p><a href="../../assets/native/maps/scene1_circuit.glb">circuit seul (GLB)</a> · <a href="../../assets/native/maps/scene1_complete.glb">carte complète (GLB)</a> · plans : <a href="../../assets/native/track/scene1_sectors.png">secteurs</a>, <a href="../../assets/native/track/scene1_floor.png">sols</a>, <a href="../../assets/native/track/scene1_materials.png">matériaux</a>, <a href="../../assets/native/track/scene1_headroom.png">hauteur libre</a>, <a href="../../assets/native/track/scene1_section.png">coupe</a></p>
+
+<h2 id="scene2">Scène 2</h2>
+<div class="shots">
+<figure class="wide"><a href="../../assets/native/maps/previews/scene2_complete_overview.png"><img loading="lazy" src="../../assets/native/maps/previews/scene2_complete_overview.png" alt="Scène 2, vue d'ensemble"></a><figcaption>Vue d'ensemble.</figcaption></figure>
+<figure class="wide"><a href="../../assets/native/maps/previews/scene2_complete_detail.png"><img loading="lazy" src="../../assets/native/maps/previews/scene2_complete_detail.png" alt="Scène 2, détail"></a><figcaption>Détail.</figcaption></figure>
+<figure><a href="../../assets/native/track/scene2_map.png"><img loading="lazy" src="../../assets/native/track/scene2_map.png" alt="Scène 2, plan"></a><figcaption>Plan.</figcaption></figure>
+</div>
+<p><a href="../../assets/native/maps/scene2_circuit.glb">circuit seul (GLB)</a> · <a href="../../assets/native/maps/scene2_complete.glb">carte complète (GLB)</a> · plans : <a href="../../assets/native/track/scene2_sectors.png">secteurs</a>, <a href="../../assets/native/track/scene2_floor.png">sols</a>, <a href="../../assets/native/track/scene2_materials.png">matériaux</a>, <a href="../../assets/native/track/scene2_headroom.png">hauteur libre</a>, <a href="../../assets/native/track/scene2_section.png">coupe</a>, <a href="../../assets/native/track/scene2_textured.png">texturé</a></p>
+
+<h2 id="scene3">Scène 3</h2>
+<div class="shots">
+<figure class="wide"><a href="../../assets/native/maps/previews/scene3_complete_overview.png"><img loading="lazy" src="../../assets/native/maps/previews/scene3_complete_overview.png" alt="Scène 3, vue d'ensemble"></a><figcaption>Vue d'ensemble.</figcaption></figure>
+<figure class="wide"><a href="../../assets/native/maps/previews/scene3_complete_detail.png"><img loading="lazy" src="../../assets/native/maps/previews/scene3_complete_detail.png" alt="Scène 3, détail"></a><figcaption>Détail.</figcaption></figure>
+<figure><a href="../../assets/native/track/scene3_map.png"><img loading="lazy" src="../../assets/native/track/scene3_map.png" alt="Scène 3, plan"></a><figcaption>Plan.</figcaption></figure>
+</div>
+<p><a href="../../assets/native/maps/scene3_circuit.glb">circuit seul (GLB)</a> · <a href="../../assets/native/maps/scene3_complete.glb">carte complète (GLB)</a> · plans : <a href="../../assets/native/track/scene3_sectors.png">secteurs</a>, <a href="../../assets/native/track/scene3_floor.png">sols</a>, <a href="../../assets/native/track/scene3_materials.png">matériaux</a>, <a href="../../assets/native/track/scene3_headroom.png">hauteur libre</a>, <a href="../../assets/native/track/scene3_section.png">coupe</a></p>
+
+<h2 id="scene4">Scène 4</h2>
+<p>La scène 4 a son propre répertoire de textures (cinq pages) et ne porte aucune piste : c'est le monde des menus et du garage (le répertoire d'images des menus est le sien).</p>
+<div class="shots">
+<figure class="wide"><a href="../../assets/native/maps/previews/scene4_complete_overview.png"><img loading="lazy" src="../../assets/native/maps/previews/scene4_complete_overview.png" alt="Scène 4, vue d'ensemble"></a><figcaption>Vue d'ensemble.</figcaption></figure>
+<figure><a href="../../assets/native/track/scene4_map.png"><img loading="lazy" src="../../assets/native/track/scene4_map.png" alt="Scène 4, plan"></a><figcaption>Plan.</figcaption></figure>
+</div>
+<p><a href="../../assets/native/maps/scene4_circuit.glb">circuit seul (GLB)</a> · <a href="../../assets/native/maps/scene4_complete.glb">carte complète (GLB)</a> · plans : <a href="../../assets/native/track/scene4_sectors.png">secteurs</a>, <a href="../../assets/native/track/scene4_floor.png">sols</a>, <a href="../../assets/native/track/scene4_materials.png">matériaux</a>, <a href="../../assets/native/track/scene4_headroom.png">hauteur libre</a>, <a href="../../assets/native/track/scene4_section.png">coupe</a></p>
+
+<h2 id="pistes">Les 32 pistes</h2>
+<figure class="wide" style="max-width:760px"><a href="../../assets/native/track/track_gates.png"><img loading="lazy" src="../../assets/native/track/track_gates.png" alt="Portes et itinéraires des 32 pistes"></a><figcaption>Portes et itinéraires des pistes. <span class="ev ev-recon">plan tracé depuis les données</span></figcaption></figure>
+<p>Les pistes sont dans une table à <code>rom:0x786618</code> ; portes, placements et itinéraires sont décodés pour les 32. Les images 204 à 219 du répertoire des menus sont les cartes des seize circuits, chacune pour deux pistes (voir <a href="assets-pictures.html#toutes">Images et écrans</a>).</p>
+<h2 id="table-circuits">Les circuits</h2>
+<p>Seize circuits, chacun dans les deux sens : 32 tracés. La longueur est celle de la ligne que suivent les adversaires.</p>
+<!-- wiki:auto table-tracks -->
+<div class="scroll"><table><thead><tr><th>N° (aller, retour)</th><th>Circuit</th><th class="n">Ville</th><th class="n">Tour, aller (m)</th><th class="n">Tour, retour (m)</th><th class="n">Image de la carte</th></tr></thead><tbody><tr><td>1, 2</td><td>Main Street Drag</td><td class="n">0</td><td class="n">1 772</td><td class="n">1 772</td><td class="n">216</td></tr><tr><td>3, 4</td><td>Warehouse Drag</td><td class="n">1</td><td class="n">2 006</td><td class="n">2 034</td><td class="n">217</td></tr><tr><td>5, 6</td><td>Fairground Drag</td><td class="n">2</td><td class="n">1 557</td><td class="n">1 556</td><td class="n">218</td></tr><tr><td>7, 8</td><td>Freeway Drag</td><td class="n">3</td><td class="n">1 706</td><td class="n">1 705</td><td class="n">219</td></tr><tr><td>9, 10</td><td>Old City</td><td class="n">0</td><td class="n">1 846</td><td class="n">1 808</td><td class="n">204</td></tr><tr><td>11, 12</td><td>Financial</td><td class="n">0</td><td class="n">2 489</td><td class="n">2 470</td><td class="n">205</td></tr><tr><td>13, 14</td><td>City Hall</td><td class="n">0</td><td class="n">2 188</td><td class="n">2 205</td><td class="n">206</td></tr><tr><td>15, 16</td><td>Industrial Tour</td><td class="n">1</td><td class="n">1 993</td><td class="n">1 954</td><td class="n">207</td></tr><tr><td>17, 18</td><td>Docks</td><td class="n">1</td><td class="n">2 121</td><td class="n">2 135</td><td class="n">208</td></tr><tr><td>19, 20</td><td>Fairground</td><td class="n">2</td><td class="n">1 794</td><td class="n">1 814</td><td class="n">209</td></tr><tr><td>21, 22</td><td>Stadium</td><td class="n">2</td><td class="n">2 268</td><td class="n">2 276</td><td class="n">210</td></tr><tr><td>23, 24</td><td>Archway</td><td class="n">2</td><td class="n">1 505</td><td class="n">1 558</td><td class="n">211</td></tr><tr><td>25, 26</td><td>Airport</td><td class="n">3</td><td class="n">2 020</td><td class="n">2 024</td><td class="n">212</td></tr><tr><td>27, 28</td><td>Freeway</td><td class="n">3</td><td class="n">2 112</td><td class="n">2 112</td><td class="n">213</td></tr><tr><td>29, 30</td><td>City's Edge</td><td class="n">0</td><td class="n">1 311</td><td class="n">1 316</td><td class="n">214</td></tr><tr><td>31, 32</td><td>Docks Drift</td><td class="n">1</td><td class="n">1 166</td><td class="n">1 158</td><td class="n">215</td></tr></tbody></table></div>
+<!-- /wiki:auto table-tracks -->
+<p>Pour les modifier : <a href="rebuild-and-modify.html#contenu-jeu">Reconstruire et modifier</a>.</p>
+<p class="source">Commandes : <code>scripts/export_maps.py</code>, <code>scripts/extract_track.py</code>, <code>scripts/export_scene_scenery.py</code> (voir <a href="../../assets/README.md">assets/README.md</a>).</p>
+
+<!-- wiki:auto footer -->
+<footer><p>Blocs générés par <code>scripts/build_wiki.py build</code> depuis output/code_map.json (carte du 2026-12-26 02:28 UTC), le journal de décompilation, STATUS.md et les manifestes d'assets. Le texte hors des blocs est rédigé à la main d'après <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a> et les specs ; en cas de désaccord, ces documents font foi.</p><p>Les images, sons et modèles sont extraits de la cartouche et restent locaux (dossiers non versionnés) ; voir <a href="index.html#regenerer">comment les régénérer</a>.</p></footer>
+<!-- /wiki:auto footer -->
+</main></div></body></html>

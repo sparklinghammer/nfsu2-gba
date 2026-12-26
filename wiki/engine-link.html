@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Link play — NFSU2 GBA</title><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#contenu">Skip to content</a><div class="layout">
+<!-- wiki:nav -->
+<script src="media.js"></script>
+<div class="langbar" role="navigation" aria-label="Language"><strong aria-current="true" lang="en">English</strong> · <a href="fr/engine-link.html" hreflang="fr" lang="fr" onclick="this.href=this.href.split('#')[0]+location.hash">Français</a></div>
+<nav class="side" aria-label="Wiki navigation">
+<a class="brand" href="index.html">NFSU2 GBA — engine wiki</a>
+<h2>Wiki</h2><ul>
+<li><a href="index.html"><span>Home</span><span class="st st-redige">written</span></a></li>
+</ul>
+<h2>Engine</h2><ul>
+<li><a href="engine-overview.html"><span>Overview and memory</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-states.html"><span>States and screens</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-world.html"><span>The world: sectors and track</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-entities.html"><span>Entities</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-cars.html"><span>Cars: state and dressing</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-physics.html"><span>Car physics</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-opponents.html"><span>Opponents and traffic</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-rendering.html"><span>Rendering</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-hud.html"><span>HUD and race display</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-audio.html"><span>Sound driver</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-link.html" aria-current="page"><span>Link play</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-career.html"><span>Career, profile and save</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-front-end.html"><span>Front end, title and credits</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-libraries.html"><span>Libraries</span><span class="st st-redige">written</span></a></li>
+</ul>
+<h2>Assets</h2><ul>
+<li><a href="assets-models.html"><span>Models and textures</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-tracks.html"><span>Tracks and maps</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-pictures.html"><span>Pictures and screens</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-text.html"><span>Fonts and text</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-audio.html"><span>Music and effects</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-animations.html"><span>Animations and title film</span><span class="st st-redige">written</span></a></li>
+</ul>
+<h2>Decompilation</h2><ul>
+<li><a href="rebuild-and-modify.html"><span>Rebuild and modify</span><span class="st st-redige">written</span></a></li>
+<li><a href="hidden-content.html"><span>Hidden content and the augmented build</span><span class="st st-redige">written</span></a></li>
+<li><a href="progress.html"><span>Progress</span><span class="st st-genere">generated</span></a></li>
+</ul>
+</nav>
+<!-- /wiki:nav -->
+<main id="contenu">
+<div class="eyebrow">ENGINE · MULTIPLAYER</div>
+<h1>Link play</h1>
+<p class="intro">Multiplayer runs over the link cable in multiplayer mode. Each console has a 16-byte record that the serial driver exchanges every frame; the same record serves the lobby, the choice of race and the race itself. The game's code is matched, and two emulated consoles have played the link.</p>
+
+<h2 id="pilote">The serial driver</h2>
+<p>The <code>serial</code> layer (<code>0x08133AF0..0x081358DC</code>) holds the cable driver, which declares itself by the library string <code>MultiSioSync4Sio32Load010918</code>, and the frame limiter. <code>Serial_OpenMulti</code> puts <code>SIOCNT</code> in multiplayer mode. This console's record is <code>gLinkSelf</code> (<code>0x03006520</code>), the players' follow from <code>gLinkPlayers</code> (<code>0x03006530</code>), the status and the player count are in <code>gLinkStatus</code> (<code>0x03006550</code>). <span class="ev ev-read">read</span></p>
+<p>This library is built <strong>without optimisation</strong> (<code>-O0</code>): every function keeps a frame in <code>r7</code> and every value goes through memory, and the status is written through sixteen-bit bit fields (a store reads the halfword, clears it whole, then puts the value in). Its first four routines are matched (<code>link_serial.c</code>): the status, the two players' records and the 264-byte buffer cleared (with the BIOS's <code>CpuSet</code>), the port back to general use, a session opened in multiplayer mode (bit 3 of the status), an error noted (bit 2) when the timer at <code>+0x14</code> has run out. <span class="ev ev-match">matched</span></p>
+<p>The connection step that follows (<code>Link_ConnectRound</code>, in <code>link_serial.c</code>) is matched: it sends the record with a kind of 2 and a tag of 25, waits for the serial interrupt, counts the players answering with the same tag, and keeps a session only after more than 30 steady frames; the first console becomes the host (bit 0). The test of this console's bit is written with a remainder (<code>% 16</code>) rather than a mask, which the compiler would rewrite. <span class="ev ev-match">matched</span> The frame limiter, at the start of the layer, is in C too: it sleeps in the BIOS's <em>Halt</em> (<code>swi 2</code>, written as inline assembly as the SDK's <code>SystemCall</code> macro writes it) until the interrupt handler has run more times than asked for since the last call. The whole serial layer is now C. <span class="ev ev-match">matched</span></p>
+<p>The rest of the library is matched (<code>link_exchange.c</code>, 26 functions; its memory is described in <code>include/link_serial.h</code>). Each frame the game hands a record to <code>Link_SendRecord</code>, which numbers it, keeps the last three sent and runs one exchange (<code>Link_ExchangeRecords</code>): wait for the serial interrupt, take the packets that came (<code>Link_TakePackets</code>), compare each player's newest record number with this console's (<code>Link_GetPlayerStanding</code>), then send an idle frame or a kept record again, until every player holds them all or 60 frames pass. A record travels in a 24-byte packet whose ten halfwords sum to −13; the serial interrupt (<code>Serial_HandleInterrupt</code>) sends one halfword and stores the two received per transfer, and the console with id 0, the parent, starts each transfer from timer 2. A second handler (<code>Link_HandleTimerInterrupt</code>) sends a packet only once every player sends <code>0xFEFE</code>, and pads with <code>0xABAB</code>. Only two players' records exist (<code>0x03006530</code>, 32 bytes): the status follows at once. <span class="ev ev-match">matched</span></p>
+
+<h2 id="enregistrement">The record and its three views <span class="ev ev-match">matched</span></h2>
+<p><code>struct LinkRecord</code> (<code>include/link.h</code>): a halfword copied out, then at <code>+0x0C</code> fourteen bits of flags and two of role. The first twelve bytes change meaning with the moment:</p>
+<table>
+<tr><th>Moment</th><th>The first twelve bytes</th></tr>
+<tr><td>the lobby</td><td>the profile's name (eight bytes, from <code>0x03005530</code>)</td></tr>
+<tr><td>the host's choice</td><td>the track (<code>+0x00</code>, six bits: its mode's menu entry in the track lists at <code>0x0877C4EC</code>, plus the direction bit), the car (<code>+0x01</code>, five bits), the mode (<code>+0x02</code>, high four bits), traffic and laps (<code>+0x03</code>, two and three bits); the host also puts the player count there</td></tr>
+<tr><td>each race frame</td><td>the buttons held (<code>+0x00</code>); while no flag is set, the car's sector (<code>+0x02</code>, fifteen bits above a parity bit), its heading without the low eight bits (<code>+0x08</code>), and one coordinate at <code>+0x04</code>: the car's <code>+0x14</code> on odd frames, its <code>+0x0C</code> on even ones. Each console sends half its position a frame.</td></tr>
+</table>
+<p>The records also carry the race mode's nibble that can give the high race modes (save spec §5al).</p>
+
+<h2 id="salon">The lobby <span class="ev ev-match">matched</span></h2>
+<p>Opening it clears this console's record, sets role 1 and the profile's name, and puts the cable in multiplayer mode. The lobby's runner waits for an open session (or B, which leaves with sound 15 and a fade); leaving sends flag <code>0x80</code> until the link answers 0, clears flags and role, and returns to the main menu with music 7 or to screen <code>0x26</code>. Small tests read the session's state (open, host, the last exchange's answer) and count the players with a flag; byte <code>+0x03</code> of the first player carries the player count the host announced.</p>
+
+<h2 id="course">Start, race and exit <span class="ev ev-match">matched</span></h2>
+<ul>
+<li><strong>The choice</strong>: once A is pressed with a session open, the host sets role 1, flag <code>LINK_STARTED</code> and the player count; then each console writes role 1, flag <code>LINK_READY</code> and its car.</li>
+<li><strong>The start</strong>: each console clears its record, gives it role 2 and runs the exchange until all have it (<code>Link_WaitForAllPlayers</code>). Afterwards one exchange a frame.</li>
+<li><strong>A sharing given up</strong>: <code>LinkRace_ShareResults</code> was to send each player's race time and best lap (role 3), as counted by that player's own console. Nothing calls it: each console shows the times it counted.</li>
+<li><strong>An exchange</strong> (<code>LinkRace_ExchangeOnce</code>) answers 0 when a player is leaving the session, 1 when the exchange went through, -1 when the link is lost.</li>
+<li><strong>The exit</strong>: two identical functions go back to the front end (main menu or screen <code>0x26</code>) and send <code>0x80</code> until the link answers 0. The host's exchange loop tests the <em>address</em> of <code>Link_IsAnyPlayerPausing</code> instead of calling it, so that test never ends it (an original slip the C keeps).</li>
+</ul>
+
+<h2 id="drapeaux">The flags <span class="ev ev-emu">observed (emulator)</span></h2>
+<table>
+<tr><th>Flag</th><th>Name</th><th>What it tells the other console</th></tr>
+<tr><td><code>0x02</code></td><td><code>LINK_READY</code></td><td>car chosen; the race starts once all have it, B withdraws it</td></tr>
+<tr><td><code>0x08</code></td><td><code>LINK_QUITTING</code></td><td>QUIT chosen in the pause: both go back to the main menu</td></tr>
+<tr><td><code>0x10</code></td><td><code>LINK_PAUSING</code></td><td>START in a race, until CONTINUE: both stop</td></tr>
+<tr><td><code>0x20</code></td><td><code>LINK_RACE_OVER</code></td><td>race over here; never sent: <code>LINK_LEAVING</code> takes its place before the next exchange</td></tr>
+<tr><td><code>0x40</code></td><td><code>LINK_STARTED</code></td><td>the host has accepted: the guest takes the player count and goes on</td></tr>
+<tr><td><code>0x80</code></td><td><code>LINK_LEAVING</code></td><td>the session is closing</td></tr>
+<tr><td><code>0x01</code>, <code>0x04</code>, <code>0x100</code></td><td><code>LINK_UNUSED_</code></td><td>never set; three tests look for them, nothing calls these: the cartridge does not say what they were for</td></tr>
+</table>
+<p>The five bits left serve nothing. Noted at every video frame on two linked consoles (lobby, pause, quitting, a race to its line), the five flags sent all passed and the other console had them all; no other appeared.</p>
+
+<h2 id="deux-consoles">Played by two consoles <span class="ev ev-emu">observed (emulator)</span></h2>
+<p>Two linked windows of one mGBA played the link, from the main menu to the race. <code>probe_link_pages.py</code> holds the buttons of both and compares what they draw with <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/scripts/menu_page_model.py"><code>menu_page_model.py</code></a>.</p>
+<ul>
+<li><strong>Who chooses.</strong> Both see 2 PLAYERS READY, the host alone sees ACCEPT. The host chooses the type (CIRCUIT or DRAG, nothing else), the track, the direction and the laps, then a car; the guest goes straight to the list of cars.</li>
+<li><strong>The players ready.</strong> A row a player, empty until that player is ready, then the name and READY. B withdraws that READY and goes back to the cars. The race starts once all are ready.</li>
+<li><strong>The race is worked out twice.</strong> Each console moves both cars itself, from the buttons of both and with a fixed time step. The sector, heading and position sent each frame are read by nobody. Over 429 race frames both cars were in the same place on both consoles.</li>
+<li><strong>The pause</strong> stops both: the console that asked shows CONTINUE, QUIT and OPTIONS (grey), the other PAUSED alone. QUIT takes both to the main menu, whichever console asks.</li>
+<li><strong>The finish.</strong> The first car over the line ends the race on both consoles. Each sees it by itself, as it works out both cars: both fade out. Between the race's last frame and the results' first, the picture stands still for 32 to 98 video frames.</li>
+<li><strong>The results.</strong> Both consoles show EVENT RESULTS (but after a <a href="#modeles">blown engine</a>), the summary alone, without the finish table. The winner reads POSITION 1, its time and YOU HAVE WON, the other N/A and YOU LOST. A goes straight back to the main menu.</li>
+<li><strong>Ten minutes at most.</strong> After ten minutes of racing, with their display on, both consoles disqualify their player and go back to the main menu, without results.</li>
+<li><strong>To each its own clock.</strong> Each console counts the time by its own screen's interrupt and sends nothing of it. In one race of three laps the winner's finish was a frame (1/60 s) apart between the consoles. It does not show: the winner alone reads times, its own console's.</li>
+<li><strong>Driving a linked drag.</strong> The car accelerates by itself; R changes gear up. A does not move the car.</li>
+<li><strong>The windows' tint.</strong> It is not sent. The link's garage takes car 6 of the profile as the current car, and the race reads its tint: so each console shows its own car 6's tint on both cars, whichever it drives. The save written after the race keeps car 6 as the current car too: at the next start the player finds that one in place of their own. The <a href="hidden-content.html#decor">augmented build</a> puts both right. Seen with <code>probe_augmented_tint_link.py</code>.</li>
+</ul>
+<p>865 pages compared (menus, players ready, pause), none apart. The link's list of cars is checked by its texts only.</p>
+<p>A drag driven to its line: 737 race frames, both cars in the same place on both consoles. 326 results pages compared in English, French and Italian, 2 apart: the results' first frame, read while the game was drawing it (the background alone, the texts come later).</p>
+<p>Two one-lap races on FREEWAY, one won by the host, the other by the guest: 2,294 race frames, none apart, and 240 results pages, none apart. An automatic pilot held the buttons of both consoles.</p>
+<p>Two one-lap races on City Hall, whose way jumps twice over a street: 795 race frames and 240 results pages, none apart. The <a href="engine-world.html#plateformes">ramps</a> are described with the world.</p>
+<p>Two races of three laps, on City Hall and FREEWAY: 2,648 frames in which both cars' position, rank and laps left are the same on both consoles, and 240 results pages, none apart.</p>
+<p>Four laps, the most that NUM LAPS allows: 4,212 frames, no car apart.</p>
+
+<h2 id="modeles">What a linked race shows and plays <span class="ev ev-emu">observed (emulator)</span></h2>
+<p><code>probe_link_race.py</code> plays a race on two emulated consoles in one program and reads both at every video frame. The display, the messages, the camera, both cars, the sounds and the statistics are those of the models of a race alone, none apart: a lap of City Hall up to the first car over the line, the four drag roads, and a circuit where the host drives the wrong way (the host alone reads the message). Only the smoke, the lamps, the flames and the shadows were not compared.</p>
+<p>These models take in what the game does over the link and nowhere else. The <a href="hidden-content.html#fautes">augmented build</a> puts the first three right, and the limit of ten minutes:</p>
+<ul>
+<li><strong>One count of the jump for two cars.</strong> The game counts the frames in the air in a single variable, meant for the player's car. Over the link the car on the ground sets it back to zero: so a landing is silent, and the best jump is not kept, unless both cars were in the air. That count also serves a drag's steering: a car changes no lane during a jump, even when the other one is jumping.</li>
+<li><strong>One sheet of statistics for two players.</strong> Fastest speed, rubber burnt, nitrous used and best jump count the other player's car too. Only the distance leaves linked races out.</li>
+<li><strong>The engine's heat differs from one console to the other.</strong> In a drag it depends on the frame's length, which each console measures for itself: 7 % apart in the try. An engine pushed too long so blows on one console a little before the other, or on one alone if the player changes gear in between. The first console where it blows shows the results and closes the link; the other goes back to the main menu, without results. The winner reads a time there that is not this race's: the last finished race's, or 00:00 if there was none.</li>
+<li><strong>A contact does not end a drag.</strong> Alone against opponents, touching a wall, a car or a vehicle loses at once. Over the link the race goes on.</li>
+<li><strong>The ten minutes hold only with the display on.</strong> The routine that draws the clock is the one that disqualifies. A player who has switched the race display off is never disqualified; their console goes back to the menu because the other has closed the link.</li>
+</ul>
+
+<h2 id="liaison-perdue">The link lost <span class="ev ev-emu">observed (emulator)</span></h2>
+<p>One console is switched off and on while the other plays. The one left waits for the other inside the frame, 60 video frames at most: the picture stands still for about a second, then the error screen asks to check the cable and the batteries. B does nothing there, A goes to the main menu.</p>
+<ul>
+<li><strong>The same screen everywhere</strong>: from the race type, the track, the list of cars, the players ready, the race, the pause, even with the QUIT question open; on the host or on the guest.</li>
+<li><strong>Before the host presses A</strong> nothing is lost: the screen goes back to CONNECTING.... and WAITING FOR PLAYERS.</li>
+<li><strong>Leaving is no error</strong>: a player who backs out of the list of cars with B tells the other, whose console goes to its main menu without a message.</li>
+<li><strong>Fifteen minutes with nothing done</strong> close the link the same way, with no error message. <span class="ev ev-read">read</span></li>
+</ul>
+<p>9 losses played, in the four languages: 4,274 pages compared, 507 of them the error screen; one apart, the error screen's first frame in German, probably read while the game was drawing it: it is exact in two other tries.</p>
+
+<h2 id="inconnu">What is missing</h2>
+<div class="todo"><strong>To do.</strong> The link was not observed on real consoles (<a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/STATUS.md#open-questions">question Q2</a>). In a race, the smoke, the lamps, the flames and the shadows of the second car were not compared.</div>
+
+<p class="source">Sources: "The link session (multiplayer)" of <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a>; log, batches 38 to 40; <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/specs/NFSU2_SAVE_FORMAT.md">save spec</a> §5al.</p>
+
+<h2 id="fichiers-c">C files on this subject</h2>
+<!-- wiki:auto cfiles -->
+<p><strong>5</strong> C file(s), <strong>11,188</strong> bytes, <strong>79</strong> matched functions on this subject <span class="ev ev-match">matched</span>. Each file compiles to bytes identical to the cartridge.</p><div class="scroll"><table><thead><tr><th>File</th><th>Range (bus)</th><th class="n">Bytes</th><th class="n">Functions</th><th>Subject</th></tr></thead><tbody><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/link_lobby.c"><code>link_lobby.c</code></a></td><td><code>0x08109508..0x08109AE4</code></td><td class="n">1,500</td><td class="n">25</td><td>the link lobby</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/link_session.c"><code>link_session.c</code></a></td><td><code>0x08109AE4..0x08109D80</code></td><td class="n">668</td><td class="n">14</td><td>the link session&#x27;s records</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/link_play.c"><code>link_play.c</code></a></td><td><code>0x08108FB8..0x08109508</code></td><td class="n">1,360</td><td class="n">8</td><td>the host&#x27;s choice, the race&#x27;s settings, each frame&#x27;s record, a race&#x27;s start, the way out</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/link_serial.c"><code>link_serial.c</code></a></td><td><code>0x08133AF0..0x08133FF8</code></td><td class="n">1,288</td><td class="n">6</td><td>the frame limiter, the link library&#x27;s state cleared, the port stopped, a session opened, the connection step (built with <code>-O0</code>)</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/link_exchange.c"><code>link_exchange.c</code></a></td><td><code>0x08133FF8..0x081358DC</code></td><td class="n">6,372</td><td class="n">26</td><td>the link library&#x27;s exchange: records numbered and sent again, packets and their checksum, the serial and timer interrupts (built with <code>-O0</code>)</td></tr></tbody></table></div>
+<!-- /wiki:auto cfiles -->
+
+<!-- wiki:auto footer -->
+<footer><p>Blocks generated by <code>scripts/build_wiki.py build</code> from output/code_map.json (map of 2026-12-26 02:28 UTC), the decompilation log, STATUS.md and the asset manifests. The text around the blocks is written by hand from <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a> and the specs; where they disagree, those documents decide.</p><p>Images, sounds and models are extracted from the cartridge and stay local (untracked folders); see <a href="index.html#regenerer">how to regenerate them</a>.</p></footer>
+<!-- /wiki:auto footer -->
+</main></div></body></html>

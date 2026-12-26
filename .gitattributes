@@ -1,0 +1,2 @@
+# The sources keep LF on every machine: bash refuses a script with CRLF, and the C must not move by a byte.
+* text=auto eol=lf

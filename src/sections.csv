@@ -1,0 +1,10 @@
+source,section,address,evidence
+src/data/texts.c,.rodata,0x08745D44,the four languages' texts and the opponents' names: compiled they give the cartridge's bytes to 0x08755000 (docs/NFSU2_DECOMPILATION.md batch 599)
+src/data/credit_lines.c,.rodata,0x08755000,the credits' lines: compiled they give the cartridge's bytes to 0x08756B74 (docs/NFSU2_DECOMPILATION.md batch 599)
+src/data/rival_names.c,.rodata,0x08756B84,the career's rivals' names: compiled they give the cartridge's bytes to 0x08756CE0 (docs/NFSU2_DECOMPILATION.md batch 599)
+src/game/link_serial.c,.rodata,0x08756D64,the words agbcc writes at -O0 for each variable a function takes the address of and never reads: compiled they are the cartridge's (docs/NFSU2_DECOMPILATION.md batch 606)
+src/game/link_exchange.c,.rodata,0x08756D94,the same and the link library's name (docs/NFSU2_DECOMPILATION.md batch 606)
+src/game/eeprom.c,.rodata,0x08756E4C,the same and the EEPROM library's name and two records (docs/NFSU2_DECOMPILATION.md batch 606)
+src/libgcc/dp_bit.c,.bss,0x03000010,makenan()'s static NaN (20 bytes): the doubles' code loads the literal 0x03000010 for it (docs/NFSU2_DECOMPILATION.md hundred-and-fifty-fourth batch)
+src/libgcc/fp_bit.c,.bss,0x03000028,makenan()'s static NaN (16 bytes): the floats' code loads the literal 0x03000028 for it, right after the doubles' (docs/NFSU2_DECOMPILATION.md hundred-and-fifty-fourth batch)
+src/libgcc/divdi3.c,.rodata,0x0877B734,the static const __clz_tab (256 bytes): __udivmoddi4 loads the literal 0x0877B734 three times, and the 256 bytes there are the table, right before sMusicModules at 0x0877B834 (docs/NFSU2_DECOMPILATION.md hundred-and-fifty-fifth batch)

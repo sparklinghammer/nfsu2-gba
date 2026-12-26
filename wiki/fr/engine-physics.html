@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Physique des voitures — NFSU2 GBA</title><link rel="stylesheet" href="../style.css"></head>
+<body><a class="skip" href="#contenu">Aller au contenu</a><div class="layout">
+<!-- wiki:nav -->
+<script src="../media.js"></script>
+<div class="langbar" role="navigation" aria-label="Langue"><a href="../engine-physics.html" hreflang="en" lang="en" onclick="this.href=this.href.split('#')[0]+location.hash">English</a> · <strong aria-current="true" lang="fr">Français</strong></div>
+<nav class="side" aria-label="Navigation du wiki">
+<a class="brand" href="index.html">NFSU2 GBA — wiki du moteur</a>
+<h2>Wiki</h2><ul>
+<li><a href="index.html"><span>Accueil</span><span class="st st-redige">rédigé</span></a></li>
+</ul>
+<h2>Moteur</h2><ul>
+<li><a href="engine-overview.html"><span>Vue d&#x27;ensemble et mémoire</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-states.html"><span>États et écrans</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-world.html"><span>Le monde : secteurs et piste</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-entities.html"><span>Entités</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-cars.html"><span>Voitures : état et habillage</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-physics.html" aria-current="page"><span>Physique des voitures</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-opponents.html"><span>Adversaires et trafic</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-rendering.html"><span>Rendu</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-hud.html"><span>HUD et affichage de course</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-audio.html"><span>Pilote audio</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-link.html"><span>Jeu en lien</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-career.html"><span>Carrière, profil et sauvegarde</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-front-end.html"><span>Front end, titre et générique</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-libraries.html"><span>Bibliothèques</span><span class="st st-redige">rédigé</span></a></li>
+</ul>
+<h2>Assets</h2><ul>
+<li><a href="assets-models.html"><span>Modèles et textures</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-tracks.html"><span>Circuits et cartes</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-pictures.html"><span>Images et écrans</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-text.html"><span>Polices et texte</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-audio.html"><span>Musiques et effets</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-animations.html"><span>Animations et film-titre</span><span class="st st-redige">rédigé</span></a></li>
+</ul>
+<h2>Décompilation</h2><ul>
+<li><a href="rebuild-and-modify.html"><span>Reconstruire et modifier</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="hidden-content.html"><span>Contenu caché et version augmentée</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="progress.html"><span>Progression</span><span class="st st-genere">généré</span></a></li>
+</ul>
+</nav>
+<!-- /wiki:nav -->
+<main id="contenu">
+<div class="eyebrow">MOTEUR · PHYSIQUE</div>
+<h1>La physique des voitures</h1>
+<p class="intro">Une voiture est un <strong>corps rigide</strong> posé sur quatre ressorts : il a une masse, une quantité de mouvement, une rotation, et ce sont les pneus qui le font avancer, tourner et freiner. Tout ce code est <span class="ev ev-match">apparié</span> ou gardé en assembleur commenté ; ses unités sont connues, et ses chiffres ont été mesurés sur l'émulateur. <span class="ev ev-emu">observé (émulateur)</span></p>
+
+<h2 id="unites">Les unités</h2>
+<p>80 unités du monde font un mètre, et une position se compte en 256<sup>es</sup> d'unité. L'axe y descend : tomber, c'est aller vers les y positifs.</p>
+<div class="scroll"><table>
+<tr><th>Grandeur</th><th>Unité</th><th>Où</th></tr>
+<tr><td>une position</td><td>20 480 au mètre</td><td><code>struct Entity</code>, <code>RigidBody.position</code></td></tr>
+<tr><td>une vitesse du corps</td><td>640 pour 1 m/s</td><td><code>RigidBody.velocity</code></td></tr>
+<tr><td><code>along</code>, <code>speed</code></td><td>20 480 pour 1 m/s, soit 5 692 pour 1 km/h</td><td><code>struct CarState</code></td></tr>
+<tr><td>la vitesse d'une jante (<code>spin</code>)</td><td>128 fois une vitesse du corps pour le joueur, 256 fois pour un adversaire</td><td><code>struct Wheel</code></td></tr>
+<tr><td>la masse</td><td>le triple des kilogrammes</td><td><code>struct RigidBody</code></td></tr>
+<tr><td>une force (ressort, pneu)</td><td>34,13 newtons</td><td><code>Car_RunPhysics</code></td></tr>
+<tr><td>une vitesse de rotation</td><td>128 pour 1 radian par seconde</td><td><code>struct RigidBody</code></td></tr>
+<tr><td>le régime du moteur</td><td>tours par minute</td><td><code>engineSpeed</code>, <code>curveRange</code>, <code>shiftSpeed</code></td></tr>
+<tr><td>un angle</td><td>0x4000 au tour</td><td>partout</td></tr>
+</table></div>
+
+<h2 id="temps">La seconde du jeu</h2>
+<p>Le pas d'une trame vaut un sur <code>gFrameRate</code>, que <code>Game_RunFrame</code> tire du temps mis par la trame précédente. La constante du calcul est trop grande : <code>gFrameRate</code> vaut <strong>1,556 fois</strong> les images réellement dessinées. Une seconde de la physique dure donc 1,556 seconde réelle, et une voiture parcourt 0,64 du chemin que son compteur annonce. Le chronomètre, lui, compte le temps réel.</p>
+<p><strong>Ce qui oublie le pas.</strong> Le moteur, les freins, l'amortissement du lacet et l'air agissent une fois par image dessinée, quel que soit le temps qu'elle a pris : une voiture tire et freine plus fort quand la console dessine plus vite.</p>
+
+<h2 id="trame">Une trame de physique</h2>
+<ol>
+<li>Les roues sont placées sous la caisse ; l'enfoncement de chacune sous la piste donne la poussée de son ressort et de son amortisseur, le long de la normale du sol.</li>
+<li>Le glissement de chaque pneu, entre sa jante et le sol, donne sa force de tenue, bornée par son adhérence ; la force opposée change la vitesse de la jante.</li>
+<li>Forces et couples s'ajoutent aux quantités de mouvement ; <code>Body_UpdateVelocities</code> en tire les vitesses, <code>Body_Step</code> avance le corps et son quaternion.</li>
+<li>Les murs du nœud, puis les autres voitures, peuvent le repousser (<a href="#chocs">plus bas</a>).</li>
+</ol>
+<p>Le joueur passe par <code>Car_RunPhysics</code> (<code>car_frame.c</code>, quatre roues). Un adversaire passe par <code>Car_ApplyWheelGrip</code> (<code>car_physics.c</code>), plus simple : deux roues, au milieu des essieux, dont les ressorts sont supposés toujours enfoncés de 27 cm. Tout part de <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/asm/player_car_drive.s"><code>player_car_drive.s</code></a> et de <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/asm/car_drive_to_aim.s"><code>car_drive_to_aim.s</code></a>.</p>
+
+<h2 id="ressorts">Les ressorts et la chute</h2>
+<p>Un ressort pousse selon son enfoncement et un amortisseur selon la vitesse de celui-ci. Pour la Skyline : 175 000 N/m à l'avant, 120 000 à l'arrière ; ses 1 540 kg les enfoncent de 16 cm. La pesanteur du jeu (<code>RACE_PULL</code>) est de 61,4 m/s², six fois la nôtre ; à l'écran, avec la seconde du jeu, cela fait deux fois et demie la nôtre.</p>
+<p>Un adversaire n'a pas de ressorts : il est tenu au sol de son secteur. À plus de 20 cm au-dessus, il vole : plus aucun pneu ne tient et il tombe à 57,6 m/s². C'est ce qui fait les sauts des <a href="engine-world.html#plateformes">rampes</a>.</p>
+<p>Pour la voiture du joueur, le jeu compte les images où aucune roue ne touche (<code>gFramesInAir</code>) : au-delà de quatre, la retombée s'entend et compte pour le meilleur saut. En liaison, ce compteur unique sert aux <a href="engine-link.html#modeles">deux voitures</a>.</p>
+
+<h2 id="pneus">Les pneus</h2>
+<table>
+<tr><th></th><th>Joueur</th><th>Adversaires</th></tr>
+<tr><td>roues calculées</td><td>quatre</td><td>deux</td></tr>
+<tr><td>tenue selon le glissement</td><td>un seizième</td><td>un huitième</td></tr>
+<tr><td>limite</td><td>l'adhérence fois le poids porté : 0,91 pour la Skyline, 35 000 N au plus</td><td>51 m/s de glissement, soit 140 000 N ; au-delà, la tenue tombe de moitié</td></tr>
+<tr><td>inertie d'une jante</td><td>comme 85 kg</td><td>comme 170 kg</td></tr>
+</table>
+<p>À l'arrêt, un pneu du joueur atteint sa limite à 15 m/s de glissement : il glisse doucement et ne lâche jamais d'un coup. À l'arrière, l'adhérence latérale est multipliée par un facteur qui baisse avec le dérapage, de 1,05 à 0,88 : la courbe (<code>sRearSideGripCurve</code>) va de 1,1 à 0,76, mais le code ne prend que la moitié de son écart à 1. L'adhérence d'un adversaire est bien lue dans sa fiche, mais elle ne compte jamais : la limite fixe est toujours atteinte avant.</p>
+
+<h2 id="moteur">Le moteur et la boîte</h2>
+<p>À chaque image, une jante du joueur gagne, en mètres par seconde, 0,00035 × l'accélérateur (1,2 au plus) × le couple au régime × le rapport engagé × la part de la roue. Le régime suit les roues, à travers le rapport et un pneu de 34,5 cm, et ne bouge que de 1 000 tours par minute à la fois : l'excédent pousse ou retient les roues.</p>
+<p><strong>Un écart d'origine.</strong> En passant un rapport supérieur, le code compte 2 000 tours de trop (<code>1000 - rise</code> là où l'autre branche a <code>rise - 1000</code>) : chaque passage donne un coup de pouce aux roues. La boîte automatique est décrite sur <a href="engine-cars.html#boite">Voitures</a>.</p>
+
+<h2 id="virages">Le volant, les freins, l'air</h2>
+<ul>
+<li><strong>Le volant</strong> gagne 4,4 degrés par image, jusqu'à 48.</li>
+<li><strong>Le lacet</strong> est freiné quand la voiture tourne à l'opposé de son mouvement (<code>sYawDampingCurve</code>), mais seulement au-delà de 15 degrés de dérive : <code>Curve_Read</code> rend le premier échantillon pendant tout le premier pas d'une courbe.</li>
+<li><strong>Les freins</strong> ne ralentissent pas la voiture mais ses roues, qui glissent alors : 24 m/s² mesurés entre 100 et 40 km/h. Le frein à main est R avec la boîte automatique, B et BAS avec la manuelle, où L et R passent les vitesses ; la nitro est L et A ensemble, ou A et HAUT avec la manuelle (<code>sBitTests</code>). En drag, les touches sont toujours celles du réglage BASIC de la boîte manuelle, que DRAG CONTROLS soit sur BASIC ou sur ADV (les lignes 3 et 4 de <code>sBitTests</code> valent la ligne 1) : R y monte une vitesse, L en descend une. Hors drag, le réglage ADV a ses propres touches : L et R ne passent les vitesses que sans A, le frein à main est A et R, la nitro A et L.</li>
+<li><strong>L'air</strong> ne compte presque pas, à cause d'une erreur du jeu. Ce qu'il prend croît bien avec le carré de la vitesse, mais il le prend dans l'axe de la voiture et non dans le sens de sa marche : une variable contient encore le décalage du centre de gravité (20 cm) au lieu de la vitesse. À 180 km/h, il ôte 0,02 m/s par image au lieu de 0,19 ; en marche arrière, il pousse la voiture. Les adversaires n'en ont pas.</li>
+</ul>
+
+<h2 id="chocs">Les chocs</h2>
+<h3>Contre un mur</h3>
+<p>Une voiture est sentie en deux points : 60 cm devant sa place, à moins de 1,25 m de la ligne du mur, et sa place elle-même pour les coins. Le mur rend de 25 à 16 seizièmes de la vitesse rencontrée, le plus pour un choc lent. Le calcul oublie la masse : ces chiffres valent pour 1 365 kg, une voiture plus lourde repart moins et retouche le mur l'image suivante.</p>
+<h3>Entre deux voitures</h3>
+<p>Chaque voiture est deux points, 65 cm devant et 45 cm derrière ; deux points à moins de 1,44 m se touchent (<code>Car_MeetFollowingCars</code>). Chacune reçoit de 20 à 17 seizièmes de la vitesse de rapprochement, quel que soit son poids : elles se séparent plus vite qu'elles ne se sont rencontrées. Quatre écarts d'origine se voient :</p>
+<ul>
+<li>la poussée est réduite à son signe avant de faire tourner les voitures : elles tournent de 3 radians par seconde par mètre de décalage quand elle va vers les x ou z négatifs de la carte, pas du tout sinon ;</li>
+<li>une voiture qui en a touché une pousse aussi chaque suivante à moins de 5,5 m dont elle se rapproche ;</li>
+<li>seule la moitié du trajet de l'image est examinée : deux voitures rapides peuvent entrer un peu l'une dans l'autre.</li>
+<li>la rotation des voitures compte pour un 85ᵉ de ce qu'elle devrait : seules les vitesses des deux centres jouent.</li>
+</ul>
+
+<h2 id="mesures">Ce qui a été mesuré <span class="ev ev-emu">observé (émulateur)</span></h2>
+<p>Trois scripts tiennent le modèle écrit en mètres, kilogrammes et newtons, calculent chaque image à partir de la précédente et comparent avec une course jouée sur mGBA. Les chiffres sont ce que la voiture a fait, divisé par ce que dit le modèle.</p>
+<div class="scroll"><table>
+<tr><th>Grandeur</th><th class="n">Joueur</th><th class="n">Adversaires</th></tr>
+<tr><td>vitesse gagnée dans l'axe</td><td class="n">1,002</td><td class="n">1,001</td></tr>
+<tr><td>vitesse gagnée en travers</td><td class="n">1,004</td><td class="n">0,999</td></tr>
+<tr><td>rotation gagnée</td><td class="n">0,996</td><td class="n">0,996</td></tr>
+<tr><td>glissement des pneus</td><td class="n">1,002</td><td class="n">1,000</td></tr>
+<tr><td>poussée du moteur</td><td class="n">1,000</td><td class="n">1,0000</td></tr>
+<tr><td>204 chocs contre un mur</td><td class="n" colspan="2">1,003</td></tr>
+<tr><td>28 chocs entre voitures</td><td class="n" colspan="2">1,000</td></tr>
+</table></div>
+<h3 id="touches">La voiture du joueur, à partir des touches</h3>
+<p><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/scripts/player_model.py"><code>player_model.py</code></a> suit <code>PlayerCar_Drive</code> pas à pas, avec les nombres entiers du jeu : volant, pédales, boîte automatique ou manuelle, nitro, moteur, quatre roues, sols, murs et chocs.</p>
+<ul>
+<li><strong>Image par image :</strong> dans dix-neuf courses jouées sur mGBA, 33 911 images sur 33 912 donnent l'état exact de la voiture, à l'unité près. La dernière tenait à un adversaire déjà arrivé, que le modèle d'alors retirait ; celui d'aujourd'hui le garde.</li>
+<li><strong>Avec les seules touches, depuis la grille :</strong> avec les adversaires et le trafic calculés eux aussi dans les nombres entiers du jeu, toutes les courses comparées restent à l'unité près jusqu'au bout (<a href="engine-opponents.html#exact">À l'unité près</a>). Un modèle plus simple des adversaires, en nombres à virgule, les plaçait quelques mètres à côté, et la voiture du joueur s'écartait au premier contact.</li>
+</ul>
+<p><strong>En drag</strong>, il n'y a jamais de boîte automatique : le joueur passe les vitesses lui-même, et le volant ne sert qu'à choisir la voie, <code>Car_SteerToLane</code> se chargeant de la tenir. Un passage de vitesse près du régime idéal (à 199 tours/min près) multiplie la force du moteur par 1,5 pendant environ 14 images. Avec la boîte manuelle, accélérateur enfoncé, elle tombe à 0,1 pendant moitié moins de temps, et la vitesse revient en arrière. Le moindre contact perd la course. Sur dix drags, le modèle donne les 7 039 images exactes.</p>
+<p><strong>En drift</strong>, la voiture n'a pas de nitro et prend le second jeu de réglages de sa fiche : un autre centre, d'autres parts de moteur, d'autres freins et une autre adhérence. Ses pneus crissent dès 9,4 m/s de glisse, au lieu de 12,5. Sur quatorze drifts, les 20 966 images sont exactes, et la voiture conduite par ses seules touches suit le jeu jusqu'au bout, <a href="engine-hud.html#drift">score</a> compris.</p>
+<p><strong>Les dix-huit voitures.</strong> Rien dans le modèle n'est propre à une voiture : il lit sa fiche de conduite et ses pièces dans l'état. Le joueur a été mis dans chacune des dix-huit (<code>gPlayerCars[0]</code>, <code>0x03006168</code>), sans pièces ou préparée aux niveaux 1, 2 et 3 avec la nitro. Sur 85 courses en circuit, en drag et en drift, les 94 530 images sont exactes. Depuis les seules touches, circuits et drifts suivent le jeu jusqu'au bout. Les drags aussi, une fois les adversaires calculés à l'unité près : six sur vingt et un s'écartaient avec le modèle plus simple.</p>
+<p>Un portage qui veut la même conduite que l'original peut reprendre ce fichier tel quel ; les suivants donnent les mêmes règles en unités réelles.</p>
+<p>Un portage peut aussi partir de <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/scripts/predict_car_motion.py"><code>predict_car_motion.py</code></a>, <code>predict_opponents_drive.py</code> et <code>predict_car_shocks.py</code>. <code>simulate_race.py</code> les réunit et fait courir toutes les voitures <a href="engine-opponents.html#simulation">hors du jeu</a>.</p>
+<p><strong>L'inclinaison à l'écran.</strong> En course, <code>gSkipGrounding</code> (<code>0x03006158</code>) est levé dès l'ouverture : les voitures ne sont pas posées sur leurs ressorts, et chacune est dessinée avec la rotation de sa caisse, celle que le modèle calcule à l'unité près. Les ressorts restent tels qu'à la mise en place (six drifts, un circuit et un drag sur mGBA). Les deux inclinaisons de l'état ne sont lues que sur l'autre branche, et la seule routine qui les écrit n'est jamais appelée.</p>
+<p><strong>Les ressorts que le jeu ne fait jamais tourner.</strong> <code>Car_SettleOnGround</code> n'est pas la suspension de la physique : elle pose quatre coins de caisse sur quatre roues qui tombent, pour le dessin. Elle ne tourne que si le drapeau est baissé pendant le compte à rebours ou une course figée, quand la voiture n'est pas conduite, car la conduite relève le drapeau à chaque image. Or toutes les scènes où les entités tournent (les courses, le titre) s'ouvrent drapeau levé, et la seule qui le baisse, le garage de la carrière, ne fait tourner aucune entité : sur mGBA, ses mots restent à leurs valeurs de départ. <code>springs_model.py</code> suit la routine à l'unité près, et <code>probe_springs.py</code> force le jeu à la faire tourner en écrivant le drapeau et la phase : sur douze circuits, les 2 388 images comparées sont exactes, pentes et roues en l'air comprises. <span class="ev ev-emu">observé (émulateur)</span></p>
+<div class="todo"><strong>À compléter.</strong> Une vraie console n'a pas été comparée (<a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/STATUS.md#open-questions">question Q2</a>). Les chocs avec le trafic sont sur <a href="engine-opponents.html#trafic-regles">Adversaires et trafic</a>.</div>
+
+<h2 id="pieces">Ce qu'apporte une pièce</h2>
+<p>Au niveau le plus haut de chaque pièce, en pour cent de la voiture d'origine (<code>sPartPercents</code>, <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/data/car_tuning.c"><code>car_tuning.c</code></a>) :</p>
+<!-- wiki:auto table-parts -->
+<div class="scroll"><table><thead><tr><th>Pièce</th><th class="n">Masse</th><th class="n">Force du moteur</th><th class="n">Rapports</th><th class="n">Adhérence</th><th class="n">Freins</th></tr></thead><tbody><tr><td>châssis</td><td class="n">-15</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr><tr><td>transmission</td><td class="n">–</td><td class="n">+15</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr><tr><td>nitro</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr><tr><td>moteur</td><td class="n">–</td><td class="n">+12</td><td class="n">+12</td><td class="n">–</td><td class="n">–</td></tr><tr><td>turbo</td><td class="n">–</td><td class="n">+15</td><td class="n">+6</td><td class="n">–</td><td class="n">–</td></tr><tr><td>suspension</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">+15</td><td class="n">–</td></tr><tr><td>freins</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">+15</td></tr><tr><td>échappement</td><td class="n">–</td><td class="n">–</td><td class="n">+6</td><td class="n">–</td><td class="n">–</td></tr><tr><td>pneus</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">+35</td><td class="n">+15</td></tr><tr><td>commandes</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr></tbody></table></div>
+<!-- /wiki:auto table-parts -->
+
+<p class="source">Sources : « Car physics » dans <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a> ; journal, lots 607 à 622 ; <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/data/car_driving.c">car_driving.c</a>, <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/data/car_tuning.c">car_tuning.c</a>.</p>
+
+<h2 id="fichiers-c">Fichiers C de ce sujet</h2>
+<!-- wiki:auto cfiles -->
+<p><strong>12</strong> fichier(s) C, <strong>12 880</strong> octets, <strong>24</strong> fonctions appariées sur ce sujet <span class="ev ev-match">apparié</span>. Chaque fichier se compile en octets identiques à la cartouche.</p><div class="scroll"><table><thead><tr><th>Fichier</th><th>Plage (bus)</th><th class="n">Octets</th><th class="n">Fonctions</th><th>Sujet</th></tr></thead><tbody><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/car_physics.c"><code>car_physics.c</code></a></td><td><code>0x0812A568..0x0812A9E0</code></td><td class="n">1 144</td><td class="n">2</td><td>the rigid body: two wheels&#x27; grip applied to it, its velocities from its momenta</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/car_frame.c"><code>car_frame.c</code></a></td><td><code>0x08129D9C..0x0812A424</code></td><td class="n">1 672</td><td class="n">1</td><td>a car&#x27;s frame of physics: each wheel&#x27;s depth under the track, its push along the ground&#x27;s normal, its grip against the slip and its spin; a landing&#x27;s sound and the best jump</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/car_bump.c"><code>car_bump.c</code></a></td><td><code>0x08127AB4..0x081281F8</code></td><td class="n">1 860</td><td class="n">2</td><td>two cars bumping: the impulse at the contact, velocities and spins, hit count, sound; the cars after one tested against it over a step</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/car_wall_push.c"><code>car_wall_push.c</code></a></td><td><code>0x081281F8..0x08128780</code></td><td class="n">1 416</td><td class="n">3</td><td>a car pushed off the walls&#x27; corners near its wheels, a car bounced off a wall (rigid body), the walls of a car&#x27;s node tested at a place</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/car_wall_hit.c"><code>car_wall_hit.c</code></a></td><td><code>0x08128780..0x081291C4</code></td><td class="n">2 628</td><td class="n">3</td><td>a car against the track and against another body: impulses, hit count, sound; an entity against every car</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/body_walls.c"><code>body_walls.c</code></a></td><td><code>0x081291C4..0x0812938C</code></td><td class="n">456</td><td class="n">1</td><td>a body (a thrown traffic vehicle) bounced off the walls of its node</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/body_math.c"><code>body_math.c</code></a></td><td><code>0x08129454..0x08129D9C</code></td><td class="n">2 376</td><td class="n">7</td><td>a bounce off a wall, quaternions and matrices, a vector made one long, a rigid body&#x27;s step and set-up</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/points_range.c"><code>points_range.c</code></a></td><td><code>0x0812938C..0x08129454</code></td><td class="n">200</td><td class="n">1</td><td>whether two moving points come within a range of each other (the nearest approach along the relative move)</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/wall_ahead.c"><code>wall_ahead.c</code></a></td><td><code>0x0812A424..0x0812A568</code></td><td class="n">324</td><td class="n">1</td><td>the first wall ahead of a car, among the nodes under its wheels</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/curve.c"><code>curve.c</code></a></td><td><code>0x08107480..0x081074EC</code></td><td class="n">108</td><td class="n">1</td><td>a curve read by interpolation</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/closing_speed.c"><code>closing_speed.c</code></a></td><td><code>0x08133044..0x081330EC</code></td><td class="n">168</td><td class="n">1</td><td>how fast two cars close on each other: a scale from their distance plus their relative velocity along the way between them</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/cars_push.c"><code>cars_push.c</code></a></td><td><code>0x081321C8..0x081323D8</code></td><td class="n">528</td><td class="n">1</td><td>the cars near one another pushed apart, their velocities along the way between them exchanged (nothing calls it)</td></tr></tbody></table></div>
+<!-- /wiki:auto cfiles -->
+
+<!-- wiki:auto footer -->
+<footer><p>Blocs générés par <code>scripts/build_wiki.py build</code> depuis output/code_map.json (carte du 2026-12-26 02:28 UTC), le journal de décompilation, STATUS.md et les manifestes d'assets. Le texte hors des blocs est rédigé à la main d'après <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a> et les specs ; en cas de désaccord, ces documents font foi.</p><p>Les images, sons et modèles sont extraits de la cartouche et restent locaux (dossiers non versionnés) ; voir <a href="index.html#regenerer">comment les régénérer</a>.</p></footer>
+<!-- /wiki:auto footer -->
+</main></div></body></html>

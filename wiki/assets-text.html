@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fonts and text — NFSU2 GBA</title><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#contenu">Skip to content</a><div class="layout">
+<!-- wiki:nav -->
+<script src="media.js"></script>
+<div class="langbar" role="navigation" aria-label="Language"><strong aria-current="true" lang="en">English</strong> · <a href="fr/assets-text.html" hreflang="fr" lang="fr" onclick="this.href=this.href.split('#')[0]+location.hash">Français</a></div>
+<nav class="side" aria-label="Wiki navigation">
+<a class="brand" href="index.html">NFSU2 GBA — engine wiki</a>
+<h2>Wiki</h2><ul>
+<li><a href="index.html"><span>Home</span><span class="st st-redige">written</span></a></li>
+</ul>
+<h2>Engine</h2><ul>
+<li><a href="engine-overview.html"><span>Overview and memory</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-states.html"><span>States and screens</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-world.html"><span>The world: sectors and track</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-entities.html"><span>Entities</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-cars.html"><span>Cars: state and dressing</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-physics.html"><span>Car physics</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-opponents.html"><span>Opponents and traffic</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-rendering.html"><span>Rendering</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-hud.html"><span>HUD and race display</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-audio.html"><span>Sound driver</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-link.html"><span>Link play</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-career.html"><span>Career, profile and save</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-front-end.html"><span>Front end, title and credits</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-libraries.html"><span>Libraries</span><span class="st st-redige">written</span></a></li>
+</ul>
+<h2>Assets</h2><ul>
+<li><a href="assets-models.html"><span>Models and textures</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-tracks.html"><span>Tracks and maps</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-pictures.html"><span>Pictures and screens</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-text.html" aria-current="page"><span>Fonts and text</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-audio.html"><span>Music and effects</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-animations.html"><span>Animations and title film</span><span class="st st-redige">written</span></a></li>
+</ul>
+<h2>Decompilation</h2><ul>
+<li><a href="rebuild-and-modify.html"><span>Rebuild and modify</span><span class="st st-redige">written</span></a></li>
+<li><a href="hidden-content.html"><span>Hidden content and the augmented build</span><span class="st st-redige">written</span></a></li>
+<li><a href="progress.html"><span>Progress</span><span class="st st-genere">generated</span></a></li>
+</ul>
+</nav>
+<!-- /wiki:nav -->
+<main id="contenu">
+<div class="eyebrow">ASSETS · TEXT</div>
+<h1>Fonts and text</h1>
+<p class="intro">The game's text exists in four languages. Most of it is in a keyed table; the credits, the drivers' names and the nicknames are in an unkeyed block. Text is drawn with fonts that are pictures of the menus' directory, coloured by a palette offset.</p>
+<div class="stats">
+<span><b>861</b><code>TEXT_*</code> keys</span>
+<span><b>4,305</b>pointers (5 banks)</span>
+<span><b>4</b>languages</span>
+<span><b>7,961</b>bytes of unkeyed text</span>
+</div>
+
+<h2 id="table">The keyed table <span class="ev ev-read">read</span></h2>
+<p>At <code>rom:0x78714C</code>, 4,305 pointers: five banks of 861 — the <code>TEXT_*</code> keys, then English, French, Italian and German. A value's index is its key's index plus 861 a language; that offset is measured on the keys that name their own value, not assumed. <code>Text_ResolveString</code> (<code>0x081079E8</code>) picks the bank by <code>gLanguage</code> and gives the "missing" string at <code>0x0878B490</code> for a translation of one letter or less (see <a href="engine-front-end.html#texte">Text on screen</a>).</p>
+<p>Export: <code>reports/strings_keyed.json</code> (local, not committed), by <code>scripts/extract_strings.py --languages</code>. The paints' names, for example, are the keys <code>TEXT_UGBODY_PAINTS&lt;n&gt;</code>.</p>
+
+<h2 id="non-indexe">The unkeyed text <span class="ev ev-read">read</span></h2>
+<p>The 7,961 bytes at <code>rom:0x754F93</code>: twelve driver names and the string <code>INVALID LANGUAGE</code> (pointers at <code>0x78B4A4</code>), the credits in English, French and Italian (German shows English), and 40 nicknames. A credits line's first byte is its style, a palette offset (0 for names, <code>0x10</code> for headings); legal lines ignore theirs; one French line lacks its digit and loses its quote. Export: <code>reports/strings_unkeyed.json</code> by <code>scripts/export_unkeyed_text.py</code>.</p>
+<div class="shots">
+<figure><img loading="lazy" src="screenshots/credits_english_page02.png" alt="English credits, page 2"><figcaption>English credits, page 2. <span class="ev ev-emu">emulator capture</span> EXP-0038</figcaption></figure>
+<figure><img loading="lazy" src="screenshots/credits_french_page02.png" alt="French credits, page 2"><figcaption>French credits, page 2. <span class="ev ev-emu">emulator capture</span> EXP-0038</figcaption></figure>
+<figure><img loading="lazy" src="screenshots/credits_english_page57.png" alt="English credits, page 57"><figcaption>English credits, page 57. <span class="ev ev-emu">emulator capture</span> EXP-0038</figcaption></figure>
+</div>
+
+<h2 id="polices">The fonts</h2>
+<p>The two fonts are pictures of the menus' directory; their colours are a presentation by nature, since the glyph drawer adds a style value, a palette offset, to each texel (model spec §8eq). A style is 24 bytes and takes its font from the style table; the game draws in style 2 or <code>0x30</code>.</p>
+<p>The widths of the 224 glyphs and the styles are in <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/data/text_styles.c"><code>text_styles.c</code></a>, each character's glyph in <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/data/glyph_index.c"><code>glyph_index.c</code></a>. To change a text: <a href="rebuild-and-modify.html#contenu-jeu">Rebuild and modify</a>. The fonts' pictures are in the <a href="assets-pictures.html#toutes">menus' gallery</a>.</p>
+
+<h2 id="epreuves">Event text</h2>
+<p>The eighty events, their unlocks and the mode texts ("UNLOCKED: …") are described in <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/specs/NFSU2_TEXT_AND_EVENTS.md">specs/NFSU2_TEXT_AND_EVENTS.md</a>; the logic that reads them is on <a href="engine-career.html">Career</a>.</p>
+<p class="source">Sources: overview §4 "Text", model spec §8eg, §8em, §8eq; <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/specs/NFSU2_TEXT_AND_EVENTS.md">specs/NFSU2_TEXT_AND_EVENTS.md</a> §1. The wiki does not copy the game's text: it points to the local exports.</p>
+
+<!-- wiki:auto footer -->
+<footer><p>Blocks generated by <code>scripts/build_wiki.py build</code> from output/code_map.json (map of 2026-12-26 02:28 UTC), the decompilation log, STATUS.md and the asset manifests. The text around the blocks is written by hand from <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a> and the specs; where they disagree, those documents decide.</p><p>Images, sounds and models are extracted from the cartridge and stay local (untracked folders); see <a href="index.html#regenerer">how to regenerate them</a>.</p></footer>
+<!-- /wiki:auto footer -->
+</main></div></body></html>

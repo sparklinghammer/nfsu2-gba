@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hidden content and the augmented build — NFSU2 GBA</title><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#contenu">Skip to content</a><div class="layout">
+<!-- wiki:nav -->
+<script src="media.js"></script>
+<div class="langbar" role="navigation" aria-label="Language"><strong aria-current="true" lang="en">English</strong> · <a href="fr/hidden-content.html" hreflang="fr" lang="fr" onclick="this.href=this.href.split('#')[0]+location.hash">Français</a></div>
+<nav class="side" aria-label="Wiki navigation">
+<a class="brand" href="index.html">NFSU2 GBA — engine wiki</a>
+<h2>Wiki</h2><ul>
+<li><a href="index.html"><span>Home</span><span class="st st-redige">written</span></a></li>
+</ul>
+<h2>Engine</h2><ul>
+<li><a href="engine-overview.html"><span>Overview and memory</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-states.html"><span>States and screens</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-world.html"><span>The world: sectors and track</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-entities.html"><span>Entities</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-cars.html"><span>Cars: state and dressing</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-physics.html"><span>Car physics</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-opponents.html"><span>Opponents and traffic</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-rendering.html"><span>Rendering</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-hud.html"><span>HUD and race display</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-audio.html"><span>Sound driver</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-link.html"><span>Link play</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-career.html"><span>Career, profile and save</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-front-end.html"><span>Front end, title and credits</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-libraries.html"><span>Libraries</span><span class="st st-redige">written</span></a></li>
+</ul>
+<h2>Assets</h2><ul>
+<li><a href="assets-models.html"><span>Models and textures</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-tracks.html"><span>Tracks and maps</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-pictures.html"><span>Pictures and screens</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-text.html"><span>Fonts and text</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-audio.html"><span>Music and effects</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-animations.html"><span>Animations and title film</span><span class="st st-redige">written</span></a></li>
+</ul>
+<h2>Decompilation</h2><ul>
+<li><a href="rebuild-and-modify.html"><span>Rebuild and modify</span><span class="st st-redige">written</span></a></li>
+<li><a href="hidden-content.html" aria-current="page"><span>Hidden content and the augmented build</span><span class="st st-redige">written</span></a></li>
+<li><a href="progress.html"><span>Progress</span><span class="st st-genere">generated</span></a></li>
+</ul>
+</nav>
+<!-- /wiki:nav -->
+<main id="contenu">
+<div class="eyebrow">DECOMPILATION · HIDDEN CONTENT</div>
+<h1>Hidden content and the augmented build</h1>
+<p class="intro">The cartridge keeps screens, modes, sounds and objects that a player can never reach. This page lists them, says what each would take to switch on, and describes the "augmented" build: a second ROM, made beside the identical one and never in its place.</p>
+<figure class="wide"><a href="screenshots/hidden-content.png"><img src="screenshots/hidden-content.png" alt="Nine contents that the developers left in the cartridge"></a><figcaption>What the developers left in the cartridge, played on the augmented build.</figcaption></figure>
+
+<h2 id="pluie">The rain is back <span class="ev ev-emu">observed (emulator)</span></h2>
+<div class="shots"><figure><a href="screenshots/rain_docks.png"><img loading="lazy" src="screenshots/rain_docks.png" alt="Rain during a circuit's count-down"></a><figcaption>a circuit, at the start</figcaption></figure><figure><a href="screenshots/rain_drag.png"><img loading="lazy" src="screenshots/rain_drag.png" alt="Rain in a drag"></a><figcaption>a drag</figcaption></figure><figure><a href="screenshots/rain_city_hall.png"><img loading="lazy" src="screenshots/rain_city_hall.png" alt="Light rain in town"></a><figcaption>light rain</figcaption></figure></div>
+<p>The game kept the rain's two routines and the memory of its 32 drops. Three things stopped it from falling:</p>
+<ul>
+<li>nothing calls the routines nor says that it rains (<code>gRaining</code>);</li>
+<li>the drops are the effects 12 to 43 of a list that now has only 32;</li>
+<li>the drop's picture is gone: the tyres' smoke is loaded in its place.</li>
+</ul>
+<p>The augmented build makes the list longer, draws a new drop and calls the two routines. How the drops fall, and vanish under a roof, is the game's own. Checked in six races (four circuits, a drag, a drift): the drops fall, and hide under a roof, in the pause and on the results. The rain is for show: the grip does not change. A race over the link stays dry.</p>
+
+<h2 id="extras">The EXTRAS menu <span class="ev ev-emu">observed (emulator)</span></h2>
+<p>The augmented build adds a seventh row to the main menu: <strong>EXTRAS</strong>. It has fourteen rows, everything off at first:</p>
+<div class="shots"><figure><a href="screenshots/extras_menu.png"><img loading="lazy" src="screenshots/extras_menu.png" alt="The EXTRAS menu, its first six rows"></a><figcaption>the EXTRAS menu</figcaption></figure><figure><a href="screenshots/extras_menu_end.png"><img loading="lazy" src="screenshots/extras_menu_end.png" alt="The end of the EXTRAS menu"></a><figcaption>the rest of the list</figcaption></figure><figure><a href="screenshots/traffic_suv.png"><img loading="lazy" src="screenshots/traffic_suv.png" alt="The unused SUV in the traffic"></a><figcaption>the forgotten SUV, in the traffic</figcaption></figure></div>
+<div class="scroll"><table><tr><th>Row</th><th>What it does</th></tr>
+<tr><td>Rain</td><td>off, light, heavy or at random</td></tr>
+<tr><td>Traffic</td><td>up to eight vehicles, with an SUV that the cartridge holds and never shows</td></tr>
+<tr><td>Difficulty</td><td>default, easy or hard, outside the career; no effect in a lap knock-out</td></tr>
+<tr><td>New sounds</td><td>three beeps and a higher one at the start, a sound for each purchase, a second engine for a tuned car</td></tr>
+<tr><td>Street map</td><td>the streets, the path, the finish and the cars in a corner of the screen</td></tr>
+<tr><td>Tunnel echo</td><td>the race's sounds come back once under a roof; the music does not</td></tr>
+<tr><td>Survival</td><td>the opponents throw fire at the player, <a href="#survie">told below</a></td></tr>
+<tr><td>Car grade</td><td>up to four stars in the garage, <a href="#habillage">told below</a></td></tr>
+<tr><td>Street props</td><td>street lamps, kiosks, poles and road works beside the tracks, <a href="#decor">told below</a></td></tr>
+<tr><td>Juke box</td><td>the song of every race, heard while it is chosen</td></tr>
+<tr><td>SFX test</td><td>the 26 effects that hold a sound</td></tr>
+<tr><td>Unlock all</td><td>YES, then A: cars, parts, events and mini-games; the career is then marked as finished</td></tr>
+<tr><td>Underground mode</td><td>opens the game that the makers left, <a href="#underground">told below</a></td></tr>
+<tr><td>Tuning menu</td><td>the makers' event editor, and the race that it describes</td></tr>
+</table></div>
+<p>Two contents have no row here: <strong>CATCH UP</strong>, which the custom race showed without obeying it, and obeys now, and the <a href="#courses">sprint</a>, in the menu of race types.</p>
+<ul>
+<li>A or right takes the next value, left the one before; B goes back and saves.</li>
+<li>The words are the makers' own, in the cartridge's four languages; only “new sounds”, “street map”, “tunnel echo”, “survival”, “car grade” and “unlock all” were written for this menu.</li>
+<li>The choices are kept in six free bytes of the save. The original cartridge accepts that save and clears nothing but these choices.</li>
+<li>What the editor sets is for the race that it starts alone. In the cartridge it would act on the career too: the rivals would be easier to catch, and the points won would stay in the save.</li>
+<li>Unlocking everything keeps what the player has, and pays at once for the events not yet won: otherwise nothing would earn points any more to buy the cars.</li>
+<li>With everything off, a race is the cartridge's, except a custom race with CATCH UP on OFF and the <a href="#fautes">faults put right</a>: the same state of the game in every race frame, checked on eight races with the game's clock held. Only the last digit of the race's time may change a moment later.</li>
+<li>With everything on, the map and the echo with it, twelve whole races were played without an incident, with about 8 % fewer frames.</li>
+</ul>
+<p>Switching the second engine on brought a mistake of the game to light. When a race opens, it means to choose that sound for a tuned car, but looks at the car's parts before they are in place: the test always fails.</p>
+
+<h2 id="courses">The new races <span class="ev ev-emu">observed (emulator)</span></h2>
+<div class="shots"><figure><a href="screenshots/sprint.png"><img loading="lazy" src="screenshots/sprint.png" alt="A sprint under way, with neither lap nor record on the display"></a><figcaption>a sprint</figcaption></figure><figure><a href="screenshots/street_map.png"><img loading="lazy" src="screenshots/street_map.png" alt="The map of the streets in a corner of the race"></a><figcaption>the street map</figcaption></figure><figure><a href="screenshots/editor.png"><img loading="lazy" src="screenshots/editor.png" alt="The makers' event editor"></a><figcaption>the editor, from which START runs the race</figcaption></figure></div>
+<h3>The sprint</h3>
+<p>A seventh row in the menu of race types: from one place to another, once, against three opponents.</p>
+<ul>
+<li>Twelve tracks, both ways: the four drag roads from end to end, and eight circuits whose start is moved back by half a lap.</li>
+<li>Each track opens as it does in its own mode. The way, the traffic and the catch-up can be set.</li>
+<li>No record is kept: the save has no room left.</li>
+<li>With heavy traffic a sprint is rougher than a circuit: the vehicles come round the player all along the race.</li>
+</ul>
+<h3>The editor's race</h3>
+<p>In the makers' editor, START runs the race that its settings describe: one of the 80 events as the career plays it, or changed (type, track, way, opponents, traffic, place on the line, time limit, drift multiplier). It pays nothing and opens nothing.</p>
+<h3>The street map</h3>
+<p>A box of 48 pixels a side, turned as the car is: streets in grey, the path in yellow, opponents in red, the player in green. The makers' map drew the whole city and divided the race's speed by four; this one draws only the near streets, for 4 to 5 % fewer frames. It also shows streets that a wall closes.</p>
+<h3>The tunnel echo</h3>
+<p>The sound driver has an echo that nothing switches on, but it would repeat the music, and click several times a second. A new one takes its place: the race's sounds come back once, 84 thousandths of a second later. It costs about 4 % of the frames under a roof, and next to nothing elsewhere.</p>
+<h3>Checked</h3>
+<ul>
+<li>The sprint: 48 races, each track both ways, all finished by every car.</li>
+<li>The editor: the 80 events start as the career's tables say.</li>
+<li>Over the link, a console with everything on and one with everything off agree on every car, in a circuit and a drag.</li>
+</ul>
+<p>A first version let a sprint be won by turning round at the start: the game ends a sprint as soon as a car touches the line, even from behind. The line now asks for the way to have been driven.</p>
+
+<h2 id="survie">The survival race <span class="ev ev-emu">observed (emulator)</span></h2>
+<div class="shots"><figure><a href="screenshots/survival_fire.png"><img loading="lazy" src="screenshots/survival_fire.png" alt="A ball of fire thrown by an opponent reaches the car"></a><figcaption>a shot comes</figcaption></figure><figure><a href="screenshots/survival_hit.png"><img loading="lazy" src="screenshots/survival_hit.png" alt="The car hit, the health bar shorter"></a><figcaption>hit: the bar loses a fifth</figcaption></figure><figure><a href="screenshots/survival_failed.png"><img loading="lazy" src="screenshots/survival_failed.png" alt="The results page of a wrecked car"></a><figcaption>at the fifth hit</figcaption></figure></div>
+<p>EXTRAS's row SURVIVAL turns every custom circuit into a survival race. The cartridge kept the parts and never put them together: a thrown object, a health of 256 in every car, a race lost by a wreck. No text names this mode: the rules are this build's.</p>
+<ul>
+<li>The nearest opponent, within thirty metres, throws a ball of fire every five seconds or so, at the place where the car will be. Turning or braking avoids it.</li>
+<li>A hit takes 64 of health and an eighth of the speed. Four hits are borne, the fifth wrecks the car.</li>
+<li>A lap done gives the whole health back. Otherwise the place at the finish counts. No record is kept.</li>
+<li>The bar, above the street map, loses a fifth for each hit and turns red when only two are left.</li>
+</ul>
+<p>Three parts were made again. The game's aim is for the place where the car is, not where it will be. Its object is a pale light, not seen in the rain: the exhausts' flame takes its place. Its burst writes outside its memory.</p>
+<h3>Checked</h3>
+<ul>
+<li>Twelve races of two laps, everything on, with a pilot that avoids nothing: ten finished, two cars wrecked, 97 shots of which 43 hit.</li>
+<li>The cost: about 1 % fewer frames, measured on five circuits with the game's clock held.</li>
+<li>The other race types and the career are the same, frame by frame, with the row on or off.</li>
+</ul>
+<p>A first version let a car wrecked just before the finish win: it went on for three seconds. It now stops in its smoke. How hard the race is for a player is still to be judged (<a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/STATUS.md#open-questions">question Q3</a>).</p>
+
+<h2 id="underground">The underground mode <span class="ev ev-emu">observed (emulator)</span></h2>
+<div class="shots"><figure><a href="screenshots/underground_menu.png"><img loading="lazy" src="screenshots/underground_menu.png" alt="The underground mode's menu"></a><figcaption>a night's menu</figcaption></figure><figure><a href="screenshots/underground_rivals.png"><img loading="lazy" src="screenshots/underground_rivals.png" alt="One of the four lists of twenty rivals"></a><figcaption>one of the four lists</figcaption></figure><figure><a href="screenshots/underground_info.png"><img loading="lazy" src="screenshots/underground_info.png" alt="The player's information"></a><figcaption>the player's page</figcaption></figure></div>
+<p>The makers had left a whole game inside the game, unfinished. It now opens from EXTRAS, and can be played to both of its ends.</p>
+<h3>The rules</h3>
+<ul>
+<li>Ten rivals are ranked. Each night the player takes on the one just above, or the one above him. After a win, the two change places.</li>
+<li>Each race has a fee, and a purse for a win. A game starts with 10,000 points. Without enough points, a free race is offered.</li>
+<li>A rival may challenge the player in turn. The player then chooses the track.</li>
+<li>Once the first list is won, four lists of twenty open: circuit, sprint, drag and drift.</li>
+<li>The game is won at the head of the four lists. It is lost at the sixth defeat in a row in the last place.</li>
+</ul>
+<h3>What is the makers', and what is new</h3>
+<p>The rules, the draws and the purses are the cartridge's. The way in, the background, five empty pages and the lost texts were written for this build, in the four languages. Nothing tells how the real ones were. Twelve faults of the original mode are corrected: it drew tracks that do not exist, for one, and a challenge that was too dear took the points below zero.</p>
+<h3>The career does not move</h3>
+<p>The mode writes over the career's points, statistics and records. They are put aside on the way in and given back on the way out. Races use the career's car; the garage is paid with the career's points.</p>
+<h3>The save</h3>
+<p>The cartridge's chip is full. The mode keeps its game on a chip sixteen times larger, when there is one; emulators offer it. With the small chip, the career is kept as before, and the mode's game lasts until the console is switched off. Power lost during a save leaves the game before.</p>
+<h3>Checked</h3>
+<ul>
+<li>Two whole games: a victory in 161 nights and a defeat in 6. To go fast, the script cuts their races short and writes the results.</li>
+<li>One race of each kind driven to the finish.</li>
+<li>Thousands of buttons at random: no page gets stuck.</li>
+<li>After each night, the career's save is the same, byte for byte.</li>
+</ul>
+<p>Still closed, by choice: the car shop, whose payment the makers never wrote, and the title page. Victory gives a text and nothing else.</p>
+
+<h2 id="habillage">Kits, license, credits and grade <span class="ev ev-emu">observed (emulator)</span></h2>
+<div class="shots"><figure><a href="screenshots/kits_buy.png"><img loading="lazy" src="screenshots/kits_buy.png" alt="The question asked before a kit is bought"></a><figcaption>buying a kit</figcaption></figure><figure><a href="screenshots/kits_list.png"><img loading="lazy" src="screenshots/kits_list.png" alt="The PERFORMANCE list and two kits"></a><figcaption>the kits, under the ten groups of parts</figcaption></figure><figure><a href="screenshots/license.png"><img loading="lazy" src="screenshots/license.png" alt="The license: name, age, home town"></a><figcaption>the license</figcaption></figure><figure><a href="screenshots/car_grade.png"><img loading="lazy" src="screenshots/car_grade.png" alt="Three stars beside the car"></a><figcaption>the car's grade</figcaption></figure><figure><a href="screenshots/pause_credits.png"><img loading="lazy" src="screenshots/pause_credits.png" alt="A page of the credits"></a><figcaption>the credits, from a race</figcaption></figure></div>
+<h3>Three performance kits</h3>
+<p>The game holds the names of three kits, STREET, PRO and EXTREME, and nothing to sell them. They are now at the end of the garage's PERFORMANCE list.</p>
+<ul>
+<li>A kit fits the 28 parts of its level at once, at the shop's price: 4 points a part.</li>
+<li>A part already at that level, or better, stays and is not paid for. So a kit never makes a car slower.</li>
+<li>The ten parts won at the mini-games are not sold.</li>
+</ul>
+<h3>The driver's license</h3>
+<p>A on the profile's page opens the license: name, age and home town. The cartridge has these screens and nothing opens them. There the age is not saved, and the town is written over the name.</p>
+<ul>
+<li>The town has nine bytes of memory back, most likely its own: the game clears eight of them with the name, and nothing else uses them.</li>
+<li>The save keeps the town and the age in six free bits of each of the first ten cars.</li>
+<li>The original cartridge reads that save and keeps the name, but clears the town and the age when it saves in turn.</li>
+</ul>
+<h3>The credits during a race</h3>
+<p>In the pause, the options' CREDITS row led to a placeholder. It now shows the 63 pages of the real credits, then gives the race back.</p>
+<h3>The car's grade</h3>
+<p>EXTRAS's row CAR GRADE shows up to four stars in the garage. The rule comes from a routine that nothing calls, <code>Career_GradeCar</code>: the level of the best part fitted, 0 to 3. The fourth star asks for everything at its highest; in the original routine it could never come out.</p>
+<h3>Checked</h3>
+<ul>
+<li>A kit leaves the same profile, save and points as its parts bought one by one.</li>
+<li>The stars of the 18 cars are right on four random draws.</li>
+<li>The credits were opened from five kinds of race: the same pages as in the menu, and the race goes on in the same state.</li>
+</ul>
+<p>Two drawbacks: the PERFORMANCE list is slower with the kits on the screen (11 frames a second for 14), and the stars take a tenth of the garage's frames.</p>
+
+<h2 id="decor">Street props and window tints <span class="ev ev-emu">observed (emulator)</span></h2>
+<div class="shots"><figure><a href="screenshots/props_works.png"><img loading="lazy" src="screenshots/props_works.png" alt="Skips and works vehicles beside the track"></a><figcaption>road works in the warehouse</figcaption></figure><figure><a href="screenshots/props_kiosk.png"><img loading="lazy" src="screenshots/props_kiosk.png" alt="A telephone kiosk and a street lamp at a street corner"></a><figcaption>a kiosk and a street lamp</figcaption></figure><figure><a href="screenshots/props_pole.png"><img loading="lazy" src="screenshots/props_pole.png" alt="A telegraph pole beside the track"></a><figcaption>a telegraph pole</figcaption></figure><figure><a href="screenshots/tint_garage.png"><img loading="lazy" src="screenshots/tint_garage.png" alt="The third window tint in the garage"></a><figcaption>the darkest glass, in the garage</figcaption></figure><figure><a href="screenshots/tint_race.png"><img loading="lazy" src="screenshots/tint_race.png" alt="A car with black glass in a race"></a><figcaption>the same in a race</figcaption></figure></div>
+<h3>Street props</h3>
+<p>The cartridge holds three street lamps, a telephone kiosk, a skip, a works vehicle, a pylon and two telegraph poles. No track places them. EXTRAS's row STREET PROPS puts up 94, 3 to 8 a track.</p>
+<ul>
+<li>Each stands where no car can go: behind a low wall, or in a yard. So there is no collision to deal with.</li>
+<li>The race is the same with and without them: the same cars, places and random numbers. Not in the rain, whose drops draw random numbers by the time a picture takes.</li>
+<li>They cost at most 1.7 % of the race's frames.</li>
+<li>They are not shown over the link.</li>
+</ul>
+<p>The trap was the game's reserve of 32 objects. It looks free, but the dust of the tyres and the traffic fill it. A first version kept the props there: one piece of dust refused was enough to change the whole race. The props now have their own place, after that reserve.</p>
+<p>The second trap was the renderer. It draws from the farthest to the nearest, with no depth buffer, and keeps near objects for the end. So a prop in a wrong place shows in front of the wall that should hide it. Of the first 120 places, 56 had such a fault; they were made again with rules taken from the code.</p>
+<h3>Three window tints</h3>
+<p>The game names three window tints, but its garage only offers the paints' 48 colours. They now follow those colours, in the same list: grey glass, darker and darker.</p>
+<ul>
+<li>They are free, as every look is, and open as the parts' catalogue moves on.</li>
+<li>As with the cartridge's colours, the player's glass shows on the opponents too.</li>
+<li>The save has a plain dark colour, and the number of the tint in spare bits. So the original cartridge reads that save without a fault, but keeps the colour alone.</li>
+<li>Over the link, no tint goes through the cable: each console shows a tint of its own profile on both cars. The cartridge always takes that of car 6, a new profile's first one, and its save then keeps that car in place of the player's. The augmented build puts both right: it shows the current car's tint and keeps that car (<a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/augmented/link_car.c"><code>link_car.c</code></a>). So an augmented console can play against an original cartridge.</li>
+</ul>
+<h3>Checked</h3>
+<ul>
+<li>The 18 cars with each tint in the garage, and races on circuits and drags.</li>
+<li>Three races between linked consoles, two of them with the original cartridge: no car apart, tints intact, and the player's car kept by the augmented build.</li>
+<li>The 48 colours, for the glass and the paint, against the cartridge: the same pictures.</li>
+<li>Every prop's place against the plans of the cities, and races compared frame by frame with and without them.</li>
+</ul>
+
+<h2 id="fautes">The game's faults put right <span class="ev ev-emu">observed (emulator)</span></h2>
+<p>The augmented build always puts these faults right, without a switch: nobody would choose to keep them.</p>
+<div class="scroll"><table><tr><th>On the cartridge</th><th>In the augmented build</th></tr>
+<tr><td>PLAYER STATS' fastest speed can fall: kept in miles an hour, it is read back as km/h</td><td>it can only rise. A race that starts from 148 and reaches 128 leaves 148</td></tr>
+<tr><td>Over the link, one count of the jump for two cars: silent landings, jumps not kept</td><td>a count for each car: the player hears their landings and keeps their jumps</td></tr>
+<tr><td>Over the link, the other player's car counts in the speed, the nitrous, the rubber and the best jump</td><td>the player's car alone counts</td></tr>
+<tr><td>In a linked drag, an engine can blow on one console alone, and a player lose their results</td><td>both consoles heat and wait at the same pace: the engine blows on the same frame, and both show the results</td></tr>
+<tr><td>A player who hides the race display has no time limit, alone or over the link: the clock's routine is the one that watches it. A career time trial of 5 minutes, finished in 8:47 (the clock moved on for the test), is won and paid</td><td>the limits hold for everyone, with or without the display: timed out in a time trial or a drift, disqualified after ten minutes elsewhere</td></tr>
+<tr><td>After a linked race the player finds car 6 in place of their own</td><td>their car is kept (<a href="#decor">window tints</a>)</td></tr>
+</table></div>
+<ul>
+<li>Checked between linked consoles on a circuit and the four drag roads: no car apart, against the original cartridge too.</li>
+<li>Against an original cartridge, each console's engines keep their own pace: the augmented build is needed on both sides.</li>
+<li>The time limits, tried in twelve kinds of race (<code>probe_augmented_clock.py</code>): the same end, message, wins and losses with and without the display. Without it, nothing warns that the time is running out.</li>
+<li>A speed record that the cartridge has already lowered does not rise back by itself.</li>
+</ul>
+<p>The code is in <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/augmented/link_race.c"><code>link_race.c</code></a> and <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/augmented/race_clock.c"><code>race_clock.c</code></a>, but for the fastest speed: a single instruction changed, described in <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/augmented/features.json"><code>features.json</code></a>.</p>
+
+<h2 id="construire">Making the augmented build</h2>
+<p><code>scripts/build_augmented.py --rom ROM</code> writes <code>build/nfsu2_augmented.gba</code>, not to be published since it holds the game. <code>--set rain=</code> chooses the rain of a console that has no saved choice yet (<code>off</code> by default). <code>--base</code> starts from the modified ROM of <a href="rebuild-and-modify.html">Rebuild and modify</a>.</p>
+<p>The new code is C, in <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/augmented/rain.c"><code>augmented/</code></a>, put in the 464,656 free bytes at the end of the cartridge. The game jumps to it through short relays, kept in floating-point routines that never run. The tool checks every byte before changing it.</p>
+
+<h2 id="etat">How to read the tables</h2>
+<ul>
+<li><strong>Whole</strong>: only an entry is missing. <strong>Nearly whole</strong>: a few changes. <strong>Partial</strong>: a part is to be written again. <strong>Trace</strong>: a name or a table, without the rest.</li>
+<li><strong>Seen</strong>: shown or measured on mGBA with a changed copy of the ROM. Without that word, it is a reading of the code.</li>
+</ul>
+
+<h2 id="menus">Settings and menus</h2>
+<div class="scroll"><table><tr><th>Content</th><th>State</th><th>What it takes</th></tr>
+<tr><td>The makers' event editor, eighteen settings (<code>EventEditor_Run</code>)</td><td>nearly whole, seen; <strong>opened by EXTRAS</strong></td><td>nothing; in the cartridge, three settings of eighteen act</td></tr>
+<tr><td>Starting one of the 80 events from that editor</td><td><strong>switched on</strong>, in the editor</td><td>nothing</td></tr>
+<tr><td>HEAVY traffic, eight vehicles</td><td><strong>switched on</strong>, in EXTRAS</td><td>nothing; 1 to 3 % of the smoothness</td></tr>
+<tr><td>The difficulty in the custom race</td><td><strong>switched on</strong>, in EXTRAS</td><td>nothing; in a drag the cartridge's HARD was slower than DEFAULT: it is corrected</td></tr>
+<tr><td>CATCH UP, shown but without effect</td><td><strong>switched on</strong>, in the custom race</td><td>nothing; the random race ignores it</td></tr>
+<tr><td>A choice of weather</td><td><strong>rain switched on</strong>, in EXTRAS</td><td>the snow is only a word: all of it would have to be written</td></tr>
+<tr><td>The juke box and the sound test</td><td><strong>switched on</strong>, in EXTRAS</td><td>nothing; the save already had a place for the song chosen</td></tr>
+<tr><td>Everything opened at once (<code>UnlockAll_Run</code>)</td><td><strong>switched on</strong>, in EXTRAS</td><td>nothing; the career is marked as finished</td></tr>
+<tr><td>The license: name, age, home town</td><td><strong>switched on</strong>, from the profile's page</td><td>nothing; <a href="#habillage">told above</a></td></tr>
+<tr><td>The credits from the pause</td><td><strong>switched on</strong>, in the pause's options</td><td>nothing</td></tr>
+<tr><td>The choice after an event</td><td>nearly whole, seen</td><td>little use: it repeats the results' menu</td></tr>
+</table></div>
+
+<h2 id="modes">Game modes</h2>
+<div class="scroll"><table><tr><th>Content</th><th>State</th><th>What it takes</th></tr>
+<tr><td>The <strong>sprint</strong>, a seventh type of race</td><td><strong>switched on</strong>, in the menu of race types</td><td>nothing; the save has no room for its records</td></tr>
+<tr><td>The <strong>underground mode</strong>: ten rivals, then four lists of twenty, fees, nights</td><td><strong>switched on</strong>, in EXTRAS</td><td>nothing; its save needs a larger chip than the cartridge's</td></tr>
+<tr><td>A <strong>survival</strong> race: thrown objects, 256 points of health a car</td><td><strong>switched on</strong>, in EXTRAS</td><td>nothing; the aim, the bar and the burst are made again</td></tr>
+<tr><td>Sprint, drift and lap knock-out over the link</td><td>partial</td><td>the exchange of the results; left aside: a large piece of work, and both players would need the augmented build</td></tr>
+<tr><td>A handicap, the opponents' skill, a turning view, an engine timing, several saves</td><td>only the text is left</td><td>all to be written</td></tr>
+</table></div>
+
+<h2 id="course">During a race</h2>
+<div class="scroll"><table><tr><th>Content</th><th>State</th><th>What it takes</th></tr>
+<tr><td>A map of the streets in a corner (<code>Map_DrawNode</code>)</td><td><strong>made again</strong>, in EXTRAS</td><td>nothing; the makers' takes a race from 14 to 4 frames a second</td></tr>
+<tr><td>A second engine sound (effects <a href="../output/effects/effect_21.wav">21</a> and <a href="../output/effects/effect_28.wav">28</a>)</td><td><strong>switched on</strong>, in EXTRAS</td><td>nothing; for tuned engines only</td></tr>
+<tr><td>The count-down's beeps and the sound of a purchase</td><td><strong>switched on</strong>, in EXTRAS</td><td>nothing; the game asked for an empty sound</td></tr>
+<tr><td>The sound driver's echo, in tunnels</td><td><strong>made again</strong>, in EXTRAS</td><td>nothing; about 4 % of the smoothness under a roof</td></tr>
+<tr><td>A second piece of music that interrupts the first and gives it back where it was</td><td>whole, seen in the driver</td><td>a use: a jingle or the pause</td></tr>
+<tr><td>An SUV in the traffic (model 36)</td><td><strong>switched on</strong>, in EXTRAS</td><td>nothing; it comes with the heavy traffic</td></tr>
+<tr><td>Street lamps, a kiosk, a skip, a works vehicle, a pylon, poles</td><td><strong>switched on</strong>, in EXTRAS</td><td>nothing; <a href="#decor">told above</a></td></tr>
+<tr><td>A skyscraper, a fountain</td><td>partial, seen</td><td>their pictures are not in the cartridge: they would have to be drawn anew</td></tr>
+</table></div>
+
+<h2 id="garage">In the garage</h2>
+<div class="scroll"><table><tr><th>Content</th><th>State</th><th>What it takes</th></tr>
+<tr><td>Three performance kits (street, pro, extreme)</td><td><strong>made again</strong>, in the garage</td><td>nothing; only the names were left</td></tr>
+<tr><td>Three window tints</td><td><strong>made again</strong>, in the garage</td><td>nothing; <a href="#decor">told above</a></td></tr>
+<tr><td>A grade for the car (<code>Career_GradeCar</code>)</td><td><strong>made again</strong>, in EXTRAS</td><td>nothing; in the cartridge its best grade, 4, can never come out</td></tr>
+<tr><td>Rims 19 and 20, vinyls 43 to 55, roof scoops 7 to 9</td><td>trace</td><td>the names exist, the pictures do not: they would have to be drawn for 18 cars</td></tr>
+</table></div>
+<p>To leave alone: <code>STATE_EMPTY</code>, the empty pause page, the old link modes, the shocks between turned boxes, race pictures 2, 3, 4 and 115. Nothing is left of them, or the game has better.</p>
+
+<h2 id="plan">The order proposed</h2>
+<p>Every step is done. What is left is to judge the balance of the underground mode and of the survival race, with the pad in hand (<a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/STATUS.md#open-questions">question Q3</a>). Over the link the survival and the street props stay off: two consoles with them on, or one alone facing the cartridge, play the same race as two cartridges.</p>
+<ol>
+<li><strong>The frame (done)</strong>: an EXTRAS menu with a switch for each content, kept in six free bytes of the save.</li>
+<li><strong>Quick wins (done)</strong>: engine, beeps, purchase, juke box, difficulty, catch-up, SUV, heavy traffic, everything opened.</li>
+<li><strong>Races (done)</strong>: sprint, an event chosen in the editor, the map of the streets, the echo.</li>
+<li><strong>The underground mode (done)</strong>, the largest piece.</li>
+<li><strong>Survival (done)</strong>, in a small form, after a measured trial: room in memory, shots that hit, frames a second.</li>
+<li><strong>Dressing (done)</strong>: kits, license, credits, grade, street props and window tints.</li>
+</ol>
+<p>Three rules for the whole: a race already draws as fast as it can, so every addition costs frames; over the link, only drawing and sound may change; with everything off, the game must stay the cartridge's, but for faults put right.</p>
+<p class="source">Sources: <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_AUGMENTED_BUILD.md">docs/NFSU2_AUGMENTED_BUILD.md</a> (addresses, traps and the whole plan); <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/scripts/build_augmented.py"><code>build_augmented.py</code></a>; <code>probe_augmented_rain.py</code>, <code>_extras</code>, <code>_races</code>, <code>_sounds</code>, <code>_sprint</code>, <code>_editor</code>, <code>_map</code>, <code>_echo</code> and <code>_underground</code>, <code>_survival</code>, <code>_kits</code>, <code>_license</code>, <code>_dressing</code>, <code>_props</code>, <code>_tints</code>, <code>_tint_link</code>. How these contents were found: <a href="engine-overview.html#jamais">Overview</a>.</p>
+
+<!-- wiki:auto footer -->
+<footer><p>Blocks generated by <code>scripts/build_wiki.py build</code> from output/code_map.json (map of 2026-12-26 02:28 UTC), the decompilation log, STATUS.md and the asset manifests. The text around the blocks is written by hand from <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a> and the specs; where they disagree, those documents decide.</p><p>Images, sounds and models are extracted from the cartridge and stay local (untracked folders); see <a href="index.html#regenerer">how to regenerate them</a>.</p></footer>
+<!-- /wiki:auto footer -->
+</main></div></body></html>

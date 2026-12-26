@@ -1,0 +1,329 @@
+{
+  "extras": {
+    "summary": "EXTRAS, a seventh row of the main menu: a switch for each content, kept in the save, the juke box, the sound test, everything opened, and the makers' event editor",
+    "needs": ["races", "sounds", "rain", "editor", "map", "echo", "underground", "survival", "kits", "license", "grade",
+              "props", "pause_credits"],
+    "sources": ["extras.c"],
+    "options": {
+      "rain": {
+        "define": "RAIN_FIRST",
+        "values": {"off": 0, "light": 1, "heavy": 2, "random": 3},
+        "default": "off",
+        "what": "the rain of a console whose save has no switches yet"
+      }
+    },
+    "hooks": [
+      {"in": "Save_Load", "call": "Save_Parse", "to": "Extras_Parse"},
+      {"in": "Save_Load", "call": "Profile_Reset", "to": "Extras_NewSave"},
+      {"in": "Save_Write", "call": "Save_Pack", "to": "Extras_Pack"}
+    ],
+    "tables": [
+      {"at": "sMainMenuRows", "entry": 6, "old": 456, "new": "sExtrasTitle"},
+      {"at": "sScreenRunners", "entry": 5, "old": "EventEditor_Run", "new": "Extras_Run"}
+    ],
+    "patches": [
+      {"at": "MainMenu_Run", "offset": 112, "old": "3b1c", "new": "0123",
+       "why": "moreRows for MainMenu_Draw: adds r3, r7, #0 becomes movs r3, #1 (r7 is also the 0 of two variables)"},
+      {"at": "MainMenu_Run", "offset": 642, "old": "09d0", "new": "c046",
+       "why": "DOWN's own test of moreRows: beq becomes nop"}
+    ]
+  },
+  "races": {
+    "summary": "the races' settings of EXTRAS (difficulty, heavy traffic with one kind more), CATCH UP obeyed, the second engine; the makers' editor is for its own race",
+    "needs": ["extras"],
+    "sources": ["races.c"],
+    "hooks": [
+      {"in": "Race_SetUpFromContext", "call": "Settings_Apply", "to": "Races_ApplySettings"},
+      {"in": "Car_DriveToAim", "call": "CatchUp_ScaleSpeed", "to": "Races_ScaleSpeed"},
+      {"in": "RaceScene_OpenCareer", "call": "Traffic_SetUpLevels", "to": "Races_SetUpLast"}
+    ],
+    "tables": [
+      {"at": "Traffic_Spawn", "entry": 369, "old": "sTrafficVehicleModels", "new": "sVehicleModels"}
+    ]
+  },
+  "editor": {
+    "summary": "the makers' event editor starts the race that its fields describe, any of the career's eighty events among them, outside the career",
+    "needs": ["extras"],
+    "sources": ["editor.c"],
+    "hooks": [
+      {"in": "FrontEnd_OpenScreen", "call": "FrontEnd_GoToScreenNow", "to": "Editor_GoToScreenNow"},
+      {"in": "RaceScene_OpenCareer", "call": "World_SetUpEntities", "to": "Editor_SetUpEntities"},
+      {"in": "Car_RunOnPath", "call": "Car_SetUpEntity", "to": "Editor_SetUpCar"},
+      {"in": "Car_FollowPath", "call": "Career_GetCircuitLevel", "to": "Editor_GetCircuitLevel"},
+      {"in": "Hud_SetUpMode", "call": "Hud_SetTimeLeft", "to": "Editor_SetTimeLeft"},
+      {"in": "Race_RunFrame", "call": "Drift_ScoreFrame", "to": "Editor_ScoreFrame"},
+      {"in": "Results_Open", "call": "Results_CheckRecords", "to": "Editor_CheckRecords"}
+    ],
+    "tables": [
+      {"at": "sScreenRunners", "entry": 10, "old": "CreditsMenu_Run", "new": "Editor_Run"}
+    ]
+  },
+  "race_clock": {
+    "summary": "the time limits hold with the race display off: the cartridge looks at them while it draws the clock",
+    "needs": ["editor"],
+    "sources": ["race_clock.c"],
+    "hooks": [
+      {"in": "Race_RunFrame", "call": "Hud_SetUpMode", "to": "RaceClock_SetUpMode"}
+    ]
+  },
+  "sounds": {
+    "summary": "the count-down's beeps, which the game asks for and nobody hears, and a sound for what is bought",
+    "needs": ["extras"],
+    "sources": ["sounds.c"],
+    "hooks": [
+      {"in": "Countdown_Run", "call": "Sound_PlayEvent", "to": "Sounds_PlayDigit", "times": 3},
+      {"in": "CarMenu_Run", "call": "Sound_PlayEvent", "to": "Sounds_PlayBought", "offset": 650},
+      {"in": "PackageGroup_Run", "call": "Sound_PlayEvent", "to": "Sounds_PlayBought", "offset": 462},
+      {"in": "Garage_Run", "call": "Save_Write", "to": "Sounds_SaveCar", "times": 2}
+    ]
+  },
+  "rain": {
+    "summary": "it rains in the races: the game's own rain, switched on in EXTRAS, with a new drop",
+    "needs": ["extras"],
+    "sources": ["rain.c"],
+    "hooks": [
+      {"in": "RaceScene_OpenCareer", "call": "SpriteList_Create", "to": "Rain_CreateEffects"},
+      {"in": "Race_RunFrame", "call": "Countdown_Run", "to": "Rain_RunFrame"},
+      {"in": "RaceScreen_Open", "call": "Hud_Reset", "to": "Rain_HideForPause"}
+    ]
+  },
+  "sprint": {
+    "summary": "SPRINT, a seventh race type: from one place to another, once, on the four drag roads and on half of eight circuits, both ways",
+    "needs": ["extras", "races"],
+    "sources": ["sprint.c"],
+    "hooks": [
+      {"in": "RaceScene_OpenCareer", "call": "World_SetUpEntities", "to": "Sprint_SetUpEntities"},
+      {"in": "RacingCar_RunByState", "call": "PlayerCar_SetUp", "to": "Sprint_SetUpPlayer"},
+      {"in": "Car_RunOnPath", "call": "Car_SetUpEntity", "to": "Sprint_SetUpOpponent"},
+      {"in": "Race_RunFrame", "call": "Car_UpdateLapProgress", "to": "Sprint_UpdateLapProgress"},
+      {"in": "FinishLine_Run", "call": "Race_IsSprint", "to": "Sprint_EndsAtAnyArrival"},
+      {"in": "Race_RunFrame", "call": "Race_KeepCarPlace", "to": "Sprint_KeepCarPlace"},
+      {"in": "PlayerCar_Drive", "call": "Traffic_SpawnByPlayer", "to": "Sprint_SpawnTraffic"},
+      {"in": "Race_RunFrame", "call": "Hud_SetUpMode", "to": "Sprint_SetUpDisplay"},
+      {"in": "Race_RunFrame", "call": "Animator_Draw", "to": "Sprint_DrawDisplay"},
+      {"in": "Race_GatherResults", "call": "RaceTime_ForecastWhole", "to": "Sprint_ForecastTime"},
+      {"in": "Results_Open", "call": "Results_CheckRecords", "to": "Sprint_CheckRecords"},
+      {"in": "Results_Open", "call": "Results_DrawModePicture", "to": "Sprint_DrawResults"},
+      {"in": "Results_TurnPage", "call": "Results_DrawModePicture", "to": "Sprint_DrawResults"},
+      {"in": "Results_Run", "call": "Results_DrawModePicture", "to": "Sprint_DrawResults"}
+    ],
+    "tables": [
+      {"at": "sScreenRunners", "entry": 2, "old": "RaceType_Run", "new": "Sprint_RunRaceType"},
+      {"at": "sScreenRunners", "entry": 4, "old": "CustomRace_Run", "new": "Sprint_RunSettings"}
+    ],
+    "patches": [
+      {"at": "sTrackMenus", "offset": 82, "old": "0100aa0101000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000", "new": "0c00aa010100b3010500b2010300b0010700b9010d00ab010f00b0011b00ae011500ac011100af011700b8010b00b1011900", "why": "the sprint's menu, a record of 82 bytes: how many tracks, then a name (TEXT_TRACK*) and a track (TRACK_*) each; the four drag roads, then eight circuits"},
+      {"at": "sTrackGates", "offset": 12, "old": "000000000000000000000000", "new": "0001020f06070e0c090d080f", "why": "their gates, the same as in the drag's and the circuits' menus"},
+      {"at": "Results_TurnPage", "offset": 108, "old": "1cb61008", "new": "10b61008", "why": "its table of the race modes: a sprint's results have the circuit's two pages, not one"}
+    ]
+  },
+  "map": {
+    "summary": "a map of the streets round the car in a corner of the race, turned with it: the path, the finish line, the opponents",
+    "needs": ["extras"],
+    "sources": ["map.c"],
+    "hooks": [
+      {"in": "Race_RunFrame", "call": "Hud_SetUpMode", "to": "Map_SetUpMode"}
+    ]
+  },
+  "echo": {
+    "summary": "the engine and the other effects echo under a roof, the music does not",
+    "needs": ["extras"],
+    "sources": ["echo.c"],
+    "hooks": [
+      {"in": "Driver_FlipBuffers", "call": "Mixer_MixEffects", "to": "Echo_MixEffects"}
+    ]
+  },
+  "underground": {
+    "summary": "the abandoned underground mode, opened from EXTRAS: its rivals, nights, fees and purses, played to the end and kept apart from the career",
+    "needs": ["extras", "sprint"],
+    "sources": ["underground_texts.c", "underground_pages.c", "underground.c"],
+    "hooks": [
+      {"in": "UndergroundIntro_Run", "call": "NewGame_Start", "to": "Ug_StartGame"},
+      {"in": "UndergroundIntro_Run", "call": "Text_ResolveString", "to": "Ug_GetIntro"},
+      {"in": "UndergroundIntro_Draw", "call": "Text_ResolveString", "to": "Ug_GetIntro"},
+      {"in": "UndergroundMenu_Run", "call": "UndergroundMenu_Draw", "to": "Ug_DrawMenu"},
+      {"in": "UndergroundMenu_Run", "call": "Event_CanAffordAny", "to": "Ug_CanAfford"},
+      {"in": "UndergroundMenu_Run", "call": "Events_PrepareAfterRace", "to": "Ug_GoToNextNight"},
+      {"in": "UndergroundMenu_Run", "call": "MessageBox_Show", "to": "Ug_ShowSaved"},
+      {"in": "RivalChoice_Run", "call": "DrawsRow_Draw", "to": "Ug_DrawRivals"},
+      {"in": "RivalMessage_Run", "call": "Text_ResolveString", "to": "Ug_ChooseMessage"},
+      {"in": "RivalMessage_Draw", "call": "Text_ResolveString", "to": "Ug_GetMessage"},
+      {"in": "StringWindow_Run", "call": "StringWindow_Draw", "to": "Ug_DrawNotice"},
+      {"in": "EventBoard_Run", "call": "EventBoard_Draw", "to": "Ug_DrawBoard"},
+      {"in": "StubList_Run", "call": "StubList_Draw", "to": "Ug_DrawInformation"},
+      {"in": "TextWindow_Run", "call": "Text_ResolveString", "to": "Ug_GetEnd"},
+      {"in": "TextWindow_Draw", "call": "Text_ResolveString", "to": "Ug_GetEnd"},
+      {"in": "RivalChallenge_Run", "call": "Text_ResolveString", "to": "Ug_GetFreeRace"},
+      {"in": "RivalChallenge_Run", "call": "RivalChallenge_Draw", "to": "Ug_DrawFreeRace"},
+      {"in": "FeeScreen_Run", "call": "Reward_CountUnlocked", "to": "Ug_CountRewards"},
+      {"in": "Event_SetUpRace", "call": "CarList_GetTradedCarRow", "to": "Ug_SetUpRace"},
+      {"in": "Results_DrawFinishTable", "call": "Text_DrawLine", "to": "Ug_DrawOpponent", "times": 2},
+      {"in": "Results_Run", "call": "Results_TurnPage", "to": "Ug_TurnPage", "times": 3},
+      {"in": "TrackList_Draw", "call": "Text_DrawStyled", "to": "Ug_DrawRow", "times": 2},
+      {"in": "RaceSettings_Draw", "call": "Text_DrawStyled", "to": "Ug_DrawRow", "times": 5},
+      {"in": "RaceOptions_Draw", "call": "Text_DrawStyled", "to": "Ug_DrawRow", "times": 6},
+      {"in": "UndergroundIntro_Draw", "call": "Picture_DrawWithFlags", "to": "Ug_DrawPicture"},
+      {"in": "RivalMessage_Draw", "call": "Picture_DrawWithFlags", "to": "Ug_DrawPicture"},
+      {"in": "FeeScreen_Draw", "call": "Picture_DrawWithFlags", "to": "Ug_DrawPicture"},
+      {"in": "RaceSettings_Draw", "call": "Picture_DrawWithFlags", "to": "Ug_DrawPicture", "times": 3},
+      {"in": "DriftLaps_Draw", "call": "Picture_DrawWithFlags", "to": "Ug_DrawPicture", "times": 3},
+      {"in": "RaceOptions_Draw", "call": "Picture_DrawWithFlags", "to": "Ug_DrawPicture", "times": 4},
+      {"in": "TrackList_Draw", "call": "Picture_DrawWithFlags", "to": "Ug_DrawPicture"},
+      {"in": "DriftChallenge_Draw", "call": "Picture_DrawWithFlags", "to": "Ug_DrawPicture"},
+      {"in": "TextWindow_Draw", "call": "Picture_DrawWithFlags", "to": "Ug_DrawPicture"},
+      {"in": "Save_Load", "call": "Eeprom_Configure", "to": "Chip_Choose"},
+      {"in": "Save_Write", "call": "Eeprom_Configure", "to": "Chip_Keep"},
+      {"in": "Save_Write", "call": "Save_Pack", "to": "Ug_PackCareer"},
+      {"in": "Profile_Delete", "call": "Profile_Reset", "to": "Ug_ResetProfile"}
+    ],
+    "replaces": [
+      {"at": "ShownPage_CopyFullPicture", "to": "Ug_DrawBackground"},
+      {"at": "Dialog_DrawArrowFrames", "to": "Ug_DrawNoArrows"},
+      {"at": "Dialog_LightUpArrow", "to": "Ug_LightUpArrow"},
+      {"at": "Dialog_LightDownArrow", "to": "Ug_LightDownArrow"},
+      {"at": "Underground_KeepState", "to": "Ug_KeepState"},
+      {"at": "Save_DeleteCurrentGame", "to": "Ug_DeleteGame"}
+    ],
+    "tables": [
+      {"at": "sScreenRunners", "entry": 21, "old": "PauseRows_Run", "new": "Ug_OpenMode"},
+      {"at": "sDialogRunners", "entry": 0, "old": "UndergroundStart_Run", "new": "Ug_RunStart"},
+      {"at": "sDialogRunners", "entry": 10, "old": "CustomizeCar_Run", "new": "Ug_RunCustomize"},
+      {"at": "sStateOpeners", "entry": 4, "old": "FrontEnd_OpenFirst", "new": "Ug_OpenFirst"},
+      {"at": "sStateOpeners", "entry": 19, "old": "FrontEnd_OpenScreen", "new": "Ug_OpenScreen"},
+      {"at": "sStateOpeners", "entry": 20, "old": "FrontEnd_OpenBack", "new": "Ug_OpenBack"}
+    ],
+    "patches": [
+      {"at": "RivalChoice_Run", "offset": 1190, "old": "0620", "new": "0c20", "why": "a sprint's track is drawn among the twelve of its menu, not the first six (rival two places above)"},
+      {"at": "RivalChoice_Run", "offset": 1194, "old": "0820", "new": "0420", "why": "a drag's among four, not eight"},
+      {"at": "RivalChoice_Run", "offset": 1198, "old": "1020", "new": "0c20", "why": "a drift's among twelve, not sixteen"},
+      {"at": "RivalChoice_Run", "offset": 1586, "old": "0620", "new": "0c20", "why": "the same three for the rival just above: a sprint's"},
+      {"at": "RivalChoice_Run", "offset": 1590, "old": "0820", "new": "0420", "why": "a drag's"},
+      {"at": "RivalChoice_Run", "offset": 1594, "old": "1020", "new": "0c20", "why": "a drift's"},
+      {"at": "EventSlots_SetUp", "offset": 444, "old": "f132", "new": "5132", "why": "keepWon cleared in the slot 1, not in a slot 21 that is the second letter of the player's name"},
+      {"at": "Main_Start", "offset": 60, "old": "f220c000", "new": "98200001", "why": "the context's room, 0x980 bytes and not 0x790: struct Underground after the switches"}
+    ]
+  },
+  "survival": {
+    "summary": "a custom circuit whose opponents throw fire at the player: four hits are borne, a lap done gives the health back",
+    "needs": ["extras", "editor", "underground"],
+    "sources": ["survival.c"],
+    "hooks": [
+      {"in": "Race_RunFrame", "call": "Hud_SetUpMode", "to": "Survival_SetUpMode"},
+      {"in": "ThrownObject_Run", "call": "Glow_Draw", "to": "Survival_DrawFire"},
+      {"in": "Results_Open", "call": "Results_CheckRecords", "to": "Survival_CheckRecords"}
+    ],
+    "tables": [
+      {"at": "sEntityRoutines", "entry": 22, "old": "Burst_Run", "new": "Survival_RunBurst"}
+    ]
+  },
+  "kits": {
+    "summary": "the three performance kits, which the cartridge only names: a whole level of packages bought at once, in three more rows of PERFORMANCE",
+    "needs": ["extras"],
+    "sources": ["kits.c"],
+    "hooks": [
+      {"in": "Performance_Run", "call": "Performance_Draw", "to": "Kits_DrawPerformance"},
+      {"in": "Performance_Run", "call": "FrontEnd_GoToScreen", "to": "Kits_GoToScreen"}
+    ],
+    "patches": [
+      {"at": "Performance_Run", "offset": 408, "old": "0928", "new": "0c28", "why": "DOWN scrolls through thirteen rows, not ten: cmp r0, #9 becomes cmp r0, #12"}
+    ]
+  },
+  "license": {
+    "summary": "the driver's licence, which nothing opened: name, age and home town, from VIEW PROFILE, kept in the save",
+    "sources": ["license.c"],
+    "hooks": [
+      {"in": "Save_Load", "call": "Save_Parse", "to": "License_Parse"},
+      {"in": "Save_Write", "call": "Save_Pack", "to": "License_Pack"},
+      {"in": "EditLicense_Run", "call": "EditLicense_Draw", "to": "License_DrawEditor"},
+      {"in": "EditLicense_Run", "call": "NameEntry_Open", "to": "License_OpenKeyboard", "times": 2},
+      {"in": "AgeScreen_Run", "call": "AgeScreen_Draw", "to": "License_DrawAge"},
+      {"in": "NameEntry_Run", "call": "NameEntry_Frame", "to": "License_RunKeyboard"}
+    ],
+    "tables": [
+      {"at": "sScreenRunners", "entry": 25, "old": "ViewProfile_Run", "new": "License_RunProfile"}
+    ]
+  },
+  "grade": {
+    "summary": "four stars in the garage for how far a car is built: the makers' grade, which nothing asked for, with a top that can be reached",
+    "needs": ["extras"],
+    "sources": ["grade.c"],
+    "hooks": [
+      {"in": "Garage_Run", "call": "Garage_DrawCarPanel", "to": "Grade_DrawCarPanel"}
+    ]
+  },
+  "props": {
+    "summary": "lamps, telephone kiosks, road works and telegraph poles by the streets of the four cities, that no track places",
+    "needs": ["extras"],
+    "sources": ["props.c"],
+    "hooks": [
+      {"in": "RaceScene_OpenCareer", "call": "World_Load", "to": "Props_LoadWorld"},
+      {"in": "RaceScene_OpenCareer", "call": "World_SetUpEntities", "to": "Props_SetUpEntities"}
+    ]
+  },
+  "pause_credits": {
+    "summary": "CREDITS can be chosen in the OPTIONS of a race's pause, and shows the real pages",
+    "needs": [],
+    "sources": ["pause_credits.c"],
+    "hooks": [
+      {"in": "RaceEnd_Run", "call": "CreditsMenu_Run", "to": "PauseCredits_Run", "times": 2}
+    ],
+    "patches": [
+      {"at": "OptionsMenu_Run", "offset": 610, "old": "012a", "new": "022a",
+       "why": "DOWN from the pause: the cursor goes past LANGUAGE to CREDITS (cmp r2, #1 becomes #2)"},
+      {"at": "OptionsMenu_Draw", "offset": 140, "old": "04d0", "new": "04e0",
+       "why": "CREDITS drawn as any row, not grey, from the pause: beq becomes b"}
+    ]
+  },
+  "tints": {
+    "summary": "the three window tints that the cartridge names and does not sell: grey glass, darker by grade, after the 48 colours of the garage's TINTS",
+    "needs": [],
+    "sources": ["tints.c"],
+    "hooks": [
+      {"in": "CarMenu_Run", "call": "Steps_FindStep", "to": "Tints_FindStep"},
+      {"in": "CarMenu_Draw", "call": "Steps_FindStep", "to": "Tints_FindStep"},
+      {"in": "CarMenu_Draw", "call": "FrontEnd_DrawRightArrow", "to": "Tints_DrawRightArrow", "times": 2},
+      {"in": "GarageScene_RunFrame", "call": "Car_TintWindows", "to": "Tints_LightWindows"},
+      {"in": "Race_RunFrame", "call": "Car_TintWindows", "to": "Tints_LightWindows"},
+      {"in": "Save_Write", "call": "Save_Pack", "to": "Tints_Pack"},
+      {"in": "Save_Load", "call": "Save_Parse", "to": "Tints_Parse"}
+    ],
+    "tables": [
+      {"at": "sGarageRows", "entry": 43, "old": "sPaintTexts", "new": "sTintTexts"}
+    ],
+    "patches": [
+      {"at": "CarMenu_Run", "offset": 1814, "old": "0128", "new": "0028",
+       "why": "RIGHT: the paint alone stops at 47, the tint at its own field's highest (cmp r0, #1 becomes #0)"},
+      {"at": "sGarageFieldMaxLevels", "offset": 7, "old": "30", "new": "32",
+       "why": "the tint's highest, which nothing read: 50, not 48"}
+    ]
+  },
+  "link_car": {
+    "summary": "a race over the link shows the tint of the player's current car, and the save keeps that car: the cartridge takes car 6 for both",
+    "needs": [],
+    "sources": ["link_car.c"],
+    "hooks": [
+      {"in": "RaceScene_OpenCareer", "call": "LineInterrupt_EnableAgain", "to": "LinkCar_TintRace"},
+      {"in": "Results_Open", "call": "Save_Write", "to": "LinkCar_SaveResults"}
+    ]
+  },
+  "link_race": {
+    "summary": "over the link, each car has its own jumps, each player their own statistics, and both consoles heat a drag's engines alike",
+    "needs": [],
+    "sources": ["link_race.c"],
+    "hooks": [
+      {"in": "RacingCar_RunByState", "call": "RacingCar_Run", "to": "LinkRace_RunCar", "times": 2},
+      {"in": "RacingCar_Run", "call": "Car_HeatEngine", "to": "LinkRace_HeatEngine"},
+      {"in": "Race_RunFrame", "call": "Animator_Draw", "to": "LinkRace_DrawDisplay"},
+      {"in": "PlayerCar_Drive", "call": "Car_RunPhysics", "to": "LinkRace_RunPhysics"}
+    ]
+  },
+  "fastest_speed": {
+    "summary": "FASTEST SPEED is the fastest of all races: the cartridge reads it back in the wrong unit, and a slower race lowers it",
+    "needs": [],
+    "sources": [],
+    "patches": [
+      {"at": "PlayerCar_SetUp", "offset": 808, "old": "3c160000", "new": "93230000",
+       "why": "the speed to beat is made again from miles an hour (0x2393), as PlayerCar_Drive writes it, not from kilometres an hour (0x163C)"}
+    ]
+  }
+}

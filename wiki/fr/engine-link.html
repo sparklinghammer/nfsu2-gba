@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jeu en lien — NFSU2 GBA</title><link rel="stylesheet" href="../style.css"></head>
+<body><a class="skip" href="#contenu">Aller au contenu</a><div class="layout">
+<!-- wiki:nav -->
+<script src="../media.js"></script>
+<div class="langbar" role="navigation" aria-label="Langue"><a href="../engine-link.html" hreflang="en" lang="en" onclick="this.href=this.href.split('#')[0]+location.hash">English</a> · <strong aria-current="true" lang="fr">Français</strong></div>
+<nav class="side" aria-label="Navigation du wiki">
+<a class="brand" href="index.html">NFSU2 GBA — wiki du moteur</a>
+<h2>Wiki</h2><ul>
+<li><a href="index.html"><span>Accueil</span><span class="st st-redige">rédigé</span></a></li>
+</ul>
+<h2>Moteur</h2><ul>
+<li><a href="engine-overview.html"><span>Vue d&#x27;ensemble et mémoire</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-states.html"><span>États et écrans</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-world.html"><span>Le monde : secteurs et piste</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-entities.html"><span>Entités</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-cars.html"><span>Voitures : état et habillage</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-physics.html"><span>Physique des voitures</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-opponents.html"><span>Adversaires et trafic</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-rendering.html"><span>Rendu</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-hud.html"><span>HUD et affichage de course</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-audio.html"><span>Pilote audio</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-link.html" aria-current="page"><span>Jeu en lien</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-career.html"><span>Carrière, profil et sauvegarde</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-front-end.html"><span>Front end, titre et générique</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-libraries.html"><span>Bibliothèques</span><span class="st st-redige">rédigé</span></a></li>
+</ul>
+<h2>Assets</h2><ul>
+<li><a href="assets-models.html"><span>Modèles et textures</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-tracks.html"><span>Circuits et cartes</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-pictures.html"><span>Images et écrans</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-text.html"><span>Polices et texte</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-audio.html"><span>Musiques et effets</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-animations.html"><span>Animations et film-titre</span><span class="st st-redige">rédigé</span></a></li>
+</ul>
+<h2>Décompilation</h2><ul>
+<li><a href="rebuild-and-modify.html"><span>Reconstruire et modifier</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="hidden-content.html"><span>Contenu caché et version augmentée</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="progress.html"><span>Progression</span><span class="st st-genere">généré</span></a></li>
+</ul>
+</nav>
+<!-- /wiki:nav -->
+<main id="contenu">
+<div class="eyebrow">MOTEUR · MULTIJOUEUR</div>
+<h1>Le jeu en lien</h1>
+<p class="intro">Le multijoueur passe par le câble link en mode multijoueur. Chaque console a un enregistrement de 16 octets que le pilote série échange à chaque trame ; le même enregistrement sert au salon, au choix de la course et à la course elle-même. Le code du jeu est apparié, et la liaison a été jouée par deux consoles émulées.</p>
+
+<h2 id="pilote">Le pilote série</h2>
+<p>La couche <code>serial</code> (<code>0x08133AF0..0x081358DC</code>) contient le pilote du câble, qui se déclare par la chaîne de bibliothèque <code>MultiSioSync4Sio32Load010918</code>, et le limiteur de trames. <code>Serial_OpenMulti</code> met <code>SIOCNT</code> en mode multijoueur. L'enregistrement de cette console est <code>gLinkSelf</code> (<code>0x03006520</code>), ceux des joueurs suivent à partir de <code>gLinkPlayers</code> (<code>0x03006530</code>), l'état et le nombre de joueurs sont dans <code>gLinkStatus</code> (<code>0x03006550</code>). <span class="ev ev-read">lu</span></p>
+<p>Cette bibliothèque est compilée <strong>sans optimisation</strong> (<code>-O0</code>) : chaque fonction garde un cadre dans <code>r7</code> et chaque valeur passe par la mémoire, et l'état est écrit par des champs de bits de 16 bits (un enregistrement relit le demi-mot, l'efface entier, puis y met la valeur). Ses quatre premières routines sont appariées (<code>link_serial.c</code>) : remise à zéro de l'état, des deux enregistrements des joueurs et du tampon de 264 octets (par le <code>CpuSet</code> du BIOS), port remis en usage général, session ouverte en mode multijoueur (bit 3 de l'état), erreur notée (bit 2) quand le minuteur <code>+0x14</code> est épuisé. <span class="ev ev-match">apparié</span></p>
+<p>L'étape de connexion qui suit (<code>Link_ConnectRound</code>, dans <code>link_serial.c</code>) est appariée : elle envoie l'enregistrement avec un genre 2 et une marque 25, attend l'interruption série, compte les joueurs qui répondent avec la même marque, et ne retient une session qu'après plus de 30 trames stables ; la première console devient l'hôte (bit 0). Le test du bit de cette console s'écrit avec un reste (<code>% 16</code>) plutôt qu'un masque, que le compilateur réécrirait. <span class="ev ev-match">apparié</span> Le limiteur de trames, au début de la couche, est aussi en C : il dort dans le <em>Halt</em> du BIOS (<code>swi 2</code>, écrit en assembleur en ligne comme la macro <code>SystemCall</code> du SDK) jusqu'à ce que le gestionnaire d'interruption ait tourné plus de fois que demandé depuis l'appel précédent. Toute la couche série est désormais en C. <span class="ev ev-match">apparié</span></p>
+<p>Tout le reste de la bibliothèque est apparié (<code>link_exchange.c</code>, 26 fonctions ; sa mémoire est décrite dans <code>include/link_serial.h</code>). À chaque trame, le jeu confie un enregistrement à <code>Link_SendRecord</code>, qui le numérote, garde les trois derniers envoyés et lance un échange (<code>Link_ExchangeRecords</code>) : attendre l'interruption série, prendre les paquets arrivés (<code>Link_TakePackets</code>), comparer le dernier numéro reçu de chaque joueur au sien (<code>Link_GetPlayerStanding</code>), puis envoyer une trame vide ou renvoyer un enregistrement gardé, jusqu'à ce que chaque joueur les ait tous ou que 60 trames passent. Un enregistrement voyage dans un paquet de 24 octets dont les dix demi-mots font −13 une fois additionnés ; l'interruption série (<code>Serial_HandleInterrupt</code>) envoie un demi-mot et range les deux reçus à chaque transfert, et la console d'identifiant 0, le parent, lance chaque transfert par le minuteur 2. Un second gestionnaire (<code>Link_HandleTimerInterrupt</code>) n'envoie un paquet que lorsque tous les joueurs envoient <code>0xFEFE</code>, et complète avec <code>0xABAB</code>. Il n'existe que deux enregistrements de joueurs (<code>0x03006530</code>, 32 octets) : l'état suit aussitôt. <span class="ev ev-match">apparié</span></p>
+
+<h2 id="enregistrement">L'enregistrement et ses trois vues <span class="ev ev-match">apparié</span></h2>
+<p><code>struct LinkRecord</code> (<code>include/link.h</code>) : un demi-mot recopié, puis à <code>+0x0C</code> quatorze bits de drapeaux et deux bits de rôle. Les douze premiers octets changent de sens selon le moment :</p>
+<table>
+<tr><th>Moment</th><th>Les douze premiers octets</th></tr>
+<tr><td>le salon</td><td>le nom du profil (huit octets, depuis <code>0x03005530</code>)</td></tr>
+<tr><td>le choix de l'hôte</td><td>la piste (<code>+0x00</code>, six bits : l'entrée de menu de son mode dans les listes de pistes à <code>0x0877C4EC</code>, plus le bit de sens), la voiture (<code>+0x01</code>, cinq bits), le mode (<code>+0x02</code>, quatre bits hauts), le trafic et les tours (<code>+0x03</code>, deux et trois bits) ; l'hôte y met aussi le nombre de joueurs</td></tr>
+<tr><td>chaque trame de course</td><td>les boutons tenus (<code>+0x00</code>) ; tant qu'aucun drapeau n'est posé, le secteur de la voiture (<code>+0x02</code>, quinze bits au-dessus d'un bit de parité), son cap sans les huit bits bas (<code>+0x08</code>), et une coordonnée à <code>+0x04</code> : le <code>+0x14</code> de la voiture aux trames impaires, son <code>+0x0C</code> aux paires. Chaque console envoie la moitié de sa position par trame.</td></tr>
+</table>
+<p>Les enregistrements portent aussi le quartet du mode de course qui peut donner les modes hauts (save spec §5al).</p>
+
+<h2 id="salon">Le salon <span class="ev ev-match">apparié</span></h2>
+<p>À l'ouverture, l'enregistrement de cette console est effacé, le rôle 1 et le nom du profil y sont mis, et le câble passe en mode multijoueur. La routine du salon attend une session ouverte (ou B, qui part avec le son 15 et un fondu) ; partir envoie le drapeau <code>0x80</code> jusqu'à ce que le lien réponde 0, efface drapeaux et rôle, et revient au menu principal avec la musique 7 ou à l'écran <code>0x26</code>. De petits tests lisent l'état de la session (ouverte, hôte, réponse du dernier échange) et comptent les joueurs ayant un drapeau ; l'octet <code>+0x03</code> du premier joueur porte le nombre de joueurs annoncé par l'hôte.</p>
+
+<h2 id="course">Le départ, la course, la sortie <span class="ev ev-match">apparié</span></h2>
+<ul>
+<li><strong>Le choix</strong> : une fois A pressé avec une session ouverte, l'hôte met le rôle 1, le drapeau <code>LINK_STARTED</code> et le nombre de joueurs ; puis chaque console écrit le rôle 1, le drapeau <code>LINK_READY</code> et sa voiture.</li>
+<li><strong>Le départ</strong> : chaque console efface son enregistrement, lui donne le rôle 2 et fait tourner l'échange jusqu'à ce que tous l'aient (<code>Link_WaitForAllPlayers</code>). Ensuite un échange par trame.</li>
+<li><strong>Un partage abandonné</strong> : <code>LinkRace_ShareResults</code> devait envoyer le temps de course et le meilleur tour de chaque joueur (rôle 3), comptés par sa propre console. Rien ne l'appelle : chaque console montre les temps qu'elle a comptés.</li>
+<li><strong>Un échange</strong> (<code>LinkRace_ExchangeOnce</code>) répond 0 quand un joueur quitte la session, 1 quand l'échange a réussi, -1 quand la liaison est perdue.</li>
+<li><strong>La sortie</strong> : deux fonctions identiques reviennent au front end (menu principal ou écran <code>0x26</code>) et envoient <code>0x80</code> jusqu'à ce que le lien réponde 0. La boucle d'échange de l'hôte teste l'<em>adresse</em> de <code>Link_IsAnyPlayerPausing</code> au lieu de l'appeler : ce test ne la finit donc jamais (une erreur d'origine que le C garde).</li>
+</ul>
+
+<h2 id="drapeaux">Les drapeaux <span class="ev ev-emu">observé (émulateur)</span></h2>
+<table>
+<tr><th>Drapeau</th><th>Nom</th><th>Ce qu'il dit à l'autre console</th></tr>
+<tr><td><code>0x02</code></td><td><code>LINK_READY</code></td><td>voiture choisie ; la course part quand tous l'ont, B le retire</td></tr>
+<tr><td><code>0x08</code></td><td><code>LINK_QUITTING</code></td><td>QUIT choisi dans la pause : les deux reviennent au menu principal</td></tr>
+<tr><td><code>0x10</code></td><td><code>LINK_PAUSING</code></td><td>START en course, jusqu'à CONTINUE : les deux s'arrêtent</td></tr>
+<tr><td><code>0x20</code></td><td><code>LINK_RACE_OVER</code></td><td>course finie ici ; jamais envoyé : <code>LINK_LEAVING</code> prend sa place avant l'échange suivant</td></tr>
+<tr><td><code>0x40</code></td><td><code>LINK_STARTED</code></td><td>l'hôte a validé : l'invité prend le nombre de joueurs et passe à la suite</td></tr>
+<tr><td><code>0x80</code></td><td><code>LINK_LEAVING</code></td><td>la session se ferme</td></tr>
+<tr><td><code>0x01</code>, <code>0x04</code>, <code>0x100</code></td><td><code>LINK_UNUSED_</code></td><td>jamais mis ; trois tests les cherchent, rien ne les appelle : la cartouche ne dit pas à quoi ils devaient servir</td></tr>
+</table>
+<p>Les cinq bits restants ne servent à rien. Relevés à chaque image vidéo sur deux consoles reliées (salon, pause, abandon, course jusqu'à la ligne), les cinq drapeaux envoyés sont tous passés et l'autre console les a tous reçus ; aucun autre n'est apparu.</p>
+
+<h2 id="deux-consoles">Joué par deux consoles <span class="ev ev-emu">observé (émulateur)</span></h2>
+<p>Deux fenêtres reliées d'un même mGBA ont joué la liaison, du menu principal à la course. <code>probe_link_pages.py</code> tient les touches des deux et compare ce qu'elles dessinent avec <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/scripts/menu_page_model.py"><code>menu_page_model.py</code></a>.</p>
+<ul>
+<li><strong>Qui choisit.</strong> Les deux voient 2 PLAYERS READY, l'hôte seul voit ACCEPT. Il choisit le type (CIRCUIT ou DRAG, rien d'autre), la piste, le sens et les tours, puis sa voiture ; l'invité va droit à la liste des voitures.</li>
+<li><strong>Les joueurs prêts.</strong> Une ligne par joueur, vide tant qu'il n'est pas prêt, puis son nom et READY. B retire ce READY et ramène aux voitures. La course part quand tous sont prêts.</li>
+<li><strong>La course est calculée deux fois.</strong> Chaque console déplace elle-même les deux voitures, à partir des touches des deux et avec un pas de temps fixe. Le secteur, le cap et la position envoyés à chaque trame ne sont lus par personne. Sur 429 images de course, les deux voitures étaient au même endroit sur les deux consoles.</li>
+<li><strong>La pause</strong> arrête les deux : celle qui l'a demandée montre CONTINUE, QUIT et OPTIONS (grisé), l'autre seulement PAUSED. QUIT ramène les deux au menu principal, quelle que soit la console qui le demande.</li>
+<li><strong>L'arrivée.</strong> La première voiture qui passe la ligne termine la course sur les deux consoles. Chacune le voit seule, puisqu'elle calcule les deux voitures : les deux passent au noir. Entre la dernière image de la course et la première des résultats, l'image reste figée de 32 à 98 images vidéo.</li>
+<li><strong>Les résultats.</strong> Les deux consoles montrent EVENT RESULTS (sauf après un <a href="#modeles">moteur cassé</a>), le résumé seul, sans le tableau d'arrivée. Le gagnant lit POSITION 1, son temps et YOU HAVE WON, l'autre N/A et YOU LOST. A ramène directement au menu principal.</li>
+<li><strong>Dix minutes au plus.</strong> Après dix minutes de course, si leur affichage est allumé, les deux consoles disqualifient leur joueur et reviennent au menu principal, sans résultats.</li>
+<li><strong>Chacun son chronomètre.</strong> Chaque console compte le temps avec l'interruption de son propre écran et n'envoie rien. Sur une course de trois tours, l'arrivée du gagnant était à une image d'écart (1/60 s) d'une console à l'autre. Cela ne se voit pas : seul le gagnant lit des temps, ceux de sa console.</li>
+<li><strong>Conduire un drag en liaison.</strong> La voiture accélère seule ; R passe la vitesse supérieure. A ne fait pas avancer la voiture.</li>
+<li><strong>La teinte des vitres.</strong> Elle n'est pas envoyée. Le garage de la liaison prend la voiture 6 du profil comme voiture courante, et la course lit sa teinte : chaque console montre donc la teinte de sa propre voiture 6 sur les deux voitures, quelle que soit celle qu'elle conduit. La sauvegarde écrite après la course garde aussi la voiture 6 comme voiture courante : au prochain démarrage, le joueur retrouve celle-ci à la place de la sienne. La <a href="hidden-content.html#decor">version augmentée</a> corrige les deux. Vu avec <code>probe_augmented_tint_link.py</code>.</li>
+</ul>
+<p>865 pages comparées (menus, joueurs prêts, pause), aucune à part. La liste des voitures de la liaison n'est vérifiée que par ses textes.</p>
+<p>Un drag mené jusqu'à l'arrivée : 737 images de course, les deux voitures au même endroit sur les deux consoles. 326 pages de résultats comparées en anglais, en français et en italien, 2 à part : la première image des résultats, lue pendant que le jeu la dessinait (le fond seul, les textes viennent ensuite).</p>
+<p>Deux courses d'un tour sur FREEWAY, l'une gagnée par l'hôte, l'autre par l'invité : 2 294 images de course sans écart et 240 pages de résultats, aucune à part. Un pilote automatique tenait les touches des deux consoles.</p>
+<p>Deux courses d'un tour sur City Hall, dont le parcours saute deux fois par-dessus une rue : 795 images de course et 240 pages de résultats, aucune à part. Les <a href="engine-world.html#plateformes">rampes</a> sont décrites avec le monde.</p>
+<p>Deux courses de trois tours, sur City Hall et FREEWAY : 2 648 images où la position, le rang et les tours restants des deux voitures sont les mêmes sur les deux consoles, et 240 pages de résultats, aucune à part.</p>
+<p>Quatre tours, le plus que NUM LAPS permet : 4 212 images, aucune voiture à part.</p>
+
+<h2 id="modeles">Ce que montre et joue une course en liaison <span class="ev ev-emu">observé (émulateur)</span></h2>
+<p><code>probe_link_race.py</code> joue une course sur deux consoles émulées dans un seul programme et les lit à chaque image vidéo. L'affichage, les messages, la caméra, les deux voitures, les sons et les statistiques sont ceux des modèles d'une course seule, sans écart : un tour de City Hall jusqu'à l'arrivée de la première voiture, les quatre routes de drag, et un circuit où l'hôte roule à contresens (lui seul lit le message). Seuls les fumées, les phares, les flammes et les ombres n'ont pas été comparés.</p>
+<p>Ces modèles tiennent compte de ce que le jeu ne fait qu'en liaison. La <a href="hidden-content.html#fautes">version augmentée</a> corrige les trois premières et la limite de dix minutes :</p>
+<ul>
+<li><strong>Un seul compteur de saut pour deux voitures.</strong> Le jeu compte les images en l'air dans une variable unique, prévue pour la voiture du joueur. En liaison, la voiture qui roule remet ce compteur à zéro : une retombée est donc muette, et le record de saut n'est pas gardé, sauf si les deux voitures étaient en l'air. Ce compteur sert aussi à la conduite d'un drag : une voiture ne change pas de file pendant un saut, même si c'est l'autre qui saute.</li>
+<li><strong>Une seule fiche de statistiques pour deux joueurs.</strong> Vitesse maximale, gomme brûlée, nitro et meilleur saut comptent aussi la voiture de l'autre joueur. Seule la distance ne compte pas les courses en liaison.</li>
+<li><strong>La chaleur du moteur diffère d'une console à l'autre.</strong> En drag, elle dépend de la durée d'image que chaque console mesure de son côté : 7 % d'écart dans l'essai. Un moteur poussé trop longtemps casse donc sur une console un peu avant l'autre, ou sur une seule si le joueur passe la vitesse entre-temps. La première console où il casse montre les résultats et ferme la liaison ; l'autre revient au menu principal, sans résultats. Le gagnant y lit un temps qui n'est pas celui de cette course : celui de la dernière course terminée, ou 00:00 s'il n'y en a pas eu.</li>
+<li><strong>Un choc ne termine pas un drag.</strong> Seul contre des adversaires, toucher un mur, une voiture ou un véhicule fait perdre aussitôt. En liaison, la course continue.</li>
+<li><strong>Les dix minutes ne valent que si l'affichage est allumé.</strong> C'est la routine qui dessine le chronomètre qui disqualifie. Un joueur qui a éteint l'affichage de course n'est jamais disqualifié ; sa console revient au menu parce que l'autre a fermé la liaison.</li>
+</ul>
+
+<h2 id="liaison-perdue">La liaison perdue <span class="ev ev-emu">observé (émulateur)</span></h2>
+<p>Une console est éteinte puis rallumée pendant que l'autre joue. Celle qui reste attend l'autre dans la trame même, au plus 60 images vidéo : l'image se fige environ une seconde, puis l'écran d'erreur demande de vérifier le câble et les piles. B n'y fait rien, A ramène au menu principal.</p>
+<ul>
+<li><strong>Partout le même écran</strong> : depuis le type de course, la piste, la liste des voitures, les joueurs prêts, la course, la pause, et même la question QUIT ouverte ; que l'on soit hôte ou invité.</li>
+<li><strong>Avant que l'hôte valide</strong>, rien n'est perdu : l'écran revient à CONNECTING.... et WAITING FOR PLAYERS.</li>
+<li><strong>Partir n'est pas une erreur</strong> : un joueur qui sort de la liste des voitures par B prévient l'autre, dont la console revient au menu principal sans message.</li>
+<li><strong>Quinze minutes sans rien faire</strong> ferment la liaison de la même façon, sans message d'erreur. <span class="ev ev-read">lu</span></li>
+</ul>
+<p>9 pertes jouées, dans les quatre langues : 4 274 pages comparées, dont 507 de l'écran d'erreur ; une seule à part, la première image de l'écran d'erreur en allemand, sans doute lue pendant que le jeu la dessinait : elle est exacte dans deux autres essais.</p>
+
+<h2 id="inconnu">Ce qui manque</h2>
+<div class="todo"><strong>À faire.</strong> La liaison n'a pas été observée sur de vraies consoles (<a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/STATUS.md#open-questions">question Q2</a>). En course, les fumées, les phares, les flammes et les ombres de la seconde voiture n'ont pas été comparés.</div>
+
+<p class="source">Sources : « The link session (multiplayer) » de <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a> ; journal, lots 38 à 40 ; <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/specs/NFSU2_SAVE_FORMAT.md">save spec</a> §5al.</p>
+
+<h2 id="fichiers-c">Fichiers C de ce sujet</h2>
+<!-- wiki:auto cfiles -->
+<p><strong>5</strong> fichier(s) C, <strong>11 188</strong> octets, <strong>79</strong> fonctions appariées sur ce sujet <span class="ev ev-match">apparié</span>. Chaque fichier se compile en octets identiques à la cartouche.</p><div class="scroll"><table><thead><tr><th>Fichier</th><th>Plage (bus)</th><th class="n">Octets</th><th class="n">Fonctions</th><th>Sujet</th></tr></thead><tbody><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/link_lobby.c"><code>link_lobby.c</code></a></td><td><code>0x08109508..0x08109AE4</code></td><td class="n">1 500</td><td class="n">25</td><td>the link lobby</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/link_session.c"><code>link_session.c</code></a></td><td><code>0x08109AE4..0x08109D80</code></td><td class="n">668</td><td class="n">14</td><td>the link session&#x27;s records</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/link_play.c"><code>link_play.c</code></a></td><td><code>0x08108FB8..0x08109508</code></td><td class="n">1 360</td><td class="n">8</td><td>the host&#x27;s choice, the race&#x27;s settings, each frame&#x27;s record, a race&#x27;s start, the way out</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/link_serial.c"><code>link_serial.c</code></a></td><td><code>0x08133AF0..0x08133FF8</code></td><td class="n">1 288</td><td class="n">6</td><td>the frame limiter, the link library&#x27;s state cleared, the port stopped, a session opened, the connection step (built with <code>-O0</code>)</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/link_exchange.c"><code>link_exchange.c</code></a></td><td><code>0x08133FF8..0x081358DC</code></td><td class="n">6 372</td><td class="n">26</td><td>the link library&#x27;s exchange: records numbered and sent again, packets and their checksum, the serial and timer interrupts (built with <code>-O0</code>)</td></tr></tbody></table></div>
+<!-- /wiki:auto cfiles -->
+
+<!-- wiki:auto footer -->
+<footer><p>Blocs générés par <code>scripts/build_wiki.py build</code> depuis output/code_map.json (carte du 2026-12-26 02:28 UTC), le journal de décompilation, STATUS.md et les manifestes d'assets. Le texte hors des blocs est rédigé à la main d'après <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a> et les specs ; en cas de désaccord, ces documents font foi.</p><p>Les images, sons et modèles sont extraits de la cartouche et restent locaux (dossiers non versionnés) ; voir <a href="index.html#regenerer">comment les régénérer</a>.</p></footer>
+<!-- /wiki:auto footer -->
+</main></div></body></html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Entities — NFSU2 GBA</title><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#contenu">Skip to content</a><div class="layout">
+<!-- wiki:nav -->
+<script src="media.js"></script>
+<div class="langbar" role="navigation" aria-label="Language"><strong aria-current="true" lang="en">English</strong> · <a href="fr/engine-entities.html" hreflang="fr" lang="fr" onclick="this.href=this.href.split('#')[0]+location.hash">Français</a></div>
+<nav class="side" aria-label="Wiki navigation">
+<a class="brand" href="index.html">NFSU2 GBA — engine wiki</a>
+<h2>Wiki</h2><ul>
+<li><a href="index.html"><span>Home</span><span class="st st-redige">written</span></a></li>
+</ul>
+<h2>Engine</h2><ul>
+<li><a href="engine-overview.html"><span>Overview and memory</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-states.html"><span>States and screens</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-world.html"><span>The world: sectors and track</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-entities.html" aria-current="page"><span>Entities</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-cars.html"><span>Cars: state and dressing</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-physics.html"><span>Car physics</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-opponents.html"><span>Opponents and traffic</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-rendering.html"><span>Rendering</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-hud.html"><span>HUD and race display</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-audio.html"><span>Sound driver</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-link.html"><span>Link play</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-career.html"><span>Career, profile and save</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-front-end.html"><span>Front end, title and credits</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-libraries.html"><span>Libraries</span><span class="st st-redige">written</span></a></li>
+</ul>
+<h2>Assets</h2><ul>
+<li><a href="assets-models.html"><span>Models and textures</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-tracks.html"><span>Tracks and maps</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-pictures.html"><span>Pictures and screens</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-text.html"><span>Fonts and text</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-audio.html"><span>Music and effects</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-animations.html"><span>Animations and title film</span><span class="st st-redige">written</span></a></li>
+</ul>
+<h2>Decompilation</h2><ul>
+<li><a href="rebuild-and-modify.html"><span>Rebuild and modify</span><span class="st st-redige">written</span></a></li>
+<li><a href="hidden-content.html"><span>Hidden content and the augmented build</span><span class="st st-redige">written</span></a></li>
+<li><a href="progress.html"><span>Progress</span><span class="st st-genere">generated</span></a></li>
+</ul>
+</nav>
+<!-- /wiki:nav -->
+<main id="contenu">
+<div class="eyebrow">ENGINE · ENTITIES</div>
+<h1>The world's entities</h1>
+<p class="intro">Everything that lives in a race is an entity: cars, traffic, placed scenery, thrown objects, pieces. Each entity is a 164-byte record, kept in the sector where it stands and run by a routine its type chooses.</p>
+
+<h2 id="enregistrement">The record <span class="ev ev-match">matched</span></h2>
+<p>The world's context keeps at <code>+0x3C</code> an array of 164-byte records: first the track's placements (<code>+0xF8</code> of them), then a pool of <code>+0xFA</code> (32 in every race measured). Each of the <code>+0xDA</code> sectors keeps the head of a list at <code>+0x0C</code>; an entity is chained through its <code>+0x02</code> and stands in the sector of its <code>+0x78</code>.</p>
+<div class="scroll"><table>
+<tr><th>Offset</th><th>Content</th></tr>
+<tr><td><code>+0x02</code></td><td>the next entity in the sector's list</td></tr>
+<tr><td><code>+0x08</code></td><td>flags: bit 0 in use; bits 0 and 1 together, to be run</td></tr>
+<tr><td><code>+0x0A</code></td><td>flags: bit 0 the player's car, bit 1 keeps the full model at every distance</td></tr>
+<tr><td><code>+0x30</code>, <code>+0x32</code></td><td>the angles that turn the view's transform</td></tr>
+<tr><td><code>+0x36</code></td><td>the mesh number</td></tr>
+<tr><td><code>+0x44</code></td><td>a rising value (spread over the nodes, pieces)</td></tr>
+<tr><td><code>+0x48</code></td><td>the texture asset (a car's atlas)</td></tr>
+<tr><td><code>+0x4A</code></td><td>the state: 0 before set-up, 1 running, 2 and 4 once a car's race is over</td></tr>
+<tr><td><code>+0x4E</code></td><td>the type, which picks the routine in the table at <code>0x08786D48</code></td></tr>
+<tr><td><code>+0x64</code></td><td>a second object (a car's spoiler)</td></tr>
+<tr><td><code>+0x70</code></td><td>a sprite's size (a texel is <code>+0x70</code>/256 units)</td></tr>
+<tr><td><code>+0x78</code></td><td>the sector</td></tr>
+<tr><td><code>+0x88</code></td><td>a transform slot</td></tr>
+<tr><td><code>+0x8C</code></td><td>a block it owns: for a car, its state (see <a href="engine-cars.html">Cars</a>)</td></tr>
+</table></div>
+<p>In C (<code>entities.c</code>): the array set up from the placements, the blocks given back, a free pool record handed out (<code>Entity_Allocate</code>), an entity linked into its sector or out of it, every running entity's routine run.</p>
+<p><code>Render_DrawEntities</code> (<code>0x0814AA98</code>, ARM) draws, sector by sector, the placements and the pool; flag <code>0x02</code> keeps the full mesh at every distance, without it a far picture is drawn past <code>0x1000</code>. <span class="ev ev-read">read</span></p>
+
+<h2 id="routines">The types of entity</h2>
+<p>An entity's type picks its routine in the table <code>sEntityRoutines</code> (<a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/data/entity_types.c"><code>entity_types.c</code></a>). Of 57 types, sixteen have a routine; two of them, the thrown object and its flash, never appear in the game:</p>
+<!-- wiki:auto table-entities -->
+<div class="scroll"><table><thead><tr><th class="n">Type</th><th>Name</th><th>What it is</th><th>Routine</th></tr></thead><tbody><tr><td class="n">0</td><td><code>TYPE_PLAYER</code></td><td>the player's car, and the others' over a link</td><td><code>RacingCar_RunByState</code></td></tr><tr><td class="n">4</td><td><code>TYPE_TRACK_PART</code></td><td>one of the track's sectors drawn as an object</td><td><code>Entity_RunGrounded</code></td></tr><tr><td class="n">12</td><td><code>TYPE_TRACK_PART_B</code></td><td>the same; what tells them apart is not known</td><td><code>Entity_RunGrounded</code></td></tr><tr><td class="n">14</td><td><code>TYPE_EMPTY_CAR</code></td><td>a car's place that nobody takes</td><td><code>ObjectType14_Run</code></td></tr><tr><td class="n">16</td><td><code>TYPE_TRIGGER</code></td><td>turns the view to itself as the player comes by</td><td><code>Trigger_RunProximity</code></td></tr><tr><td class="n">22</td><td><code>TYPE_BURST</code></td><td>the flash where a thrown object ends</td><td><code>Burst_Run</code></td></tr><tr><td class="n">28</td><td><code>TYPE_FINISH_LINE</code></td><td>the finish line, which counts the laps</td><td><code>FinishLine_Run</code></td></tr><tr><td class="n">29</td><td><code>TYPE_CHECKPOINT</code></td><td>the lap's checkpoint</td><td><code>Checkpoint_Run</code></td></tr><tr><td class="n">40</td><td><code>TYPE_SCENERY</code></td><td>landmarks, lamps, trees</td><td><code>Entity_RunSideways</code></td></tr><tr><td class="n">41</td><td><code>TYPE_CAR_ON_PATH</code></td><td>an opponent, the car shown in the garage or the title film's car</td><td><code>Car_RunOnPath</code></td></tr><tr><td class="n">42</td><td><code>TYPE_SPAWN_AHEAD</code></td><td>brings traffic ahead of the cars</td><td><code>SpawnPoint_RunType42</code></td></tr><tr><td class="n">43</td><td><code>TYPE_GARAGE_PLACE</code></td><td>the garage's other three cars, never shown</td><td><code>ObjectType43_Run</code></td></tr><tr><td class="n">45</td><td><code>TYPE_SPAWN</code></td><td>brings traffic</td><td><code>SpawnPoint_RunType45</code></td></tr><tr><td class="n">51</td><td><code>TYPE_THROWN</code></td><td>a thrown object</td><td><code>ThrownObject_Run</code></td></tr><tr><td class="n">52</td><td><code>TYPE_PIECE</code></td><td>a puff of the tyres' smoke</td><td><code>Piece_Run</code></td></tr><tr><td class="n">54</td><td><code>TYPE_TRAFFIC</code></td><td>a traffic vehicle</td><td><code>Traffic_RunVehicle</code></td></tr></tbody></table></div>
+<!-- /wiki:auto table-entities -->
+<p>A routine answers 0 to stop the entity. The one of a car the game drives is detailed on <a href="engine-opponents.html#trame">Opponents and traffic</a>.</p>
+
+<h2 id="vue">An entity seen from the camera <span class="ev ev-match">matched</span></h2>
+<p>An entity's transform is the view's turned by its <code>+0x30</code> and <code>+0x32</code> (or, for a car while <code>0x03006158</code> is set, by its body's rotation at its state's <code>+0x140</code>). For an entity farther ahead than <code>0xDAC</code> it is not worked out again, unless bit 1 of its <code>+0x0A</code> is set; the entity is still drawn up to 125 m, as a picture past <code>0x1000</code>. The sector search can look two levels below the last sector, through each open side's child (<code>entity_ground.c</code>).</p>
+
+<h2 id="contacts">Contacts between cars <span class="ev ev-match">matched</span></h2>
+<p><code>Car_CollideEntities</code> tries a car against the entities before it: two entities touch when they are near enough and the oriented boxes' test (<code>Box_HitsSegment</code>) answers; each contact goes to <code>Car_Collide</code>. Nothing calls it: a race's shocks come from another sum, <code>Car_MeetFollowingCars</code>: see <a href="engine-physics.html#chocs">The shocks</a>.</p>
+<p>A racing car's routine each frame (<code>RacingCar_Run</code>) moves it outside the race's phases 0, 1 and 6 (the opening, the countdown, the race frozen), marks the car <code>0x030059C4</code> names and, with <code>gSkipGrounding</code> clear, puts four body corners on the ground (<code>Car_SettleOnGround</code>) and takes the mean of its four wheels' heights (<code>+0x84</code> to <code>+0x90</code>) for the entity's. The game never does: see <a href="engine-physics.html">the physics</a>.</p>
+
+<h2 id="rebond">The camera's bounce <span class="ev ev-match">matched</span></h2>
+<p><code>Sector_BounceOffWalls</code> and <code>Wall_BounceVelocity</code> (<code>collisions.c</code>) send back a velocity that runs into a wall: the normal, times 18/1024 of the product, is added to it. Their only caller is the race's camera, which they keep from going through the walls; the cars have a sum of their own (<a href="engine-physics.html#chocs">The shocks</a>).</p>
+
+<h2 id="objets">Thrown objects and pieces <span class="ev ev-match">matched</span></h2>
+<p>An object of <strong>type 51</strong> is spawned 0x5000 above an entity with its velocity, then aimed at a target (the way to it, 0x4000 higher, over 128); it moves by its velocity times the frame's step / 256 and ends when its timer (<code>+0x90</code>) runs out, when it is below the ground, at an obstacle, or at a nearby entity flagged by bit 3, to which it adds its velocity. <strong>Pieces</strong> (type 52) are thrown off an entity up and sideways at random; each frame they move, their <code>+0x44</code> grows by 0x80 up to 256 times the <code>+0x10</code> of the picture at <code>0x081F2BEC</code>, then they are taken out (<code>thrown_object.c</code>, <code>pieces.c</code>).</p>
+<p>What is seen: two <strong>pieces</strong> of smoke (picture 5 of the race's directory, six frames kept from tile <code>0x1E8</code> on) leave the wheels of a car that burns its rubber (<code>burningRubber</code>). The thrown object is not used: the routine that throws it (<code>Thrower_Run</code>) is on no line of the table of types.</p>
+
+<h2 id="aides">Small routines of the world <span class="ev ev-match">matched</span></h2>
+<p><strong>Damage.</strong> Damage is first noted on an entity (<code>+0x60</code>), then counted into its health (<code>+0x6C</code>) at its turn; below 0 its race would be over (state 2). This code never runs in the game: nothing notes or counts any damage there. <strong>Neighbours.</strong> An entity can look in its sector's list for another entity flagged by bit 3, neither itself nor its <code>+0x06</code>, within 128 (squared distance in 256ths). <strong>Copy.</strong> One entity's place, velocity, heading, turning and sector can be copied onto another, which is taken out of its sector's list and put back on request.</p>
+<p><strong>Sectors and ground.</strong> The "does this sector hold this point" test and the search of the world's list also exist as functions of their own; a search starts from a sector and goes two levels below when needed; points of an entity are turned by its heading and put on the ground as a car's corners are; an entity is put at a point of the path (place, angle, sector), its car's body 0x19 units above it. <strong>View.</strong> An entity's transform from the view also exists in two other versions: one does not turn the entity and keeps the distance test; the other turns it by its two angles, without that test.</p>
+<p><strong>Angles and gates.</strong> Two tests on the turn from one angle to another: more than a quarter turn; or more than a sixteenth of a turn off straight on and off straight back. A <strong>gate</strong> (a table at <code>0x030060C0</code>, 24 bytes: two points and a normal) holds a point when it lies between its two parallel lines. Nothing in it was placed by hand: the line goes through a point of the path, square to it, and each end is one and a half times as far as the first solid wall on its side (16,384 units in a drag). A line that grazes a wall's corner may pass beside it: the gate then reaches far out of the road. The game only tests the five gates around the one the car is at (<code>path_lines.c</code>). A counter (<code>0x0300553C</code>) hands out numbers 0 to 62, then 0xFF. The same file ends the race for an entity as the nitrous does (<a href="engine-cars.html#nitro">Cars</a>) and gives a modulo that is never negative (<code>world_helpers.c</code>).</p>
+<p>The counter numbers a frame's 64 ground transforms; who reaches each of these routines is in the <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_FUNCTION_INDEX.md">functions' index</a>. Many have no caller.</p>
+
+<p class="source">Sources: section 2 of <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a> ("The world's entities", "The cars' contacts", "Thrown objects and pieces"); overview §3; model spec §8cz, §8da, §8dc, §8dr.</p>
+
+<h2 id="fichiers-c">C files on this subject</h2>
+<!-- wiki:auto cfiles -->
+<p><strong>9</strong> C file(s), <strong>7,972</strong> bytes, <strong>57</strong> matched functions on this subject <span class="ev ev-match">matched</span>. Each file compiles to bytes identical to the cartridge.</p><div class="scroll"><table><thead><tr><th>File</th><th>Range (bus)</th><th class="n">Bytes</th><th class="n">Functions</th><th>Subject</th></tr></thead><tbody><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/entities.c"><code>entities.c</code></a></td><td><code>0x080FEEB8..0x080FF170</code></td><td class="n">696</td><td class="n">9</td><td>the world&#x27;s entities and sectors</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/entity_routines.c"><code>entity_routines.c</code></a></td><td><code>0x0812DD9C..0x0812DEA4</code></td><td class="n">264</td><td class="n">5</td><td>more entity routines: set up, run, turned</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/entity_ground.c"><code>entity_ground.c</code></a></td><td><code>0x08130F98..0x0813187C</code></td><td class="n">2,276</td><td class="n">5</td><td>an entity&#x27;s transform, the sector search below, a car&#x27;s wheels and suspension, a car&#x27;s transform from its ground heights</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/thrown_object.c"><code>thrown_object.c</code></a></td><td><code>0x0812F7C4..0x0812FAC8</code></td><td class="n">772</td><td class="n">3</td><td>an object thrown at a target and its routine, a piece thrown off an entity</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/pieces.c"><code>pieces.c</code></a></td><td><code>0x0812FAC8..0x0812FBC0</code></td><td class="n">248</td><td class="n">2</td><td>a thrown piece&#x27;s routine, a level that comes round</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/car_contacts.c"><code>car_contacts.c</code></a></td><td><code>0x0812DEA4..0x0812E3C4</code></td><td class="n">1,312</td><td class="n">3</td><td>a car against the others, a racing car&#x27;s frame</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/collisions.c"><code>collisions.c</code></a></td><td><code>0x080FF170..0x080FF384</code></td><td class="n">532</td><td class="n">2</td><td>the camera&#x27;s move bounced off a wall, and the walls of its sector walked (<code>Sector_BounceOffWalls</code>)</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/entity_movers.c"><code>entity_movers.c</code></a></td><td><code>0x081330EC..0x0813316C</code></td><td class="n">128</td><td class="n">3</td><td>a routine answering 1, entities moved and turned by their velocity</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/world_helpers.c"><code>world_helpers.c</code></a></td><td><code>0x081333D8..0x08133AA8</code></td><td class="n">1,744</td><td class="n">25</td><td>entity copies, neighbours and damage, sector tests, transforms from the view, turn tests, gates, a counter</td></tr></tbody></table></div>
+<!-- /wiki:auto cfiles -->
+
+<!-- wiki:auto footer -->
+<footer><p>Blocks generated by <code>scripts/build_wiki.py build</code> from output/code_map.json (map of 2026-12-26 02:28 UTC), the decompilation log, STATUS.md and the asset manifests. The text around the blocks is written by hand from <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a> and the specs; where they disagree, those documents decide.</p><p>Images, sounds and models are extracted from the cartridge and stay local (untracked folders); see <a href="index.html#regenerer">how to regenerate them</a>.</p></footer>
+<!-- /wiki:auto footer -->
+</main></div></body></html>

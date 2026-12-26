@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NFSU2 GBA — wiki du moteur</title><link rel="stylesheet" href="../style.css"></head>
+<body><a class="skip" href="#contenu">Aller au contenu</a><div class="layout">
+<!-- wiki:nav -->
+<script src="../media.js"></script>
+<div class="langbar" role="navigation" aria-label="Langue"><a href="../index.html" hreflang="en" lang="en" onclick="this.href=this.href.split('#')[0]+location.hash">English</a> · <strong aria-current="true" lang="fr">Français</strong></div>
+<nav class="side" aria-label="Navigation du wiki">
+<a class="brand" href="index.html">NFSU2 GBA — wiki du moteur</a>
+<h2>Wiki</h2><ul>
+<li><a href="index.html" aria-current="page"><span>Accueil</span><span class="st st-redige">rédigé</span></a></li>
+</ul>
+<h2>Moteur</h2><ul>
+<li><a href="engine-overview.html"><span>Vue d&#x27;ensemble et mémoire</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-states.html"><span>États et écrans</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-world.html"><span>Le monde : secteurs et piste</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-entities.html"><span>Entités</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-cars.html"><span>Voitures : état et habillage</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-physics.html"><span>Physique des voitures</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-opponents.html"><span>Adversaires et trafic</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-rendering.html"><span>Rendu</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-hud.html"><span>HUD et affichage de course</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-audio.html"><span>Pilote audio</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-link.html"><span>Jeu en lien</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-career.html"><span>Carrière, profil et sauvegarde</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-front-end.html"><span>Front end, titre et générique</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-libraries.html"><span>Bibliothèques</span><span class="st st-redige">rédigé</span></a></li>
+</ul>
+<h2>Assets</h2><ul>
+<li><a href="assets-models.html"><span>Modèles et textures</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-tracks.html"><span>Circuits et cartes</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-pictures.html"><span>Images et écrans</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-text.html"><span>Polices et texte</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-audio.html"><span>Musiques et effets</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-animations.html"><span>Animations et film-titre</span><span class="st st-redige">rédigé</span></a></li>
+</ul>
+<h2>Décompilation</h2><ul>
+<li><a href="rebuild-and-modify.html"><span>Reconstruire et modifier</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="hidden-content.html"><span>Contenu caché et version augmentée</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="progress.html"><span>Progression</span><span class="st st-genere">généré</span></a></li>
+</ul>
+</nav>
+<!-- /wiki:nav -->
+<main id="contenu">
+<div class="eyebrow">GAME BOY ADVANCE · BNFE · RÉVISION 0 · DÉCOMPILATION À L'IDENTIQUE</div>
+<h1>Need for Speed: Underground 2 — le moteur</h1>
+<p class="intro">Ce wiki décrit le programme de <em>Need for Speed: Underground 2</em> sur Game Boy Advance : ses couches, sa mémoire, chacun de ses sous-systèmes et les assets que la cartouche contient. Il suit la décompilation à l'identique : des sources en C, un peu d'assembleur commenté et des données en fichiers ordinaires (PNG, OBJ, CSV, WAV, texte) reconstruisent la cartouche octet pour octet. Pour la reconstruire ou la changer, installation comprise : <a href="rebuild-and-modify.html#avant">Reconstruire et modifier</a>. Pour l'état du projet et les questions ouvertes : <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/STATUS.md">STATUS.md</a> ; pour toutes les commandes et tous les outils : le <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/README.fr.md">README</a>. Les pages nomment comme preuves des scripts qui font tourner le jeu sur un émulateur : ils restent dans le dossier de travail du projet et ne sont pas publiés.</p>
+
+<h2 id="avancement">Où en est la décompilation</h2>
+<!-- wiki:auto progress-summary -->
+<div class="stats"><span><b>285</b>fichiers de code liés</span><span><b>1 499</b>fonctions en C, sur 1 517</span><span><b>284 772</b>octets de code depuis le C</span><span><b>18</b>fonctions en assembleur commenté</span><span><b>7 615 932</b>octets de données depuis des sources</span></div><div class="bar" role="img" aria-label="92,45 % du code vient du C"><i style="width:92.45%"></i></div><p>92,45 % des 308 020 octets de code viennent du C (et des quelques routines que l'original avait lui-même en assembleur). Image reconstruite <strong>identique</strong> à la cartouche (SHA-256 <code>cf9be79f…4ded</code>). Le reste du code est de l'assembleur commenté : 18 fonctions du jeu et les mixeurs compressés. Les données viennent aussi de sources : 443 tables, 7 615 932 octets. Aucun octet n'est recopié de la cartouche : les 464 656 restants sont des zéros de remplissage.</p><p class="source">Source : <a href="../../output/code_map.json">output/code_map.json</a> (rapport de <code>scripts/map_code.py</code>, fichier du 2026-12-26 02:28 UTC) et <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_DECOMPILATION.md">journal de décompilation</a>, dernier lot : « Stage 5, batch 719: the repository opens on the web, in English first, with pictures (2026-12-26) ».</p>
+<!-- /wiki:auto progress-summary -->
+<p><a href="progress.html">Toute la progression : étapes, fichiers C, tentatives →</a></p>
+
+<h2 id="identite">La cartouche</h2>
+<table>
+<tr><th>Fichier</th><td><code>Need for Speed - Underground 2 (UE) (M4).gba</code> (non versionné)</td></tr>
+<tr><th>SHA-256</th><td><code>cf9be79fb71b89667ac4b1b24eb956deb2ec0481a454319889b66ded3dbc4ded</code></td></tr>
+<tr><th>Taille</th><td>8 388 608 octets (8 Mio)</td></tr>
+<tr><th>En-tête</th><td>titre <code>NFSUG2</code>, code <code>BNFE</code>, éditeur <code>69</code>, version 0, somme d'en-tête valide</td></tr>
+<tr><th>Langues</th><td>anglais, français, italien, allemand</td></tr>
+<tr><th>Sauvegarde</th><td>EEPROM 4 Kibit (<code>EEPROM_V124</code>), 512 octets</td></tr>
+<tr><th>Développeur</th><td>Pocketeers, pour EA Canada (d'après le générique)</td></tr>
+</table>
+<p class="source">Source : <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_OVERVIEW.md">docs/NFSU2_OVERVIEW.md</a> §1.</p>
+
+<div class="shots">
+<figure><img src="../screenshots/boot.png" alt="Écran de choix de la langue : quatre drapeaux"><figcaption>État 2, le choix de la langue. <span class="ev ev-emu">capture émulateur</span> EXP-0001</figcaption></figure>
+<figure><img src="../screenshots/main_menu.png" alt="Menu principal : Race now, Go underground, Mini games, Garage, Profile, Multiplayer"><figcaption>Le menu principal du front end. <span class="ev ev-emu">capture émulateur</span> EXP-0004</figcaption></figure>
+<figure><img src="../screenshots/race_circuit_hud.png" alt="Course en circuit : position, tour, temps, record et tachymètre"><figcaption>Une course en circuit et son affichage. <span class="ev ev-emu">capture émulateur</span> EXP-0004</figcaption></figure>
+<figure><img src="../screenshots/gameplay_settle.png" alt="La voiture de la démo de l'écran-titre devant des immeubles"><figcaption>La course d'attraction de l'écran-titre (piste 21, Stadium). <span class="ev ev-emu">capture émulateur</span> EXP-0001</figcaption></figure>
+</div>
+
+<h2 id="ia">L'IA a été utilisée</h2>
+<p>Des outils d'intelligence artificielle ont servi tout au long de ce projet, pour décompiler le code et pour écrire cette documentation. Ce qu'une machine peut vérifier l'a été : les sources reconstruisent la cartouche octet pour octet. Les noms, les commentaires et les explications sont des lectures, pas les mots des développeurs, et certains peuvent être faux : les marques ci-dessous disent comment chacun a été établi.</p>
+
+<h2 id="preuves">Niveaux de preuve</h2>
+<p>Le projet sépare ce qui est démontré de ce qui est interprété. Chaque affirmation du wiki porte l'une de ces marques, ou renvoie au document qui l'établit.</p>
+<table>
+<tr><td><span class="ev ev-match">apparié</span></td><td>Une fonction écrite en C qui se compile exactement en octets de la cartouche ; l'image reconstruite garde le SHA-256 d'origine.</td></tr>
+<tr><td><span class="ev ev-read">lu</span></td><td>Ce que fait une fonction ou une table, lu dans son listing, ses données ou une capture, avec la référence.</td></tr>
+<tr><td><span class="ev ev-reading">lecture</span></td><td>Une interprétation par la forme du code (« la physique », « l'IA »), non vérifiée dans le jeu en marche.</td></tr>
+<tr><td><span class="ev ev-emu">observé (émulateur)</span></td><td>Vu dans mGBA (expériences <code>EXP-NNNN</code>). Ce n'est pas une preuve sur console réelle.</td></tr>
+<tr><td><span class="ev ev-recon">reconstruction</span></td><td>Un export, un rendu Blender ou une palette de présentation : utile pour voir, pas une image native du jeu.</td></tr>
+<tr><td><span class="ev ev-todo">à compléter</span></td><td>Une partie pas encore lue : ce qui est su et ce qui manque sont écrits, rien n'est inventé.</td></tr>
+</table>
+
+<h2 id="plan">Plan du wiki</h2>
+<!-- wiki:auto pages-index -->
+<h3>Moteur</h3><div class="cards"><div class="card"><div class="body"><h3><a href="engine-overview.html">Vue d&#x27;ensemble et mémoire</a></h3><p><span class="st st-redige ev">rédigé</span> · 7 fichier(s) C</p><p>Les couches de l&#x27;image (C, Thumb, ARM, données), la carte ROM / IWRAM / EWRAM / VRAM, le démarrage et la trame.</p></div></div><div class="card"><div class="body"><h3><a href="engine-states.html">États et écrans</a></h3><p><span class="st st-redige ev">rédigé</span> · 15 fichier(s) C</p><p>Les dix-sept états, les dialogues, les logos, le choix de langue et le dessin des images de menu.</p></div></div><div class="card"><div class="body"><h3><a href="engine-world.html">Le monde : secteurs et piste</a></h3><p><span class="st st-redige ev">rédigé</span> · 9 fichier(s) C</p><p>Scènes, secteurs et portails, murs, chemin, hauteur du sol, plateformes et images animées.</p></div></div><div class="card"><div class="body"><h3><a href="engine-entities.html">Entités</a></h3><p><span class="st st-redige ev">rédigé</span> · 9 fichier(s) C</p><p>Les enregistrements de 164 octets, les seize types et leurs routines, contacts, objets.</p></div></div><div class="card"><div class="body"><h3><a href="engine-cars.html">Voitures : état et habillage</a></h3><p><span class="st st-redige ev">rédigé</span> · 20 fichier(s) C</p><p>Les dix-huit voitures, le bloc d&#x27;état, la boîte, les tours, la nitro et l&#x27;habillage.</p></div></div><div class="card"><div class="body"><h3><a href="engine-physics.html">Physique des voitures</a></h3><p><span class="st st-redige ev">rédigé</span> · 12 fichier(s) C</p><p>Unités, ressorts, pneus, moteur, virages, chocs : le modèle en mètres et en newtons, et ses mesures.</p></div></div><div class="card"><div class="body"><h3><a href="engine-opponents.html">Adversaires et trafic</a></h3><p><span class="st st-redige ev">rédigé</span> · 8 fichier(s) C</p><p>Le point visé, les raccourcis, les voies, le moteur et le rattrapage des adversaires ; le trafic.</p></div></div><div class="card"><div class="body"><h3><a href="engine-rendering.html">Rendu</a></h3><p><span class="st st-redige ev">rédigé</span> · 19 fichier(s) C</p><p>Le moteur de rendu ARM en IWRAM, étape par étape : boîtes, sols, murs, entités, ciel, caméra.</p></div></div><div class="card"><div class="body"><h3><a href="engine-hud.html">HUD et affichage de course</a></h3><p><span class="st st-redige ev">rédigé</span> · 7 fichier(s) C</p><p>Les éléments de l&#x27;affichage par mode de course, compteur, tachymètre, chronos et messages.</p></div></div><div class="card"><div class="body"><h3><a href="engine-audio.html">Pilote audio</a></h3><p><span class="st st-redige ev">rédigé</span> · 15 fichier(s) C</p><p>Le lecteur de modules et ses mixeurs ARM, la façade sonore du jeu, les cadences et la banque d&#x27;effets.</p></div></div><div class="card"><div class="body"><h3><a href="engine-link.html">Jeu en lien</a></h3><p><span class="st st-redige ev">rédigé</span> · 5 fichier(s) C</p><p>Le salon, l&#x27;enregistrement de 16 octets et ses trois vues, le départ et la sortie d&#x27;une course en lien.</p></div></div><div class="card"><div class="body"><h3><a href="engine-career.html">Carrière, profil et sauvegarde</a></h3><p><span class="st st-redige ev">rédigé</span> · 21 fichier(s) C</p><p>Les quatre-vingts épreuves, résultats et récompenses, garage, profil et sauvegarde EEPROM.</p></div></div><div class="card"><div class="body"><h3><a href="engine-front-end.html">Front end, titre et générique</a></h3><p><span class="st st-redige ev">rédigé</span> · 42 fichier(s) C</p><p>Les 42 écrans, le film de l&#x27;écran-titre, l&#x27;écran des résultats, le générique et le texte à l&#x27;écran.</p></div></div><div class="card"><div class="body"><h3><a href="engine-libraries.html">Bibliothèques</a></h3><p><span class="st st-redige ev">rédigé</span> · 96 fichier(s) C</p><p>libgcc et flottants logiciels, appels BIOS, pilotes série et EEPROM, couche « engine », maths en virgule fixe, aléatoire.</p></div></div></div><h3>Assets</h3><div class="cards"><div class="card"><div class="body"><h3><a href="assets-models.html">Modèles et textures</a></h3><p><span class="st st-redige ev">rédigé</span></p><p>Le garage en 3D, interactif ; les 78 objets, les atlas des voitures, jantes, vinyles, peintures, pages du monde et répertoire d&#x27;assets.</p></div></div><div class="card"><div class="body"><h3><a href="assets-tracks.html">Circuits et cartes</a></h3><p><span class="st st-redige ev">rédigé</span></p><p>Seize circuits dans les deux sens, leur ville et leur longueur, cartes GLB et plans.</p></div></div><div class="card"><div class="body"><h3><a href="assets-pictures.html">Images et écrans</a></h3><p><span class="st st-redige ev">rédigé</span></p><p>Les 381 images d&#x27;écran, les fonds, les écrans recomposés et des captures de l&#x27;émulateur.</p></div></div><div class="card"><div class="body"><h3><a href="assets-text.html">Polices et texte</a></h3><p><span class="st st-redige ev">rédigé</span></p><p>La table de textes à clés en quatre langues, le texte non indexé, le générique et les polices.</p></div></div><div class="card"><div class="body"><h3><a href="assets-audio.html">Musiques et effets</a></h3><p><span class="st st-redige ev">rédigé</span></p><p>Les neuf modules rendus, les effets de la banque et les 88 échantillons, à écouter.</p></div></div><div class="card"><div class="body"><h3><a href="assets-animations.html">Animations et film-titre</a></h3><p><span class="st st-redige ev">rédigé</span></p><p>Le film de l&#x27;écran-titre (neuf images d&#x27;atlas), les images animées de la piste, les effets.</p></div></div></div><h3>Décompilation</h3><div class="cards"><div class="card"><div class="body"><h3><a href="rebuild-and-modify.html">Reconstruire et modifier</a></h3><p><span class="st st-redige ev">rédigé</span></p><p>Refaire la cartouche à l&#x27;identique ou en construire une modifiée ; où se règle chaque chose.</p></div></div><div class="card"><div class="body"><h3><a href="hidden-content.html">Contenu caché et version augmentée</a></h3><p><span class="st st-redige ev">rédigé</span></p><p>Tout ce que la cartouche garde sans le montrer, ce qu&#x27;il faut pour le rallumer, et la ROM où il pleut.</p></div></div><div class="card"><div class="body"><h3><a href="progress.html">Progression</a></h3><p><span class="st st-genere ev">généré</span></p><p>Étapes, fonctions et octets appariés, fichiers C et leurs plages, tentatives, couverture.</p></div></div></div>
+<!-- /wiki:auto pages-index -->
+
+<h2 id="maj">Mettre le wiki à jour</h2>
+<p>Les pages sont du HTML écrit à la main, avec des <strong>blocs générés</strong> entre des commentaires <code>&lt;!-- wiki:auto NOM --&gt;</code>, en anglais dans <code>wiki/</code> et en français dans <code>wiki/fr/</code> (le sélecteur de langue en haut à droite ouvre la même page dans l'autre langue). Après un lot, <code>scripts/close_batch.py check</code> refait les blocs et vérifie les liens, avec le reste du projet. Pour le wiki seul, une fois <code>scripts/map_code.py</code> relancé, depuis le dossier du projet (<code>$gbaPython</code> est le chemin de Python, voir <a href="rebuild-and-modify.html#avant">Reconstruire et modifier</a>) :</p>
+<pre><code>&amp; $gbaPython -I scripts/build_wiki.py build
+&amp; $gbaPython -I scripts/build_wiki.py check --strict</code></pre>
+<ul>
+<li><code>build</code> refait le menu, les chiffres, le tableau des étapes, les tableaux de fichiers C de chaque page, les tentatives, la couverture et les galeries d'assets ; il ne réécrit que ce qui change et signale les fichiers C rattachés à aucune page.</li>
+<li><code>check</code> résout chaque lien local, chaque ancre, vérifie que chaque page est atteignable depuis l'accueil et lit l'en-tête de chaque PNG, WAV et GLB cité. Avec <code>--strict</code>, un média manquant est une erreur.</li>
+<li>Un nouveau fichier C : ajouter son nom à la liste <code>c_files</code> de la page de son sujet dans <code>wiki/wiki.json</code>. Une nouvelle page : la créer à partir d'une page existante (garder les blocs <code>nav</code> et <code>footer</code>) et l'inscrire dans <code>wiki.json</code>.</li>
+<li>Le texte d'une page se corrige dès que son sujet change, dans les deux langues et dans le même lot : on remplace l'ancienne phrase, on n'en ajoute pas une à côté. Une question ouverte reste dans <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/STATUS.md#open-questions">STATUS.md</a>, la page y renvoie par son numéro ; le statut de la page (rédigé, partiel, à compléter) se change dans <code>wiki.json</code>.</li>
+</ul>
+<p>Le mode d'emploi détaillé est dans <a href="../README.md">wiki/README.md</a>.</p>
+
+<h2 id="regenerer">Régénérer les médias</h2>
+<p>Les images, les sons et les modèles sortis de la cartouche sont le contenu même du jeu, jamais publié. Leur place reste dans les pages, et une commande les remplit toutes depuis votre propre copie de la cartouche : <code>python scripts/export_media.py --rom baserom.gba</code> (dans le dépôt publié, <code>python build.py media</code>). Rien d'autre à faire : les pages lisent les fichiers là où les outils les écrivent. Les captures du jeu en marche et les dessins qui l'expliquent sont livrés avec le wiki, dans <code>wiki/screenshots/</code> dans le dépôt publié.</p>
+<table>
+<tr><th>Dossier</th><th>Contenu</th><th>Produit par</th></tr>
+<tr><td><code>assets/native/</code></td><td>modèles GLB, atlas, images d'écran, cartes, film-titre</td><td>les commandes de <a href="../../assets/README.md">assets/README.md</a></td></tr>
+<tr><td><code>out/audio/</code>, <code>output/effects/</code></td><td>modules rendus, échantillons, effets</td><td><code>render_audio.py</code>, <code>extract_audio_samples.py</code>, <code>find_sound_effects.py</code> (README du projet)</td></tr>
+<tr><td><code>out/screens/</code></td><td>écrans recomposés depuis les mises en page</td><td><code>extract_screen_layout.py</code></td></tr>
+<tr><td><code>experiments/EXP-NNNN/</code>, <code>output/augmented/</code></td><td>captures du jeu en marche</td><td>le protocole de chaque expérience ; publiées</td></tr>
+<tr><td><code>output/pictures/</code></td><td>dessins qui expliquent le moteur</td><td>les scripts <code>draw_…</code> ; publiés</td></tr>
+</table>
+<p>Sur une autre machine, ces dossiers sont vides : un cadre remplace chaque image absente, et la page donne la commande ; <code>check</code> sans <code>--strict</code> liste les médias absents sans échouer.</p>
+
+<!-- wiki:auto footer -->
+<footer><p>Blocs générés par <code>scripts/build_wiki.py build</code> depuis output/code_map.json (carte du 2026-12-26 02:28 UTC), le journal de décompilation, STATUS.md et les manifestes d'assets. Le texte hors des blocs est rédigé à la main d'après <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a> et les specs ; en cas de désaccord, ces documents font foi.</p><p>Les images, sons et modèles sont extraits de la cartouche et restent locaux (dossiers non versionnés) ; voir <a href="index.html#regenerer">comment les régénérer</a>.</p></footer>
+<!-- /wiki:auto footer -->
+</main></div></body></html>

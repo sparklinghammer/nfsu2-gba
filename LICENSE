@@ -1,0 +1,31 @@
+MIT License
+
+Copyright (c) 2026 sparklinghammer
+
+This licence covers the tools of this repository and the text of its wiki,
+and nothing else: the folders "scripts" and "tests", the file "build.py", and
+the pages, scripts and styles of the folder "wiki", its screenshots excepted.
+
+It does NOT cover the game. "src", "include", "augmented", "ghidra", "docs",
+"specs" and "wiki/screenshots" hold or describe the program, the tables and
+the pictures of "Need for Speed: Underground 2", which belong to their owners:
+no right on them is granted here, because it is not ours to give. "include/libc"
+and "include/libgcc" are under the licences written in their files.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of the tools and of the wiki's text named above (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

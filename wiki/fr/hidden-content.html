@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contenu caché et version augmentée — NFSU2 GBA</title><link rel="stylesheet" href="../style.css"></head>
+<body><a class="skip" href="#contenu">Aller au contenu</a><div class="layout">
+<!-- wiki:nav -->
+<script src="../media.js"></script>
+<div class="langbar" role="navigation" aria-label="Langue"><a href="../hidden-content.html" hreflang="en" lang="en" onclick="this.href=this.href.split('#')[0]+location.hash">English</a> · <strong aria-current="true" lang="fr">Français</strong></div>
+<nav class="side" aria-label="Navigation du wiki">
+<a class="brand" href="index.html">NFSU2 GBA — wiki du moteur</a>
+<h2>Wiki</h2><ul>
+<li><a href="index.html"><span>Accueil</span><span class="st st-redige">rédigé</span></a></li>
+</ul>
+<h2>Moteur</h2><ul>
+<li><a href="engine-overview.html"><span>Vue d&#x27;ensemble et mémoire</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-states.html"><span>États et écrans</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-world.html"><span>Le monde : secteurs et piste</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-entities.html"><span>Entités</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-cars.html"><span>Voitures : état et habillage</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-physics.html"><span>Physique des voitures</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-opponents.html"><span>Adversaires et trafic</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-rendering.html"><span>Rendu</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-hud.html"><span>HUD et affichage de course</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-audio.html"><span>Pilote audio</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-link.html"><span>Jeu en lien</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-career.html"><span>Carrière, profil et sauvegarde</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-front-end.html"><span>Front end, titre et générique</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-libraries.html"><span>Bibliothèques</span><span class="st st-redige">rédigé</span></a></li>
+</ul>
+<h2>Assets</h2><ul>
+<li><a href="assets-models.html"><span>Modèles et textures</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-tracks.html"><span>Circuits et cartes</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-pictures.html"><span>Images et écrans</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-text.html"><span>Polices et texte</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-audio.html"><span>Musiques et effets</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-animations.html"><span>Animations et film-titre</span><span class="st st-redige">rédigé</span></a></li>
+</ul>
+<h2>Décompilation</h2><ul>
+<li><a href="rebuild-and-modify.html"><span>Reconstruire et modifier</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="hidden-content.html" aria-current="page"><span>Contenu caché et version augmentée</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="progress.html"><span>Progression</span><span class="st st-genere">généré</span></a></li>
+</ul>
+</nav>
+<!-- /wiki:nav -->
+<main id="contenu">
+<div class="eyebrow">DÉCOMPILATION · CONTENU CACHÉ</div>
+<h1>Contenu caché et version augmentée</h1>
+<p class="intro">La cartouche garde des écrans, des modes, des sons et des objets que le joueur ne peut jamais atteindre. Cette page les recense, dit ce qu'il faudrait pour rallumer chacun, et décrit la version « augmentée » : une seconde ROM, construite à côté de la version identique et jamais à sa place.</p>
+<figure class="wide"><a href="../screenshots/hidden-content.png"><img src="../screenshots/hidden-content.png" alt="Neuf contenus que les développeurs ont laissés dans la cartouche"></a><figcaption>Ce que les développeurs ont laissé dans la cartouche, joué sur la version augmentée. Texte en anglais.</figcaption></figure>
+
+<h2 id="pluie">La pluie est rallumée <span class="ev ev-emu">observé (émulateur)</span></h2>
+<div class="shots"><figure><a href="../screenshots/rain_docks.png"><img loading="lazy" src="../screenshots/rain_docks.png" alt="La pluie pendant le compte à rebours d'un circuit"></a><figcaption>circuit, au départ</figcaption></figure><figure><a href="../screenshots/rain_drag.png"><img loading="lazy" src="../screenshots/rain_drag.png" alt="La pluie dans un drag"></a><figcaption>drag</figcaption></figure><figure><a href="../screenshots/rain_city_hall.png"><img loading="lazy" src="../screenshots/rain_city_hall.png" alt="La pluie légère en ville"></a><figcaption>pluie légère</figcaption></figure></div>
+<p>Le jeu a gardé les deux routines de la pluie et la mémoire de ses 32 gouttes. Trois obstacles l'empêchaient de tomber :</p>
+<ul>
+<li>rien n'appelle ces routines ni ne dit qu'il pleut (<code>gRaining</code>) ;</li>
+<li>les gouttes sont les effets 12 à 43 d'une liste qui n'en a plus que 32 ;</li>
+<li>l'image de la goutte a disparu : la fumée des pneus est chargée à sa place.</li>
+</ul>
+<p>La version augmentée allonge la liste, dessine une nouvelle goutte et appelle les deux routines. Leur chute et leur disparition sous les toits sont celles du jeu. Vérifié sur six courses (quatre circuits, un drag, un drift) : les gouttes tombent, se cachent sous un toit, en pause et sur les résultats. La pluie est décorative : elle ne change pas l'adhérence. Une course en liaison reste sèche.</p>
+
+<h2 id="extras">Le menu EXTRAS <span class="ev ev-emu">observé (émulateur)</span></h2>
+<p>La version augmentée ajoute une septième ligne au menu principal : <strong>EXTRAS</strong>. Elle réunit quatorze lignes, tout éteint au départ :</p>
+<div class="shots"><figure><a href="../screenshots/extras_menu.png"><img loading="lazy" src="../screenshots/extras_menu.png" alt="Le menu EXTRAS, ses six premières lignes"></a><figcaption>le menu EXTRAS</figcaption></figure><figure><a href="../screenshots/extras_menu_end.png"><img loading="lazy" src="../screenshots/extras_menu_end.png" alt="La fin du menu EXTRAS"></a><figcaption>la suite de la liste</figcaption></figure><figure><a href="../screenshots/traffic_suv.png"><img loading="lazy" src="../screenshots/traffic_suv.png" alt="Le 4x4 inutilisé dans le trafic"></a><figcaption>le 4x4 oublié, dans le trafic</figcaption></figure></div>
+<div class="scroll"><table><tr><th>Ligne</th><th>Ce qu'elle fait</th></tr>
+<tr><td>Pluie</td><td>éteinte, légère, forte ou au hasard</td></tr>
+<tr><td>Trafic</td><td>jusqu'à huit véhicules, avec un 4x4 que la cartouche garde sans le montrer</td></tr>
+<tr><td>Difficulté</td><td>par défaut, facile ou difficile, hors carrière ; sans effet dans l'élimination par tour</td></tr>
+<tr><td>Nouveaux sons</td><td>trois bips et un plus aigu au départ, un son pour chaque achat, un second moteur pour une voiture préparée</td></tr>
+<tr><td>Plan des rues</td><td>les rues, le parcours, l'arrivée et les voitures dans un coin de l'écran</td></tr>
+<tr><td>Écho des tunnels</td><td>les bruits de la course reviennent une fois, sous un toit ; la musique non</td></tr>
+<tr><td>Survie</td><td>les adversaires lancent du feu sur le joueur, <a href="#survie">décrit plus bas</a></td></tr>
+<tr><td>Note de la voiture</td><td>jusqu'à quatre étoiles au garage, <a href="#habillage">décrit plus bas</a></td></tr>
+<tr><td>Décor des rues</td><td>réverbères, cabines, poteaux et chantiers au bord des pistes, <a href="#decor">décrit plus bas</a></td></tr>
+<tr><td>Juke-box</td><td>la musique de toutes les courses, écoutée pendant qu'on la choisit</td></tr>
+<tr><td>Test des effets</td><td>les 26 effets qui contiennent un son</td></tr>
+<tr><td>Tout débloquer</td><td>OUI, puis A : voitures, pièces, épreuves et mini-jeux ; la carrière est alors marquée finie</td></tr>
+<tr><td>Mode underground</td><td>ouvre le jeu abandonné par les auteurs, <a href="#underground">décrit plus bas</a></td></tr>
+<tr><td>Menu des auteurs</td><td>l'éditeur d'épreuves, et la course qu'il décrit</td></tr>
+</table></div>
+<p>Deux contenus n'ont pas de ligne ici : <strong>CATCH UP</strong>, que la course personnalisée (CUSTOM RACE) affichait sans l'écouter et suit maintenant, et le <a href="#courses">sprint</a>, au menu des types de course.</p>
+<ul>
+<li>A ou droite prend la valeur suivante, gauche la précédente ; B revient et sauvegarde.</li>
+<li>Les mots sont ceux des auteurs, dans les quatre langues de la cartouche ; seuls « nouveaux sons », « plan des rues », « écho tunnels », « survie », « note voiture » et « tout débloquer » ont été écrits pour ce menu.</li>
+<li>Les choix sont gardés dans six octets libres de la sauvegarde. La cartouche d'origine accepte cette sauvegarde et n'efface que ces choix.</li>
+<li>Ce que règle l'éditeur ne vaut que pour la course qu'il lance. Dans la cartouche, il agirait aussi sur la carrière : les rivaux seraient plus faciles à rattraper et les points gagnés resteraient dans la sauvegarde.</li>
+<li>Tout débloquer garde ce que le joueur possède, et paie d'un coup les épreuves qu'il n'a pas gagnées : sinon, plus rien ne rapporterait de points pour acheter les voitures.</li>
+<li>Tout éteint, une course est celle de la cartouche, sauf une course personnalisée avec CATCH UP sur OFF et les <a href="#fautes">fautes corrigées</a> : même état du jeu à chaque image de course, vérifié sur huit courses avec l'horloge du jeu figée. Seul le dernier chiffre du chronomètre peut changer un instant plus tard.</li>
+<li>Tout allumé, avec le plan et l'écho, douze courses entières ont été jouées sans incident, avec environ 8 % d'images en moins.</li>
+</ul>
+<p>Rallumer le second moteur a révélé une erreur du jeu. À l'ouverture d'une course, il veut choisir ce bruit pour une voiture préparée, mais regarde ses pièces avant qu'elles soient en place : le test échoue toujours.</p>
+
+<h2 id="courses">Les nouvelles courses <span class="ev ev-emu">observé (émulateur)</span></h2>
+<div class="shots"><figure><a href="../screenshots/sprint.png"><img loading="lazy" src="../screenshots/sprint.png" alt="Un sprint en course, sans tour ni record à l'affichage"></a><figcaption>un sprint</figcaption></figure><figure><a href="../screenshots/street_map.png"><img loading="lazy" src="../screenshots/street_map.png" alt="Le plan des rues dans un coin de la course"></a><figcaption>le plan des rues</figcaption></figure><figure><a href="../screenshots/editor.png"><img loading="lazy" src="../screenshots/editor.png" alt="L'éditeur d'épreuves des auteurs"></a><figcaption>l'éditeur, d'où START lance la course</figcaption></figure></div>
+<h3>Le sprint</h3>
+<p>Une septième ligne du menu des types de course. On part d'un endroit pour arriver à un autre, une seule fois, contre trois adversaires.</p>
+<ul>
+<li>Douze pistes, dans les deux sens : les quatre routes de drag d'un bout à l'autre, et huit circuits dont le départ est reculé d'un demi-tour.</li>
+<li>Chaque piste s'ouvre comme dans son mode d'origine. On règle le sens, le trafic et le rattrapage.</li>
+<li>Aucun record n'est gardé : la sauvegarde n'a plus de place.</li>
+<li>Avec un trafic chargé, un sprint est plus rude qu'un circuit : les véhicules apparaissent autour du joueur pendant toute la course.</li>
+</ul>
+<h3>La course de l'éditeur</h3>
+<p>Dans l'éditeur des auteurs, START lance la course décrite par ses réglages : une des 80 épreuves telle que la carrière la joue, ou modifiée (type, piste, sens, adversaires, trafic, place au départ, limite de temps, multiplicateur du drift). Elle ne rapporte rien et n'ouvre rien.</p>
+<h3>Le plan des rues</h3>
+<p>Un carré de 48 pixels de côté, orienté comme la voiture : rues en gris, parcours en jaune, adversaires en rouge, joueur en vert. Le plan des auteurs dessinait toute la ville et divisait la vitesse de la course par quatre ; celui-ci ne dessine que les rues proches, pour 4 à 5 % d'images en moins. Il montre aussi des rues fermées par un mur.</p>
+<h3>L'écho des tunnels</h3>
+<p>Le pilote de son a un écho que rien n'allume, mais il répéterait la musique et claquerait plusieurs fois par seconde. Un nouvel écho le remplace : les bruits de la course reviennent une fois, 84 millièmes de seconde plus tard. Il coûte environ 4 % d'images sous un toit et presque rien ailleurs.</p>
+<h3>Vérifié</h3>
+<ul>
+<li>Le sprint : 48 courses, chaque piste dans les deux sens, toutes finies par toutes les voitures.</li>
+<li>L'éditeur : les 80 épreuves démarrent comme le disent les tables de la carrière.</li>
+<li>En liaison, une console avec tout allumé et l'autre avec tout éteint restent d'accord sur chaque voiture, dans un circuit et un drag.</li>
+</ul>
+<p>Une première version laissait gagner un sprint en faisant demi-tour au départ : le jeu termine un sprint dès qu'une voiture touche la ligne, même par derrière. La ligne demande maintenant d'avoir fait le chemin.</p>
+
+<h2 id="survie">La course de survie <span class="ev ev-emu">observé (émulateur)</span></h2>
+<div class="shots"><figure><a href="../screenshots/survival_fire.png"><img loading="lazy" src="../screenshots/survival_fire.png" alt="Une boule de feu lancée par un adversaire arrive sur la voiture"></a><figcaption>un tir arrive</figcaption></figure><figure><a href="../screenshots/survival_hit.png"><img loading="lazy" src="../screenshots/survival_hit.png" alt="La voiture touchée, la jauge de santé raccourcie"></a><figcaption>touché : la jauge perd un cinquième</figcaption></figure><figure><a href="../screenshots/survival_failed.png"><img loading="lazy" src="../screenshots/survival_failed.png" alt="La page des résultats d'une voiture détruite"></a><figcaption>au cinquième coup</figcaption></figure></div>
+<p>La ligne SURVIE d'EXTRAS change chaque circuit personnalisé en course de survie. La cartouche en gardait les pièces, jamais réunies : un objet lancé, une santé de 256 dans chaque voiture, une course perdue par destruction. Aucun texte ne nomme ce mode : les règles sont celles de cette version.</p>
+<ul>
+<li>L'adversaire le plus proche, à moins de trente mètres, lance une boule de feu toutes les cinq secondes environ, là où la voiture va passer. Tourner ou freiner l'évite.</li>
+<li>Un coup retire 64 de santé et un huitième de la vitesse. Quatre coups se supportent, le cinquième détruit la voiture.</li>
+<li>Un tour fini rend toute la santé. Sinon, c'est la place à l'arrivée qui compte. Aucun record n'est gardé.</li>
+<li>La jauge, au-dessus du plan des rues, perd un cinquième par coup et passe au rouge quand il n'en reste que deux.</li>
+</ul>
+<p>Trois pièces ont été refaites. La visée du jeu vise l'endroit où la voiture est, et non celui où elle sera. Son objet est une lueur pâle, invisible sous la pluie : la flamme des échappements la remplace. Son explosion écrit hors de sa mémoire.</p>
+<h3>Vérifié</h3>
+<ul>
+<li>Douze courses de deux tours, tout allumé, avec un pilote automatique qui n'évite rien : dix finies, deux voitures détruites, 97 tirs dont 43 au but.</li>
+<li>Le coût : environ 1 % d'images en moins, mesuré sur cinq circuits avec l'horloge du jeu figée.</li>
+<li>Les autres types de course et la carrière sont les mêmes, image par image, que la ligne soit allumée ou éteinte.</li>
+</ul>
+<p>Une première version laissait gagner une voiture détruite juste avant l'arrivée : elle roulait encore trois secondes. Elle s'arrête maintenant dans sa fumée. La difficulté pour un joueur reste à juger (<a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/STATUS.md#open-questions">question Q3</a>).</p>
+
+<h2 id="underground">Le mode underground <span class="ev ev-emu">observé (émulateur)</span></h2>
+<div class="shots"><figure><a href="../screenshots/underground_menu.png"><img loading="lazy" src="../screenshots/underground_menu.png" alt="Le menu du mode underground"></a><figcaption>le menu d'une nuit</figcaption></figure><figure><a href="../screenshots/underground_rivals.png"><img loading="lazy" src="../screenshots/underground_rivals.png" alt="Une des quatre listes de vingt rivaux"></a><figcaption>une des quatre listes</figcaption></figure><figure><a href="../screenshots/underground_info.png"><img loading="lazy" src="../screenshots/underground_info.png" alt="La page des informations du joueur"></a><figcaption>la fiche du joueur</figcaption></figure></div>
+<p>Les auteurs avaient abandonné un jeu entier dans le jeu. Il s'ouvre maintenant depuis EXTRAS, et se joue jusqu'à ses deux fins.</p>
+<h3>Les règles</h3>
+<ul>
+<li>Dix rivaux sont classés. Chaque nuit, le joueur défie celui qui le précède, ou celui d'encore au-dessus. S'il gagne, ils échangent leurs places.</li>
+<li>Chaque course a un droit d'entrée, et une prime en cas de victoire. On commence avec 10 000 points. Sans assez de points, une course gratuite permet de se refaire.</li>
+<li>Un rival peut défier le joueur à son tour. C'est alors au joueur de choisir la piste.</li>
+<li>La première liste gagnée, quatre listes de vingt s'ouvrent : circuit, sprint, drag et drift.</li>
+<li>On gagne en tête des quatre listes. On perd à la sixième défaite de suite à la dernière place.</li>
+</ul>
+<h3>Ce qui vient des auteurs, et ce qui est nouveau</h3>
+<p>Les règles, les tirages et les primes sont ceux de la cartouche. L'entrée, le fond, cinq pages restées vides et les textes perdus ont été écrits pour cette version, dans les quatre langues. Rien ne dit comment étaient les vrais. Douze erreurs du mode d'origine sont corrigées : par exemple, il tirait des pistes qui n'existent pas, et un défi trop cher faisait passer les points sous zéro.</p>
+<h3>La carrière ne bouge pas</h3>
+<p>Le mode écrit dans les points, les statistiques et les records de la carrière. Ils sont mis de côté à l'entrée et rendus à la sortie. On court avec la voiture de la carrière ; au garage, on paie avec les points de la carrière.</p>
+<h3>La sauvegarde</h3>
+<p>La puce de la cartouche est pleine. Le mode garde sa partie sur une puce seize fois plus grande, si elle existe ; les émulateurs en offrent une. Avec la petite puce, la carrière est gardée comme avant, et la partie du mode dure jusqu'à l'arrêt de la console. Une coupure pendant une sauvegarde laisse la partie précédente.</p>
+<h3>Vérifié</h3>
+<ul>
+<li>Deux parties entières : une victoire en 161 nuits et une défaite en 6. Pour aller vite, le script écourte leurs courses et écrit les résultats.</li>
+<li>Une course de chaque type conduite jusqu'à l'arrivée.</li>
+<li>Des milliers de boutons au hasard : aucune page ne bloque.</li>
+<li>Après chaque nuit, la sauvegarde de la carrière est la même, octet pour octet.</li>
+</ul>
+<p>Restent fermés, par choix : la boutique de voitures, dont les auteurs n'ont jamais écrit le paiement, et la page de titre. La victoire ne donne qu'un texte.</p>
+
+<h2 id="habillage">Kits, permis, générique et note <span class="ev ev-emu">observé (émulateur)</span></h2>
+<div class="shots"><figure><a href="../screenshots/kits_buy.png"><img loading="lazy" src="../screenshots/kits_buy.png" alt="La question d'achat d'un kit au garage"></a><figcaption>acheter un kit</figcaption></figure><figure><a href="../screenshots/kits_list.png"><img loading="lazy" src="../screenshots/kits_list.png" alt="La liste PERFORMANCE et deux kits"></a><figcaption>les kits, sous les dix groupes de pièces</figcaption></figure><figure><a href="../screenshots/license.png"><img loading="lazy" src="../screenshots/license.png" alt="Le permis : nom, âge, ville"></a><figcaption>le permis</figcaption></figure><figure><a href="../screenshots/car_grade.png"><img loading="lazy" src="../screenshots/car_grade.png" alt="Trois étoiles à côté de la voiture"></a><figcaption>la note de la voiture</figcaption></figure><figure><a href="../screenshots/pause_credits.png"><img loading="lazy" src="../screenshots/pause_credits.png" alt="Une page du générique"></a><figcaption>le générique, depuis une course</figcaption></figure></div>
+<h3>Trois kits de performance</h3>
+<p>Le jeu garde les noms de trois kits, STREET, PRO et EXTREME, sans rien pour les vendre. Ils sont maintenant au bas de la liste PERFORMANCE du garage.</p>
+<ul>
+<li>Un kit monte d'un coup les 28 pièces de son niveau, au prix du magasin : 4 points par pièce.</li>
+<li>Une pièce déjà à ce niveau, ou meilleure, reste en place et n'est pas payée. Un kit ne ralentit donc jamais une voiture.</li>
+<li>Les dix pièces gagnées aux mini-jeux ne sont pas vendues.</li>
+</ul>
+<h3>Le permis du pilote</h3>
+<p>A sur la page du profil ouvre le permis : nom, âge et ville. La cartouche a ces écrans, mais rien ne les ouvre. L'âge n'y est pas sauvegardé, et la ville s'écrit par-dessus le nom.</p>
+<ul>
+<li>La ville a retrouvé neuf octets en mémoire, sans doute les siens : le jeu en efface huit avec le nom, et rien d'autre ne s'en sert.</li>
+<li>La sauvegarde garde la ville et l'âge dans six bits libres de chacune des dix premières voitures.</li>
+<li>La cartouche d'origine lit cette sauvegarde et garde le nom, mais efface la ville et l'âge quand elle sauvegarde à son tour.</li>
+</ul>
+<h3>Le générique pendant une course</h3>
+<p>Dans la pause, la ligne CREDITS des options menait à une page provisoire. Elle montre maintenant les 63 pages du vrai générique, puis rend la course.</p>
+<h3>La note de la voiture</h3>
+<p>La ligne NOTE VOITURE d'EXTRAS affiche jusqu'à quatre étoiles au garage. La règle vient d'une routine que rien n'appelle, <code>Career_GradeCar</code> : le niveau de la meilleure pièce montée, de 0 à 3. La quatrième étoile demande que tout soit au maximum ; dans la routine d'origine, elle ne pouvait jamais sortir.</p>
+<h3>Vérifié</h3>
+<ul>
+<li>Un kit laisse le même profil, la même sauvegarde et les mêmes points que ses pièces achetées une à une.</li>
+<li>Les étoiles des 18 voitures sont justes sur quatre tirages au hasard.</li>
+<li>Le générique a été ouvert depuis cinq types de course : mêmes pages qu'au menu, et la course reprend dans le même état.</li>
+</ul>
+<p>Deux défauts : la liste PERFORMANCE est plus lente quand les kits sont à l'écran (11 images par seconde au lieu de 14), et les étoiles coûtent un dixième des images du garage.</p>
+
+<h2 id="decor">Décor des rues et vitres teintées <span class="ev ev-emu">observé (émulateur)</span></h2>
+<div class="shots"><figure><a href="../screenshots/props_works.png"><img loading="lazy" src="../screenshots/props_works.png" alt="Des bennes et des engins de chantier au bord de la piste"></a><figcaption>un chantier dans l'entrepôt</figcaption></figure><figure><a href="../screenshots/props_kiosk.png"><img loading="lazy" src="../screenshots/props_kiosk.png" alt="Une cabine téléphonique et un réverbère au coin d'une rue"></a><figcaption>une cabine et un réverbère</figcaption></figure><figure><a href="../screenshots/props_pole.png"><img loading="lazy" src="../screenshots/props_pole.png" alt="Un poteau télégraphique au bord de la piste"></a><figcaption>un poteau télégraphique</figcaption></figure><figure><a href="../screenshots/tint_garage.png"><img loading="lazy" src="../screenshots/tint_garage.png" alt="La troisième vitre teintée au garage"></a><figcaption>la vitre la plus sombre, au garage</figcaption></figure><figure><a href="../screenshots/tint_race.png"><img loading="lazy" src="../screenshots/tint_race.png" alt="Une voiture aux vitres noires en course"></a><figcaption>la même en course</figcaption></figure></div>
+<h3>Le décor des rues</h3>
+<p>La cartouche garde trois réverbères, une cabine téléphonique, une benne, un engin de chantier, un pylône et deux poteaux télégraphiques. Aucune piste ne les place. La ligne DECOR DES RUES d'EXTRAS en installe 94, de 3 à 8 par piste.</p>
+<ul>
+<li>Chacun est là où aucune voiture ne peut aller : derrière un muret, ou dans une cour. Il n'y a donc pas de choc à gérer.</li>
+<li>La course reste la même avec et sans eux : mêmes voitures, mêmes places, mêmes tirages au hasard. Sous la pluie, ce n'est plus vrai : les gouttes tirent des nombres au hasard selon le temps d'affichage.</li>
+<li>Ils coûtent de au plus 1,7 % des images de la course.</li>
+<li>Ils ne sont pas affichés en liaison.</li>
+</ul>
+<p>Le piège était la réserve de 32 objets du jeu. Elle paraît libre, mais la poussière des pneus et le trafic la remplissent. Un premier essai y rangeait le décor : une poussière refusée suffisait à changer toute la course. Le décor a maintenant sa propre place, après cette réserve.</p>
+<p>Le second piège était le moteur d'affichage. Il dessine du plus loin au plus près, sans mémoire de profondeur, et garde les objets proches pour la fin. Un objet mal placé apparaît donc devant le mur qui devrait le cacher. Sur les 120 premiers emplacements, 56 avaient ce genre de défaut ; ils ont été refaits avec des règles tirées du code.</p>
+<h3>Trois vitres teintées</h3>
+<p>Le jeu nomme trois vitres teintées, mais son garage ne propose que les 48 couleurs des peintures. Elles suivent maintenant ces couleurs, dans la même liste : un verre gris, de plus en plus sombre.</p>
+<ul>
+<li>Elles sont gratuites, comme tous les choix d'apparence, et s'ouvrent avec l'avancée du catalogue de pièces.</li>
+<li>Comme pour les couleurs de la cartouche, le verre du joueur se voit aussi sur les adversaires.</li>
+<li>La sauvegarde écrit une couleur sombre ordinaire et range le numéro de la vitre dans des bits libres. La cartouche d'origine lit donc cette sauvegarde sans défaut, mais ne garde que la couleur.</li>
+<li>En liaison, aucune teinte ne passe par le câble : chaque console montre une teinte de son propre profil sur les deux voitures. La cartouche prend toujours celle de la voiture 6, la première d'un nouveau profil, et sa sauvegarde garde ensuite cette voiture à la place de celle du joueur. La version augmentée corrige les deux : elle montre la teinte de la voiture courante et la garde (<a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/augmented/link_car.c"><code>link_car.c</code></a>). Une console augmentée peut donc jouer contre une cartouche d'origine.</li>
+</ul>
+<h3>Vérifié</h3>
+<ul>
+<li>Les 18 voitures avec chaque vitre au garage, et des courses en circuit et en drag.</li>
+<li>Trois courses entre consoles reliées, dont deux avec la cartouche d'origine : aucune voiture décalée, teintes intactes, et la voiture du joueur gardée par la version augmentée.</li>
+<li>Les 48 couleurs, pour la vitre et la peinture, comparées à la cartouche : mêmes images.</li>
+<li>Chaque place de décor contre le plan des villes, et des courses comparées image par image avec et sans décor.</li>
+</ul>
+
+<h2 id="fautes">Les fautes du jeu corrigées <span class="ev ev-emu">observé (émulateur)</span></h2>
+<p>La version augmentée corrige toujours ces défauts, sans interrupteur : personne ne choisirait de les garder.</p>
+<div class="scroll"><table><tr><th>Dans la cartouche</th><th>Dans la version augmentée</th></tr>
+<tr><td>La vitesse maximale de PLAYER STATS peut baisser : gardée en miles par heure, elle est relue comme des km/h</td><td>elle ne peut que monter. Une course partie de 148 et montée à 128 laisse 148</td></tr>
+<tr><td>En liaison, un seul compteur de saut pour deux voitures : retombées muettes, sauts non gardés</td><td>un compteur par voiture : le joueur entend ses retombées et garde ses sauts</td></tr>
+<tr><td>En liaison, la voiture de l'autre joueur compte dans la vitesse, la nitro, la gomme et le meilleur saut</td><td>seule la voiture du joueur compte</td></tr>
+<tr><td>Dans un drag en liaison, un moteur peut casser sur une seule console, et un joueur perdre ses résultats</td><td>les deux consoles chauffent et attendent au même rythme : le moteur casse à la même image, et les deux montrent les résultats</td></tr>
+<tr><td>Un joueur qui cache l'affichage de course n'a plus de limite de temps, seul ou en liaison : c'est la routine du chronomètre qui la surveille. Un contre-la-montre de carrière prévu pour 5 minutes, fini en 8:47 (horloge avancée pour l'essai), est gagné et payé</td><td>les limites valent pour tous, avec ou sans affichage : temps écoulé pour un contre-la-montre ou un drift, disqualification après dix minutes ailleurs</td></tr>
+<tr><td>Après une course en liaison, le joueur retrouve la voiture 6 à la place de la sienne</td><td>sa voiture est gardée (<a href="#decor">vitres teintées</a>)</td></tr>
+</table></div>
+<ul>
+<li>Vérifié entre consoles reliées sur un circuit et les quatre routes de drag : aucune voiture décalée, y compris face à la cartouche d'origine.</li>
+<li>Face à une cartouche d'origine, les moteurs restent chacun à leur rythme : il faut la version augmentée des deux côtés.</li>
+<li>Les limites de temps, essayées sur douze sortes de course (<code>probe_augmented_clock.py</code>) : même fin, même message, mêmes victoires et défaites avec et sans affichage. Sans affichage, rien ne prévient que le temps va manquer.</li>
+<li>Un record de vitesse déjà abaissé par la cartouche ne remonte pas tout seul.</li>
+</ul>
+<p>Le code est dans <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/augmented/link_race.c"><code>link_race.c</code></a> et <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/augmented/race_clock.c"><code>race_clock.c</code></a>, sauf la vitesse maximale : une seule instruction changée, décrite dans <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/augmented/features.json"><code>features.json</code></a>.</p>
+
+<h2 id="construire">Construire la version augmentée</h2>
+<p><code>scripts/build_augmented.py --rom ROM</code> écrit <code>build/nfsu2_augmented.gba</code>, à ne pas publier puisqu'elle contient le jeu. <code>--set rain=</code> choisit la pluie d'une console qui n'a pas encore de choix sauvegardé (<code>off</code> par défaut). <code>--base</code> part de la ROM modifiée de <a href="rebuild-and-modify.html">Reconstruire et modifier</a>.</p>
+<p>Le nouveau code est du C, dans <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/augmented/rain.c"><code>augmented/</code></a>, placé dans les 464 656 octets libres à la fin de la cartouche. Le jeu y saute par de courts relais, logés dans des routines de calcul flottant qui ne tournent jamais. L'outil vérifie chaque octet avant de le changer.</p>
+
+<h2 id="etat">Comment lire les tableaux</h2>
+<ul>
+<li><strong>Entier</strong> : il ne manque qu'une entrée. <strong>Presque entier</strong> : quelques retouches. <strong>Partiel</strong> : une part est à réécrire. <strong>Trace</strong> : un nom ou une table, sans le reste.</li>
+<li><strong>Vu</strong> : affiché ou mesuré sur mGBA avec une copie modifiée de la ROM. Sans cette mention, c'est une lecture du code.</li>
+</ul>
+
+<h2 id="menus">Réglages et menus</h2>
+<div class="scroll"><table><tr><th>Contenu</th><th>État</th><th>Ce qu'il faut</th></tr>
+<tr><td>L'éditeur d'épreuves des auteurs, dix-huit réglages (<code>EventEditor_Run</code>)</td><td>presque entier, vu ; <strong>ouvert par EXTRAS</strong></td><td>rien ; dans la cartouche, trois réglages sur dix-huit agissent</td></tr>
+<tr><td>Lancer une des 80 épreuves depuis cet éditeur</td><td><strong>rallumé</strong>, dans l'éditeur</td><td>rien</td></tr>
+<tr><td>Le trafic HEAVY, huit véhicules</td><td><strong>rallumé</strong>, dans EXTRAS</td><td>rien ; 1 à 3 % de fluidité</td></tr>
+<tr><td>La difficulté dans la course personnalisée</td><td><strong>rallumée</strong>, dans EXTRAS</td><td>rien ; en drag, le HARD de la cartouche était plus lent que DEFAULT : il est corrigé</td></tr>
+<tr><td>CATCH UP, affiché mais sans effet</td><td><strong>rallumé</strong>, dans la course personnalisée</td><td>rien ; la course aléatoire l'ignore</td></tr>
+<tr><td>La météo au choix</td><td><strong>pluie rallumée</strong>, dans EXTRAS</td><td>la neige n'a qu'un mot : tout serait à écrire</td></tr>
+<tr><td>Le juke-box et le test des sons</td><td><strong>rallumés</strong>, dans EXTRAS</td><td>rien ; la sauvegarde avait déjà une place pour la musique choisie</td></tr>
+<tr><td>Tout débloquer d'un coup (<code>UnlockAll_Run</code>)</td><td><strong>rallumé</strong>, dans EXTRAS</td><td>rien ; la carrière est marquée finie</td></tr>
+<tr><td>Le permis : nom, âge, ville</td><td><strong>rallumé</strong>, depuis la page du profil</td><td>rien ; <a href="#habillage">décrit plus haut</a></td></tr>
+<tr><td>Le générique depuis la pause</td><td><strong>rallumé</strong>, dans les options de la pause</td><td>rien</td></tr>
+<tr><td>Le choix après une épreuve</td><td>presque entier, vu</td><td>peu d'intérêt : il répète le menu des résultats</td></tr>
+</table></div>
+
+<h2 id="modes">Modes de jeu</h2>
+<div class="scroll"><table><tr><th>Contenu</th><th>État</th><th>Ce qu'il faut</th></tr>
+<tr><td>Le <strong>sprint</strong>, septième type de course</td><td><strong>rallumé</strong>, au menu des types de course</td><td>rien ; la sauvegarde n'a pas de place pour ses records</td></tr>
+<tr><td>Le <strong>mode underground</strong> : dix rivaux puis quatre listes de vingt, des mises, des nuits</td><td><strong>rallumé</strong>, dans EXTRAS</td><td>rien ; sa sauvegarde demande une puce plus grande que celle de la cartouche</td></tr>
+<tr><td>Une course de <strong>survie</strong> : objets lancés, 256 points de santé par voiture</td><td><strong>rallumé</strong>, dans EXTRAS</td><td>rien ; la visée, la jauge et l'explosion sont refaites</td></tr>
+<tr><td>Sprint, drift et élimination par tour en liaison</td><td>partiel</td><td>l'échange des résultats ; laissé de côté : gros travail, et les deux joueurs devraient avoir la version augmentée</td></tr>
+<tr><td>Handicap, niveau des adversaires, vue tournante, réglage du moteur, plusieurs sauvegardes</td><td>il ne reste que le texte</td><td>tout à écrire</td></tr>
+</table></div>
+
+<h2 id="course">Pendant la course</h2>
+<div class="scroll"><table><tr><th>Contenu</th><th>État</th><th>Ce qu'il faut</th></tr>
+<tr><td>Un plan des rues dans un coin (<code>Map_DrawNode</code>)</td><td><strong>refait</strong>, dans EXTRAS</td><td>rien ; celui des auteurs fait tomber la course de 14 à 4 images par seconde</td></tr>
+<tr><td>Un second bruit de moteur (effets <a href="../../output/effects/effect_21.wav">21</a> et <a href="../../output/effects/effect_28.wav">28</a>)</td><td><strong>rallumé</strong>, dans EXTRAS</td><td>rien ; réservé aux moteurs préparés</td></tr>
+<tr><td>Les bips du départ et le son d'un achat</td><td><strong>rallumés</strong>, dans EXTRAS</td><td>rien ; le jeu demandait un son vide</td></tr>
+<tr><td>L'écho du pilote de son, dans les tunnels</td><td><strong>refait</strong>, dans EXTRAS</td><td>rien ; environ 4 % de fluidité sous un toit</td></tr>
+<tr><td>Une seconde musique qui interrompt l'autre et la rend au même endroit</td><td>entier, vu dans le pilote</td><td>un usage : jingle ou pause</td></tr>
+<tr><td>Un 4x4 dans le trafic (modèle 36)</td><td><strong>rallumé</strong>, dans EXTRAS</td><td>rien ; il vient avec le trafic chargé</td></tr>
+<tr><td>Réverbères, cabine, benne, engin de chantier, pylône, poteaux</td><td><strong>rallumés</strong>, dans EXTRAS</td><td>rien ; <a href="#decor">décrit plus haut</a></td></tr>
+<tr><td>Gratte-ciel, fontaine</td><td>partiels, vus</td><td>leurs images ne sont pas dans la cartouche : il faudrait les redessiner</td></tr>
+</table></div>
+
+<h2 id="garage">Au garage</h2>
+<div class="scroll"><table><tr><th>Contenu</th><th>État</th><th>Ce qu'il faut</th></tr>
+<tr><td>Trois kits de performance (street, pro, extreme)</td><td><strong>refaits</strong>, au garage</td><td>rien ; il n'en restait que les noms</td></tr>
+<tr><td>Trois vitres teintées</td><td><strong>refaites</strong>, au garage</td><td>rien ; <a href="#decor">décrit plus haut</a></td></tr>
+<tr><td>Une note de la voiture (<code>Career_GradeCar</code>)</td><td><strong>refaite</strong>, dans EXTRAS</td><td>rien ; dans la cartouche, sa meilleure note, 4, ne peut jamais sortir</td></tr>
+<tr><td>Jantes 19 et 20, vinyles 43 à 55, prises d'air 7 à 9</td><td>trace</td><td>les noms existent, pas les images : il faudrait les dessiner pour 18 voitures</td></tr>
+</table></div>
+<p>À laisser de côté : <code>STATE_EMPTY</code>, la page de pause vide, les anciens modes de liaison, les chocs entre boîtes tournées, les images de course 2, 3, 4 et 115. Il n'en reste rien, ou le jeu a mieux.</p>
+
+<h2 id="plan">L'ordre proposé</h2>
+<p>Toutes les étapes sont faites. Il reste à juger l'équilibre du mode underground et de la survie, manette en main (<a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/STATUS.md#open-questions">question Q3</a>). En liaison, la survie et les décors restent éteints : deux consoles les ayant allumés, ou une seule face à la cartouche, jouent la même course que deux cartouches.</p>
+<ol>
+<li><strong>Le socle (fait)</strong> : un menu EXTRAS avec un interrupteur par contenu, gardé dans six octets libres de la sauvegarde.</li>
+<li><strong>Les gains rapides (fait)</strong> : moteur, bips, achat, juke-box, difficulté, rattrapage, 4x4, trafic dense, tout débloquer.</li>
+<li><strong>Les courses (fait)</strong> : sprint, épreuve choisie dans l'éditeur, plan des rues, écho.</li>
+<li><strong>Le mode underground (fait)</strong>, le plus grand morceau.</li>
+<li><strong>La survie (fait)</strong>, en petit, après un essai mesuré : place en mémoire, tirs qui touchent, fluidité.</li>
+<li><strong>L'habillage (fait)</strong> : kits, permis, générique, note, décor des rues et vitres teintées.</li>
+</ol>
+<p>Trois règles pour l'ensemble : une course dessine déjà aussi vite qu'elle peut, donc chaque ajout se paie en images par seconde ; en liaison, seuls le dessin et le son peuvent changer ; tout éteint, le jeu doit rester celui de la cartouche, défauts corrigés à part.</p>
+<p class="source">Sources : <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_AUGMENTED_BUILD.md">docs/NFSU2_AUGMENTED_BUILD.md</a> (adresses, pièges et plan complet) ; <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/scripts/build_augmented.py"><code>build_augmented.py</code></a> ; <code>probe_augmented_rain.py</code>, <code>_extras</code>, <code>_races</code>, <code>_sounds</code>, <code>_sprint</code>, <code>_editor</code>, <code>_map</code>, <code>_echo</code> et <code>_underground</code>, <code>_survival</code>, <code>_kits</code>, <code>_license</code>, <code>_dressing</code>, <code>_props</code>, <code>_tints</code>, <code>_tint_link</code>. Comment ces contenus ont été trouvés : <a href="engine-overview.html#jamais">Vue d'ensemble</a>.</p>
+
+<!-- wiki:auto footer -->
+<footer><p>Blocs générés par <code>scripts/build_wiki.py build</code> depuis output/code_map.json (carte du 2026-12-26 02:28 UTC), le journal de décompilation, STATUS.md et les manifestes d'assets. Le texte hors des blocs est rédigé à la main d'après <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a> et les specs ; en cas de désaccord, ces documents font foi.</p><p>Les images, sons et modèles sont extraits de la cartouche et restent locaux (dossiers non versionnés) ; voir <a href="index.html#regenerer">comment les régénérer</a>.</p></footer>
+<!-- /wiki:auto footer -->
+</main></div></body></html>

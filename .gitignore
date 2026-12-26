@@ -1,0 +1,17 @@
+# The game, and all that is made from it: never committed.
+*.gba
+*.sav
+/assets/
+/build/
+/experiments/
+/out/
+/output/
+/reports/
+/docs/Pictures/
+/wiki/media/
+/site/
+# The tools, which each machine has in its own place (scripts/tool_paths.py).
+/tools/
+/tools.json
+__pycache__/
+*.py[cod]

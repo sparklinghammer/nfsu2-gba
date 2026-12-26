@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Animations et film-titre — NFSU2 GBA</title><link rel="stylesheet" href="../style.css"></head>
+<body><a class="skip" href="#contenu">Aller au contenu</a><div class="layout">
+<!-- wiki:nav -->
+<script src="../media.js"></script>
+<div class="langbar" role="navigation" aria-label="Langue"><a href="../assets-animations.html" hreflang="en" lang="en" onclick="this.href=this.href.split('#')[0]+location.hash">English</a> · <strong aria-current="true" lang="fr">Français</strong></div>
+<nav class="side" aria-label="Navigation du wiki">
+<a class="brand" href="index.html">NFSU2 GBA — wiki du moteur</a>
+<h2>Wiki</h2><ul>
+<li><a href="index.html"><span>Accueil</span><span class="st st-redige">rédigé</span></a></li>
+</ul>
+<h2>Moteur</h2><ul>
+<li><a href="engine-overview.html"><span>Vue d&#x27;ensemble et mémoire</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-states.html"><span>États et écrans</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-world.html"><span>Le monde : secteurs et piste</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-entities.html"><span>Entités</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-cars.html"><span>Voitures : état et habillage</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-physics.html"><span>Physique des voitures</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-opponents.html"><span>Adversaires et trafic</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-rendering.html"><span>Rendu</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-hud.html"><span>HUD et affichage de course</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-audio.html"><span>Pilote audio</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-link.html"><span>Jeu en lien</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-career.html"><span>Carrière, profil et sauvegarde</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-front-end.html"><span>Front end, titre et générique</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-libraries.html"><span>Bibliothèques</span><span class="st st-redige">rédigé</span></a></li>
+</ul>
+<h2>Assets</h2><ul>
+<li><a href="assets-models.html"><span>Modèles et textures</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-tracks.html"><span>Circuits et cartes</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-pictures.html"><span>Images et écrans</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-text.html"><span>Polices et texte</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-audio.html"><span>Musiques et effets</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-animations.html" aria-current="page"><span>Animations et film-titre</span><span class="st st-redige">rédigé</span></a></li>
+</ul>
+<h2>Décompilation</h2><ul>
+<li><a href="rebuild-and-modify.html"><span>Reconstruire et modifier</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="hidden-content.html"><span>Contenu caché et version augmentée</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="progress.html"><span>Progression</span><span class="st st-genere">généré</span></a></li>
+</ul>
+</nav>
+<!-- /wiki:nav -->
+<main id="contenu">
+<div class="eyebrow">ASSETS · ANIMATIONS</div>
+<h1>Animations et film-titre</h1>
+<p class="intro">Le jeu n'a pas d'animation de personnage ni de squelette : ce qui bouge, ce sont la caméra, les voitures, quelques images animées de la piste, des effets en sprites et le « film » de l'écran-titre, qui repeint l'atlas d'une voiture en neuf étapes.</p>
+
+<h2 id="film">Le film de l'écran-titre</h2>
+<p>Le magasin à <code>rom:0x73C7E8</code> est un film : neuf images de différences appliquées à l'atlas de la voiture 2, 1 800 enregistrements de ligne, 38 199 octets. Un enregistrement donne un numéro de ligne et les texels qui changent (routine <code>0x0810BE80</code>). Le script de <code>rom:0x78BE48</code> (49 commandes, de 10 des 13 genres que le jeu connaît) joue ces images avec la caméra, les attentes et les peintures 8, 16, 33 et 2 (voir <a href="engine-front-end.html#titre">Front end</a>). <span class="ev ev-read">lu</span>, et la voiture de la démo observée dans l'émulateur (EXP-0026, EXP-0039).</p>
+<p>Les looks successifs : trois vinyles, deux pare-chocs avant, deux arrière, un bas de caisse, un dernier vinyle.</p>
+<div class="gallery" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">
+<figure><a href="../../assets/native/title_demo/frame0.png"><img loading="lazy" src="../../assets/native/title_demo/frame0.png" alt="Image 0 du film : texels changés"></a><figcaption>image 0 · <a href="../../assets/native/title_demo/look0.png">atlas</a> · <a href="../../assets/native/title_demo/car02_look0.glb">GLB</a></figcaption></figure>
+<figure><a href="../../assets/native/title_demo/frame1.png"><img loading="lazy" src="../../assets/native/title_demo/frame1.png" alt="Image 1 du film"></a><figcaption>image 1 · <a href="../../assets/native/title_demo/look1.png">atlas</a> · <a href="../../assets/native/title_demo/car02_look1.glb">GLB</a></figcaption></figure>
+<figure><a href="../../assets/native/title_demo/frame2.png"><img loading="lazy" src="../../assets/native/title_demo/frame2.png" alt="Image 2 du film"></a><figcaption>image 2 · <a href="../../assets/native/title_demo/look2.png">atlas</a> · <a href="../../assets/native/title_demo/car02_look2.glb">GLB</a></figcaption></figure>
+<figure><a href="../../assets/native/title_demo/frame3.png"><img loading="lazy" src="../../assets/native/title_demo/frame3.png" alt="Image 3 du film"></a><figcaption>image 3 · <a href="../../assets/native/title_demo/look3.png">atlas</a> · <a href="../../assets/native/title_demo/car02_look3.glb">GLB</a></figcaption></figure>
+<figure><a href="../../assets/native/title_demo/frame4.png"><img loading="lazy" src="../../assets/native/title_demo/frame4.png" alt="Image 4 du film"></a><figcaption>image 4 · <a href="../../assets/native/title_demo/look4.png">atlas</a> · <a href="../../assets/native/title_demo/car02_look4.glb">GLB</a></figcaption></figure>
+<figure><a href="../../assets/native/title_demo/frame5.png"><img loading="lazy" src="../../assets/native/title_demo/frame5.png" alt="Image 5 du film"></a><figcaption>image 5 · <a href="../../assets/native/title_demo/look5.png">atlas</a> · <a href="../../assets/native/title_demo/car02_look5.glb">GLB</a></figcaption></figure>
+<figure><a href="../../assets/native/title_demo/frame6.png"><img loading="lazy" src="../../assets/native/title_demo/frame6.png" alt="Image 6 du film"></a><figcaption>image 6 · <a href="../../assets/native/title_demo/look6.png">atlas</a> · <a href="../../assets/native/title_demo/car02_look6.glb">GLB</a></figcaption></figure>
+<figure><a href="../../assets/native/title_demo/frame7.png"><img loading="lazy" src="../../assets/native/title_demo/frame7.png" alt="Image 7 du film"></a><figcaption>image 7 · <a href="../../assets/native/title_demo/look7.png">atlas</a> · <a href="../../assets/native/title_demo/car02_look7.glb">GLB</a></figcaption></figure>
+<figure><a href="../../assets/native/title_demo/frame8.png"><img loading="lazy" src="../../assets/native/title_demo/frame8.png" alt="Image 8 du film"></a><figcaption>image 8 · <a href="../../assets/native/title_demo/look8.png">atlas</a> · <a href="../../assets/native/title_demo/car02_look8.glb">GLB</a></figcaption></figure>
+</div>
+<p class="source">Images : les seuls texels qui changent d'un look au suivant, le reste transparent. Couleurs : la palette d'une capture de course <span class="ev ev-recon">présentation</span> — la démo joue dans la palette des menus. Commande : <code>scripts/export_title_demo.py --export assets/native/title_demo</code>.</p>
+
+<h2 id="piste">Les images animées de la piste <span class="ev ev-match">apparié</span></h2>
+<p>Quatre images de la piste sont animées à chaque trame : un état de 8 octets par image au <code>+0x48</code> du monde (temps, image, défilement x et y), avancé du pas d'image et du défilement que donne l'entrée de l'image (<code>track_platforms.c</code>). Le ciel défile avec le cap de la caméra (<a href="engine-rendering.html#monde">Rendu</a>).</p>
+
+<h2 id="effets">Effets en sprites</h2>
+<ul>
+<li>Phares, feux arrière et flammes d'échappement projetés aux points du monde ; avec la nitro, une flamme boucle, sinon l'autre joue une fois (<a href="engine-rendering.html#projections">Rendu</a>).</li>
+<li>La pluie n'est jamais vue : le code de 32 gouttes est là, mais rien ne l'appelle, sauf dans la version augmentée (<a href="engine-rendering.html#pluie">Rendu</a>).</li>
+<li>La fumée des pneus passe par six vues en 12 images, puis disparaît ; la vue montrée est à la tuile <code>0x1E8 + 4 ×</code> son numéro (<a href="engine-entities.html#objets">Entités</a>).</li>
+<li>Les jantes tournent : les 30 × 30 du milieu de l'image de jante sont copiés tournés à chaque trame (<a href="engine-cars.html#habillage">Voitures</a>).</li>
+<li>Les logos, l'écran-titre et le générique s'ouvrent et se ferment par des fondus de palette.</li>
+</ul>
+
+<h2 id="video">Vidéo</h2>
+<p>Le jeu n'a pas de vidéo : chaque octet de la cartouche est aujourd'hui construit depuis une source (<a href="rebuild-and-modify.html#tables">toutes les tables</a>), et aucune n'est un flux d'images. Le « film » du titre est un script et des différences d'atlas.</p>
+
+<!-- wiki:auto footer -->
+<footer><p>Blocs générés par <code>scripts/build_wiki.py build</code> depuis output/code_map.json (carte du 2026-12-26 02:28 UTC), le journal de décompilation, STATUS.md et les manifestes d'assets. Le texte hors des blocs est rédigé à la main d'après <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a> et les specs ; en cas de désaccord, ces documents font foi.</p><p>Les images, sons et modèles sont extraits de la cartouche et restent locaux (dossiers non versionnés) ; voir <a href="index.html#regenerer">comment les régénérer</a>.</p></footer>
+<!-- /wiki:auto footer -->
+</main></div></body></html>

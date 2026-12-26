@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adversaires et trafic — NFSU2 GBA</title><link rel="stylesheet" href="../style.css"></head>
+<body><a class="skip" href="#contenu">Aller au contenu</a><div class="layout">
+<!-- wiki:nav -->
+<script src="../media.js"></script>
+<div class="langbar" role="navigation" aria-label="Langue"><a href="../engine-opponents.html" hreflang="en" lang="en" onclick="this.href=this.href.split('#')[0]+location.hash">English</a> · <strong aria-current="true" lang="fr">Français</strong></div>
+<nav class="side" aria-label="Navigation du wiki">
+<a class="brand" href="index.html">NFSU2 GBA — wiki du moteur</a>
+<h2>Wiki</h2><ul>
+<li><a href="index.html"><span>Accueil</span><span class="st st-redige">rédigé</span></a></li>
+</ul>
+<h2>Moteur</h2><ul>
+<li><a href="engine-overview.html"><span>Vue d&#x27;ensemble et mémoire</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-states.html"><span>États et écrans</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-world.html"><span>Le monde : secteurs et piste</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-entities.html"><span>Entités</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-cars.html"><span>Voitures : état et habillage</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-physics.html"><span>Physique des voitures</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-opponents.html" aria-current="page"><span>Adversaires et trafic</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-rendering.html"><span>Rendu</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-hud.html"><span>HUD et affichage de course</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-audio.html"><span>Pilote audio</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-link.html"><span>Jeu en lien</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-career.html"><span>Carrière, profil et sauvegarde</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-front-end.html"><span>Front end, titre et générique</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-libraries.html"><span>Bibliothèques</span><span class="st st-redige">rédigé</span></a></li>
+</ul>
+<h2>Assets</h2><ul>
+<li><a href="assets-models.html"><span>Modèles et textures</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-tracks.html"><span>Circuits et cartes</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-pictures.html"><span>Images et écrans</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-text.html"><span>Polices et texte</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-audio.html"><span>Musiques et effets</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-animations.html"><span>Animations et film-titre</span><span class="st st-redige">rédigé</span></a></li>
+</ul>
+<h2>Décompilation</h2><ul>
+<li><a href="rebuild-and-modify.html"><span>Reconstruire et modifier</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="hidden-content.html"><span>Contenu caché et version augmentée</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="progress.html"><span>Progression</span><span class="st st-genere">généré</span></a></li>
+</ul>
+</nav>
+<!-- /wiki:nav -->
+<main id="contenu">
+<div class="eyebrow">MOTEUR · ADVERSAIRES</div>
+<h1>Les adversaires et le trafic</h1>
+<p class="intro">Un adversaire suit une ligne tracée d'avance, vise un point vingt à quarante mètres devant lui et tourne le volant vers ce point. Il ne freine pas, ne passe pas de vitesses et ne cherche pas à doubler : ce sont les changements de voie au hasard et le rattrapage qui animent la course.</p>
+
+<h2 id="trame">La trame d'un adversaire <span class="ev ev-match">apparié</span></h2>
+<ol>
+<li><code>Car_RunOnPath</code> (<code>entity_triggers.c</code>) est la routine du type d'entité ; elle appelle <code>Car_FollowPath</code>.</li>
+<li><code>Car_FollowPath</code> (<code>track_walls.c</code>) choisit le point visé et l'angle pour y aller.</li>
+<li><code>Car_DriveToAim</code> (<a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/asm/car_drive_to_aim.s">assembleur commenté</a>) choisit la voie, le volant et l'accélérateur, puis fait rouler la voiture : <a href="engine-physics.html">physique</a>, murs, autres voitures.</li>
+</ol>
+<p>La voiture du joueur suit le même chemin, conduite de la même façon, une fois la course finie et dans la démonstration.</p>
+
+<h2 id="visee">Le point visé <span class="ev ev-match">apparié</span></h2>
+<ul>
+<li>La place de la voiture est projetée sur le segment du <a href="engine-world.html#chemin">chemin</a> où elle roule.</li>
+<li>Le point visé est cette projection, avancée d'une seconde de route : jamais moins de 20 m, jamais plus de 40.</li>
+<li>S'il dépasse le bout du segment, il est reporté sur le suivant.</li>
+<li>Il est décalé vers la <strong>voie</strong> de la voiture : 1,6 m par voie à partir du milieu, 3,2 m pendant les cent premières images, pour écarter les voitures au départ.</li>
+<li>À moins de 7,5 m du point suivant, la voiture passe au segment d'après.</li>
+</ul>
+
+<h2 id="raccourcis">Les raccourcis <span class="ev ev-match">apparié</span></h2>
+<p>Un point du chemin peut porter une bifurcation. Le joueur n'est jamais dévié. Un adversaire revient toujours sur la ligne principale quand la bifurcation y mène ; sinon un octet au hasard décide, selon le niveau de la carrière (<code>sBranchChances</code>) :</p>
+<table>
+<tr><th>Niveau</th><th class="n">Seuil</th><th class="n">Chances de prendre le raccourci</th></tr>
+<tr><td>premier</td><td class="n">255</td><td class="n">0 %</td></tr>
+<tr><td>deuxième</td><td class="n">192</td><td class="n">25 %</td></tr>
+<tr><td>troisième</td><td class="n">100</td><td class="n">61 %</td></tr>
+</table>
+<p>Ce niveau est celui de la <strong>dernière course de carrière</strong> lancée, même dans une course personnalisée : juste après l'allumage, les adversaires n'en prennent aucun. La même épreuve a donné 0 raccourci à ses trois rivaux, puis 3, 4 et 3 avec un niveau 3 resté en mémoire.</p>
+<p>La voiture reprend alors la voie du milieu. Pendant une image, en entrant dans la bifurcation comme en la quittant, elle vise un point plus loin que le sien.</p>
+
+<h2 id="voies">Les voies et le volant <span class="ev ev-read">lu</span></h2>
+<ul>
+<li>Cinq voies, de 0 à 4 ; la 2 est celle du milieu.</li>
+<li>Au-dessus de 23 km/h et à moins de 45 degrés de son cap, la voiture change de voie toutes les 122 à 129 images, vers le haut ou vers le bas selon que le compteur de la course est impair ou pair. Au bord, elle repart vers l'intérieur.</li>
+<li>Elle change aussi dès que le joueur est dans sa voie, de 60 cm derrière elle à 9,6 m devant. Pour ce test, les voies sont comptées larges de 3,2 m : deux fois plus que dans la visée des adversaires.</li>
+<li>L'accélérateur reste à 1,2, sauf à moins de 6 km/h avec un grand virage à faire (0,3) ou quand le pneu arrière glisse à plus de 17,7 m/s (0,6).</li>
+<li>En drag, une voie déjà tenue par un autre adversaire est refusée.</li>
+<li>Avant un virage serré du chemin (plus de 54 degrés), elle prend la voie du milieu, sauf en drag.</li>
+<li>Le volant est l'écart au point visé, borné à un quart de tour, fois 350.</li>
+<li>Arrêtée trop longtemps, la voiture est remise sur le chemin : après 150 images si le joueur ne peut pas la voir, après 250 dans tous les cas.</li>
+</ul>
+
+<h2 id="moteur">Le moteur <span class="ev ev-emu">observé (émulateur)</span></h2>
+<p>Un adversaire n'a pas de boîte. Avant la course, <code>Race_BracketPhase</code> calcule une force à vingt vitesses, avec le moteur de la Golf GTI (fiche 14) quelle que soit la voiture, et les pièces des adversaires : une seule table sert à tous ; pendant la course, ses jantes gagnent la valeur de cette table, multipliée par l'accélérateur (1,2 presque toujours), la part de la roue, l'échelle de l'épreuve et le rattrapage.</p>
+<p><strong>Les freins ne servent jamais.</strong> Le code freine avant un virage du chemin, mais au-dessus d'une vitesse que le virage fixe ; le plus serré des 32 tracés la fixe à 303 km/h. Ce qui arrête un adversaire, c'est la voiture du joueur : à moins de 4,8 m devant lui, ses roues sont bloquées (<code>Opponent_CheckCarsAhead</code>). </p>
+
+<h2 id="rattrapage">Le rattrapage <span class="ev ev-emu">observé (émulateur)</span></h2>
+<p>Sur circuit et en drag, <code>CatchUp_ScaleSpeed</code> multiplie d'abord la force par la difficulté :</p>
+<table>
+<tr><th>Épreuve</th><th class="n">EASY</th><th class="n">DEFAULT</th><th class="n">HARD</th></tr>
+<tr><td>circuit</td><td class="n">0,51</td><td class="n">1</td><td class="n">1,2</td></tr>
+<tr><td>drag</td><td class="n">0,17</td><td class="n">1</td><td class="n">0,55</td></tr>
+</table>
+<p>Puis, sur circuit, elle suit l'écart avec le joueur :</p>
+<table>
+<tr><th>L'adversaire est</th><th>Sa force</th></tr>
+<tr><td>devant le joueur</td><td>un seizième de moins tous les 51 m, jusqu'à la moitié à 410 m</td></tr>
+<tr><td>un tour devant</td><td>la moitié</td></tr>
+<tr><td>derrière, jusqu'à 150 m</td><td>rien de plus</td></tr>
+<tr><td>derrière, jusqu'à 880 m</td><td>de 1 % de moins à 9 % de plus, selon la ligne lue</td></tr>
+<tr><td>derrière, vers 885 m, sur 13 m</td><td>5,4 fois ; 10,6 fois en facile</td></tr>
+<tr><td>un tour derrière</td><td>un cinquième de plus</td></tr>
+</table>
+<p>Le rattrapage attend donc surtout le joueur. L'avant-dernière ligne est une erreur d'origine : la table a 13 lignes et l'indice n'y est pas tenu ; les mots qui suivent sont lus, et l'un d'eux est une adresse.</p>
+<p><strong>En sprint et en élimination par tour, il n'y a pas de rattrapage.</strong> La routine ne connaît que le circuit et le drag : ailleurs, les adversaires roulent à force constante, quelles que soient la difficulté et les places. Seul le <a href="engine-career.html#underground">mode underground abandonné</a> a des sprints.</p>
+
+<h3 id="drag">En drag</h3>
+<ul>
+<li><strong>Le niveau difficile est plus facile que le normal.</strong> Les deux dernières échelles semblent inversées. Sur Main Street, le premier adversaire couvre ses 400 premiers mètres en 14,9 s en facile, 9,0 s en normal et 10,8 s en difficile.</li>
+<li><strong>Devant le joueur,</strong> un adversaire est freiné comme sur circuit. <strong>Derrière,</strong> rien ne change jusqu'à 350 m. À cet endroit, la même erreur de table lui donne, sur une quinzaine de mètres, 13 fois sa force en facile et 3 fois en normal, puis une force vers l'arrière en normal et en difficile.</li>
+<li><strong>Les adversaires se gênent aussi entre eux.</strong> Une voiture à moins de 4,8 m devant coupe leur moteur. Au-dessus de 184 km/h, ils freinent en plus, quatre fois moins fort derrière un autre adversaire que derrière le joueur.</li>
+<li><strong>La distance parcourue déborde.</strong> Le jeu la calcule sur 32 bits, carrés compris : au départ de Main Street, il trouve -59 160 unités là où le vrai calcul donne 126 401. Le rattrapage lit cette valeur ; un modèle qui calcule plus juste se trompe donc dès la première image.</li>
+<li><strong>Aucun tour n'est compté</strong>, et toucher quoi que ce soit, mur, voiture ou objet, fait perdre la course sur-le-champ.</li>
+</ul>
+<p><code>predict_opponents_drive.py</code> retrouve à 0,01 m/s près ce que gagnent les roues dans 1 961 images sur 1 992 d'un circuit et dans 9 571 sur 9 624 de six drags, aux trois difficultés. Dans les autres, l'écart avec le joueur change de palier pendant l'image.</p>
+
+<h2 id="simulation">Une course simulée hors du jeu <span class="ev ev-emu">observé (émulateur)</span></h2>
+<p><code>simulate_race.py</code> réunit tout ce qui précède : le chemin, les voies, le moteur, la <a href="engine-physics.html">physique</a>, les murs, les chocs, les sauts, les tours, les places et le <a href="#trafic-regles">trafic</a>. Il part de la grille et ne reçoit du jeu, enregistrés sur mGBA, que la durée de chaque image, la première entité libre et, pour ce tableau, la voiture du joueur. Dix-neuf courses sur huit circuits, avec un trafic léger, moyen ou dense, donnent 87 332 images d'adversaires :</p>
+<table>
+<tr><th>Repris du jeu à chaque image</th><th>Trouvé juste</th></tr>
+<tr><td>le point du chemin, raccourcis compris</td><td>toutes les images sauf 10</td></tr>
+<tr><td>la voie</td><td>toutes</td></tr>
+<tr><td>l'accélérateur</td><td>toutes sauf 4</td></tr>
+<tr><td>la vitesse, à 0,5 m/s près</td><td>toutes sauf 61</td></tr>
+<tr><td>le tirage d'un raccourci</td><td>les 92 tirages</td></tr>
+<tr><td>la place d'un véhicule du trafic, à l'unité près</td><td>106 408 sur 106 410</td></tr>
+</table>
+<p>Lancé seul au départ parmi les voitures enregistrées, le trafic reste celui du jeu jusqu'à l'arrivée dans treize courses sur dix-neuf. Dans les six autres, un véhicule effacé une image trop tôt ou trop tard finit par changer les suivants.</p>
+<p>Laissés seuls de la grille à l'arrivée, les adversaires finissent à 2,2 % de leur temps dans le jeu (médiane ; 12,7 % au pire), en tirant eux-mêmes leurs raccourcis. Avec les raccourcis de la course enregistrée, l'écart est de 1,5 % (12 % au pire). Quand la voiture du joueur est elle aussi <a href="engine-physics.html#touches">calculée</a>, plus rien ne vient de la course jouée que la grille et la durée des images : l'écart est de 4,4 % (13,4 % au pire). Une course est sensible : quelques mètres d'avance suffisent pour croiser un autre véhicule ou tomber sur un autre tirage.</p>
+<p><strong>En drag</strong> (<code>--track main_street_drag</code>), dix courses sur six pistes donnent le point, la voie et l'accélérateur justes dans les 18 362 images d'adversaires, et la vitesse à 0,5 m/s près dans toutes sauf 15. Quand le joueur part en retard, les adversaires laissés seuls finissent à 0,6 % de leur temps dans le jeu (médiane de 15 ; 3,8 % au pire). Sur la piste des entrepôts, un adversaire qui part dans la voie 6 heurte un mur vers la 60<sup>e</sup> image, dans le jeu aussi.</p>
+
+<h3 id="exact">À l'unité près</h3>
+<p><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/scripts/opponent_model.py"><code>opponent_model.py</code></a> refait l'image d'un adversaire dans les nombres entiers du jeu : <code>Car_FollowPath</code>, puis <code>Car_DriveToAim</code> (<a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/asm/car_drive_to_aim.s"><code>car_drive_to_aim.s</code></a>), puis, quand toutes les voitures ont roulé, la ligne d'arrivée, les tours et les places. Depuis la grille, avec la voiture du joueur conduite par les touches tenues dans la course jouée, toutes les voitures restent à l'unité près où le jeu les a jusqu'à l'arrivée : sept drags (3 291 images), dont les six que le modèle précédent perdait, et quatre circuits sans trafic (5 636 images), arrivées des adversaires comprises, à l'image près. Avec <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/scripts/vehicle_model.py"><code>vehicle_model.py</code></a>, douze circuits avec trafic (16 596 images) le sont aussi, chaque véhicule compris, ainsi que quatre autres drags.</p>
+<p>Le modèle a dû faire comme le jeu là où un calcul en unités réelles se trompe :</p>
+<ul>
+<li><strong>La table de poussée est lue un mot trop loin.</strong> Passé la vitesse de pointe, le dernier intervalle lit le mot qui suit les 21 valeurs : la distance que le joueur a parcourue, une statistique qui grandit à chaque image. La poussée d'un adversaire lancé dépend donc de la carrière du joueur.</li>
+<li><strong>La poussée sur une roue est signée,</strong> bien que son échelle soit déclarée non signée : passé la vitesse de pointe, elle freine un peu les roues.</li>
+<li><strong>Tours et places sont comptés après toutes les voitures.</strong> Le rattrapage lit donc l'image précédente, et les adversaires voient le joueur arriver avec une image de retard.</li>
+<li><strong>En drag, chaque voiture est mise à la dernière étape du tour à chaque image,</strong> et les places se comptent le long de z, dans le sens que donne le groupe de la piste.</li>
+<li><strong>Les angles du chemin sont ceux du moteur de rendu</strong> (<code>Render_ArcTangent</code>), dont la division passe par la table des inverses.</li>
+</ul>
+<p>L'instantané de l'émulateur est pris pendant l'affichage, au milieu de l'image : la physique est faite, les tours et les places pas toujours. Le modèle les recalcule au lieu de les lire.</p>
+<p><strong>La remise sur le chemin.</strong> Une voiture arrêtée trop longtemps est posée au point suivant de son chemin, 0x1900 au-dessus du sol, avec la direction du point ; sa vitesse et sa rotation sont gardées. <code>probe_stuck_car.py</code> écrit dans le compteur d'un adversaire pour la provoquer : dans trois courses, le modèle suit la voiture remise jusqu'à l'arrivée. Sur un chemin d'un seul segment, une voiture arrivée qui continue de rouler lit deux points au-delà de la fin : l'en-tête et le premier repère du circuit suivant. Le modèle les lit aussi.</p>
+<p><strong>Après l'arrivée du joueur.</strong> Dès l'image qui suit son arrivée, le jeu lâche la voiture : il ne touche plus au volant ni aux pédales, la fait freiner et lit la flèche gauche à la place des touches jusqu'au fondu de sortie, sept ou huit images plus tard. Le modèle fait de même. Joués jusqu'au bout avec <code>--whole</code>, six circuits (18 564 images, dont quatre avec trafic) et trois drags restent exacts jusqu'à leur dernière image, les adversaires roulant après leur propre arrivée compris (33 965 images de voitures).</p>
+<p><strong>La voiture du film-titre.</strong> Le titre pose la voiture du joueur sur le chemin du stade comme une entité de type 41, conduite par la routine des adversaires, mais dans le monde des menus (<code>gWorldIsRace</code> à 0). Quatre choses y changent : la conduite tourne deux fois par image, chaque fois avec un demi-pas ; un virage serré se prend plus lentement (<code>0xB0000</code> au lieu de <code>0x1B0000</code>) ; la poussée sur les roues est seize fois plus faible ; la caisse roule sur les quatre roues du joueur (<code>Car_RunPhysics</code>), tirée par <code>gBodyPull</code>, sans être reposée au sol. Le modèle fait de même : sur trois passages du film, 1 606 images, chaque champ de la voiture est celui du jeu (<code>probe_title_car.py</code>).</p>
+
+<h2 id="qui">Qui court <span class="ev ev-read">lu</span></h2>
+<p>La graine de la course tire un groupe de trois adversaires parmi six (<code>Race_SetUpCars</code>) ; chacun a sa voiture et sa peinture dans <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/data/opponents.c"><code>opponents.c</code></a>. Une épreuve de la carrière ajoute une échelle à leur force et le niveau de leurs pièces : voir <a href="engine-career.html#table-epreuves">les quatre-vingts épreuves</a>. Une course rapide met cette échelle à 0,44.</p>
+
+<h2 id="trafic">Le trafic <span class="ev ev-match">apparié</span></h2>
+<!-- wiki:auto table-traffic -->
+<div class="scroll"><table><thead><tr><th>Trafic</th><th class="n">Véhicules à la fois</th><th class="n">Portée d'un point d'apparition</th><th class="n">Images entre deux véhicules</th></tr></thead><tbody><tr><td>aucun</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr><tr><td>léger</td><td class="n">4</td><td class="n">1300</td><td class="n">80</td></tr><tr><td>moyen</td><td class="n">6</td><td class="n">1300</td><td class="n">50</td></tr><tr><td>dense</td><td class="n">8</td><td class="n">1300</td><td class="n">30</td></tr></tbody></table></div>
+<!-- /wiki:auto table-traffic -->
+<p>Un point d'apparition à portée du joueur fait naître un véhicule au début de son segment. Quand aucun point n'est à portée et que moins de quatre véhicules roulent, le joueur en amène un lui-même sur le chemin, à plus de 64 m de lui, à condition qu'aucun véhicule ne soit à moins de 9,6 m de cet endroit. Une course en lien et un drift n'ont pas de trafic. Tous les drags de la carrière ont un trafic léger : la portée des points y est doublée, de 115 à 163 m, et le joueur n'amène aucun véhicule.</p>
+<p><strong>Quatre points endormis</strong> <span class="ev ev-emu">observé (émulateur)</span> : un à Old City, un à Archway, deux au Fairground Drag retour. Il leur manque le bit qui les ferait tourner à chaque image ; seul le moteur de rendu les lance, quand leur secteur est dessiné. Ils ne font donc naître des véhicules que si le joueur regarde de leur côté.</p>
+<p>Sept véhicules : ambulance, autobus, berline, camion de pompiers, compacte, fourgon, pick-up (<a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/data/drift_traffic.c"><code>drift_traffic.c</code></a>). <code>Traffic_RunVehicle</code> est gardé en <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/asm/traffic_run_vehicle.s">assembleur commenté</a>.</p>
+
+<h3 id="trafic-regles">Ce que font les véhicules <span class="ev ev-emu">observé (émulateur)</span></h3>
+<ul>
+<li><strong>Un mètre par image.</strong> Un véhicule avance d'une longueur fixe à chaque image, la moitié s'il sort d'un point de type 45. À 23 images par seconde de jeu, cela fait 83 km/h ; il ralentit quand le jeu ralentit, contrairement aux voitures.</li>
+<li><strong>Il n'accélère jamais.</strong> Le code prévoit des paliers, mais remet la vitesse au départ à chaque image : le palier ne dure qu'une image.</li>
+<li><strong>Chacun son côté.</strong> Les véhicules amenés par le joueur roulent à 3,2 m du chemin, une voie par sens. Ils tournent vers le point suivant en huit images et disparaissent à 290 m.</li>
+<li><strong>Un choc le projette.</strong> Il glisse en perdant 1/32 de sa vitesse par image, rebondit sur les murs, puis disparaît : après une trentaine d'images s'il n'est pas dessiné, 130 sinon, ou à 101 m. Il est dessiné quand la <a href="engine-rendering.html#camera">caméra</a> voit son secteur et qu'il est devant elle, à moins de 125 m ; un véhicule hors de l'écran à gauche ou à droite compte encore. L'autobus et le camion de pompiers ne reçoivent que la moitié du choc.</li>
+</ul>
+<p>Deux erreurs du jeu se voient dans la course :</p>
+<ul>
+<li><strong>Les chocs sont plus faibles dans un sens.</strong> Le calcul range la vitesse de la voiture le long de z dans la mauvaise case : un choc de ce côté compte 28 % de moins que le même le long de x (<a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/car_wall_hit.c"><code>car_wall_hit.c</code></a>).</li>
+<li><strong>La place libre est cherchée au mauvais endroit.</strong> Les voitures sont comparées à l'ancienne place de l'entité, pas à la nouvelle. Au-delà de 580 m, le carré de la distance déborde et passe pour tout près : sur certains circuits, le premier véhicule est refusé pour cela.</li>
+</ul>
+<p><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/scripts/traffic_model.py"><code>traffic_model.py</code></a> reproduit ces règles hors du jeu, en unités réelles. <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/scripts/vehicle_model.py"><code>vehicle_model.py</code></a> les refait dans les nombres entiers du jeu et dans l'ordre de l'image : douze courses avec trafic restent exactes jusqu'au bout, véhicules compris (51 852 véhicules-images). Il a fallu prendre comme le jeu :</p>
+<ul>
+<li><strong>Le contact n'est jamais remis à zéro.</strong> Une fois qu'un véhicule a touché une voiture, toutes les voitures proches qui suivent sont poussées aussi. Pour le bus et le camion de pompiers, le second test remplace le premier au lieu de s'y ajouter.</li>
+<li><strong>Le point du joueur ne bouge jamais en course :</strong> tous les véhicules qu'il amène partent du premier point du chemin.</li>
+<li><strong>Un véhicule hérite du précédent.</strong> La place reprise garde la rotation et le temps de projection de celui qui l'occupait. Une rotation négative divisée par deux à chaque image ne s'arrête jamais (-1 divisé par 2 reste -1) : le véhicule tourne d'une unité par image pour toujours.</li>
+<li><strong>Ce qui a été dessiné.</strong> L'état est lu par l'émulateur pendant le dessin : la marque « dessiné » peut n'être qu'à moitié posée. Le jeu donne aux véhicules dessinés un enregistrement de sol puis efface la marque : l'enregistrement le dit quand il a été donné, la marque avant. Depuis, la marque n'est plus lue mais <a href="engine-rendering.html#ordre">calculée</a>.</li>
+</ul>
+
+<p class="source">Sources : « Car physics » dans <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a> ; <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/data/car_driving.c">car_driving.c</a>, <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/data/game_constants.c">game_constants.c</a> ; predict_opponents_drive.py, simulate_race.py, <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/scripts/player_model.py">player_model.py</a>, <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/scripts/traffic_model.py">traffic_model.py</a>.</p>
+
+<h2 id="fichiers-c">Fichiers C de ce sujet</h2>
+<!-- wiki:auto cfiles -->
+<p><strong>8</strong> fichier(s) C, <strong>7 400</strong> octets, <strong>29</strong> fonctions appariées sur ce sujet <span class="ev ev-match">apparié</span>. Chaque fichier se compile en octets identiques à la cartouche.</p><div class="scroll"><table><thead><tr><th>Fichier</th><th>Plage (bus)</th><th class="n">Octets</th><th class="n">Fonctions</th><th>Sujet</th></tr></thead><tbody><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/ai_driver.c"><code>ai_driver.c</code></a></td><td><code>0x081045D0..0x081047F4</code></td><td class="n">548</td><td class="n">1</td><td>an opponent&#x27;s drive force held back when the car followed or a car ahead stands near (<code>Opponent_CheckCarsAhead</code>)</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/catch_up.c"><code>catch_up.c</code></a></td><td><code>0x081047F4..0x08104B80</code></td><td class="n">908</td><td class="n">2</td><td>the opponents&#x27; catch-up, the drive force table</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/traffic.c"><code>traffic.c</code></a></td><td><code>0x08119284..0x08119BA8</code></td><td class="n">2 340</td><td class="n">5</td><td>the traffic&#x27;s level set, the vehicles the player brings, the two spawn points, and the spawner (<code>Traffic_Spawn</code>: a vehicle put on the path past the player&#x27;s sight or at a spawn point, unless a car or another vehicle is near)</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/traffic_car.c"><code>traffic_car.c</code></a></td><td><code>0x08130B90..0x08130E38</code></td><td class="n">680</td><td class="n">2</td><td>a traffic car driven ahead, and an entity stepped along its path</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/traffic_sector.c"><code>traffic_sector.c</code></a></td><td><code>0x0811A3C8..0x0811A4FC</code></td><td class="n">308</td><td class="n">2</td><td>the sector holding the search place, a path&#x27;s point index wrapped</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/traffic_tests.c"><code>traffic_tests.c</code></a></td><td><code>0x0811A4FC..0x0811A628</code></td><td class="n">300</td><td class="n">11</td><td>near a racing car, vehicles to their routine, the row of bit tests, five empty hooks and one answering 0</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/track_walls.c"><code>track_walls.c</code></a></td><td><code>0x08130434..0x08130B90</code></td><td class="n">1 884</td><td class="n">3</td><td>a sector&#x27;s walls, the path stepper, a driven car led along the path</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/entity_triggers.c"><code>entity_triggers.c</code></a></td><td><code>0x0812CED4..0x0812D084</code></td><td class="n">432</td><td class="n">3</td><td>three entity routines: a proximity trigger, a set-up, a car</td></tr></tbody></table></div>
+<!-- /wiki:auto cfiles -->
+
+<!-- wiki:auto footer -->
+<footer><p>Blocs générés par <code>scripts/build_wiki.py build</code> depuis output/code_map.json (carte du 2026-12-26 02:28 UTC), le journal de décompilation, STATUS.md et les manifestes d'assets. Le texte hors des blocs est rédigé à la main d'après <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a> et les specs ; en cas de désaccord, ces documents font foi.</p><p>Les images, sons et modèles sont extraits de la cartouche et restent locaux (dossiers non versionnés) ; voir <a href="index.html#regenerer">comment les régénérer</a>.</p></footer>
+<!-- /wiki:auto footer -->
+</main></div></body></html>

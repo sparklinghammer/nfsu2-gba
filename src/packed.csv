@@ -1,0 +1,3 @@
+source,stream,evidence
+src/packed/mixer_one_channel.s,sMixer0Code,"160 bytes of ARM packed to 168 at rom:0x14158C; Mixer_Install unpacks them (specs/NFSU2_AUDIO.md section 37; docs/NFSU2_DECOMPILATION.md batch 588)"
+src/packed/mixer_all_channels.s,sMixer1Code,"1,004 bytes of ARM packed to 680 at rom:0x141634; never asked for by the game (specs/NFSU2_AUDIO.md section 47; docs/NFSU2_DECOMPILATION.md batch 588)"

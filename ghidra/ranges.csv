@@ -1,0 +1,31 @@
+start,end,kind,confidence,evidence
+0x08133AA8,0x08133AEC,arm,corroborated,docs/NFSU2_ENGINE.md: the 0x48 bytes copied from 0x08133AA8 to IWRAM 0x030001C0 by sub_080FCC68 (system_setup.c); a line-interrupt routine that writes the backdrop colour from the pointer at 0x030058A8 and moves the VCOUNT match two lines down; plain ARM ending in mov pc lr
+0x08133AEC,0x08133AF0,data,corroborated,the literal 0x030058A8 that the ARM routine at 0x08133AA8 loads (docs/NFSU2_ENGINE.md for the routine)
+0x08138220,0x081385F0,data,corroborated,specs/NFSU2_AUDIO.md section 34: the period table; 488 halfwords from 1814 down to 54; find_direct_sound.PITCH_LADDER_PERIODS
+0x081389C0,0x08139160,data,corroborated,specs/NFSU2_AUDIO.md: pitch ladder 0 of nine; 488 increasing words; one every 0xF40 bytes; find_direct_sound.PITCH_LADDERS
+0x08139900,0x0813A0A0,data,corroborated,specs/NFSU2_AUDIO.md: pitch ladder 1 of nine; 488 increasing words; one every 0xF40 bytes; find_direct_sound.PITCH_LADDERS
+0x0813A840,0x0813AFE0,data,corroborated,specs/NFSU2_AUDIO.md: pitch ladder 2 of nine; 488 increasing words; one every 0xF40 bytes; find_direct_sound.PITCH_LADDERS
+0x0813B780,0x0813BF20,data,corroborated,specs/NFSU2_AUDIO.md: pitch ladder 3 of nine; 488 increasing words; one every 0xF40 bytes; find_direct_sound.PITCH_LADDERS
+0x0813C6C0,0x0813CE60,data,corroborated,specs/NFSU2_AUDIO.md: pitch ladder 4 of nine; 488 increasing words; one every 0xF40 bytes; find_direct_sound.PITCH_LADDERS
+0x0813D600,0x0813DDA0,data,corroborated,specs/NFSU2_AUDIO.md: pitch ladder 5 of nine; 488 increasing words; one every 0xF40 bytes; find_direct_sound.PITCH_LADDERS
+0x0813E540,0x0813ECE0,data,corroborated,specs/NFSU2_AUDIO.md: pitch ladder 6 of nine; 488 increasing words; one every 0xF40 bytes; find_direct_sound.PITCH_LADDERS
+0x0813F480,0x0813FC20,data,corroborated,specs/NFSU2_AUDIO.md: pitch ladder 7 of nine; 488 increasing words; one every 0xF40 bytes; find_direct_sound.PITCH_LADDERS
+0x081403C0,0x08140B60,data,corroborated,specs/NFSU2_AUDIO.md: pitch ladder 8 of nine; 488 increasing words; one every 0xF40 bytes; find_direct_sound.PITCH_LADDERS
+0x08141314,0x08141320,data,candidate,zero bytes between the sound driver's ARM helpers and their Thumb veneers (batch 535)
+0x08141324,0x08141354,arm,corroborated,specs/NFSU2_AUDIO.md section 57: starts both DMA sound channels from r0; entered through the veneer at 0x08141320; find_direct_sound.DMA_ARM_HELPERS
+0x08141354,0x08141360,data,candidate,zero bytes between the sound driver's ARM helpers and their Thumb veneers (batch 535)
+0x08141362,0x08141370,data,candidate,zero bytes between the sound driver's ARM helpers and their Thumb veneers (batch 535)
+0x08141374,0x08141398,arm,corroborated,specs/NFSU2_AUDIO.md section 57: DMA 1 alone; no caller; find_direct_sound.DMA_ARM_CALLERS
+0x08141398,0x081413A0,data,candidate,zero bytes between the sound driver's ARM helpers and their Thumb veneers (batch 535)
+0x081413A4,0x081413C8,arm,corroborated,specs/NFSU2_AUDIO.md section 57: DMA 2 alone; no caller; find_direct_sound.DMA_ARM_CALLERS
+0x081413C8,0x081413D0,data,candidate,zero bytes between the sound driver's ARM helpers and their Thumb veneers (batch 535)
+0x081413D0,0x08141414,arm,corroborated,specs/NFSU2_AUDIO.md section 57: both channels with the source read through the engine; opens with an ARM bx pc; no caller
+0x08141414,0x08141428,data,candidate,five words between two ARM routines: 0x12345676 three times; 0x00000FFF; 0x12345676
+0x08141428,0x081414C8,arm,corroborated,specs/NFSU2_AUDIO.md: a second build of the channel mixer; plain ARM; not the copy that runs; render_audio.MIXER_SOURCE_IN_ROM
+0x081414C8,0x081414CC,data,corroborated,the literal 0x030065D0 that the routine at 0x081413D4 loads
+0x081414F0,0x08141584,arm,candidate,an ARM routine that fills runs of a byte; push of r0-r12 to bx lr; preceded by a Thumb bx r3 at 0x081414EC
+0x0814158C,0x08141634,data,corroborated,specs/NFSU2_AUDIO.md: the mixer as an LZ77 stream; 160 bytes of ARM unpacked; render_audio.MIXER_STREAMS
+0x08141634,0x081418DC,data,corroborated,specs/NFSU2_AUDIO.md: the second mixer as an LZ77 stream; 1004 bytes of ARM unpacked; render_audio.MIXER_STREAMS
+0x08148F7C,0x08148FF4,arm,corroborated,src/game/engine_iwram.s: Iwram_Divide; plain ARM from stmfd to bx lr; no literal; links identical (batch 535)
+0x08148FF4,0x0814901C,arm,corroborated,src/game/engine_iwram.s: Iwram_Copy32; plain ARM; no literal; links identical (batch 535)
+0x0814901C,0x08149060,arm,corroborated,src/game/engine_iwram.s: Iwram_Fill32; plain ARM up to the renderer's first routine; no literal; links identical (batch 535)

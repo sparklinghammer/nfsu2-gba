@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pilote audio — NFSU2 GBA</title><link rel="stylesheet" href="../style.css"></head>
+<body><a class="skip" href="#contenu">Aller au contenu</a><div class="layout">
+<!-- wiki:nav -->
+<script src="../media.js"></script>
+<div class="langbar" role="navigation" aria-label="Langue"><a href="../engine-audio.html" hreflang="en" lang="en" onclick="this.href=this.href.split('#')[0]+location.hash">English</a> · <strong aria-current="true" lang="fr">Français</strong></div>
+<nav class="side" aria-label="Navigation du wiki">
+<a class="brand" href="index.html">NFSU2 GBA — wiki du moteur</a>
+<h2>Wiki</h2><ul>
+<li><a href="index.html"><span>Accueil</span><span class="st st-redige">rédigé</span></a></li>
+</ul>
+<h2>Moteur</h2><ul>
+<li><a href="engine-overview.html"><span>Vue d&#x27;ensemble et mémoire</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-states.html"><span>États et écrans</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-world.html"><span>Le monde : secteurs et piste</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-entities.html"><span>Entités</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-cars.html"><span>Voitures : état et habillage</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-physics.html"><span>Physique des voitures</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-opponents.html"><span>Adversaires et trafic</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-rendering.html"><span>Rendu</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-hud.html"><span>HUD et affichage de course</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-audio.html" aria-current="page"><span>Pilote audio</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-link.html"><span>Jeu en lien</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-career.html"><span>Carrière, profil et sauvegarde</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-front-end.html"><span>Front end, titre et générique</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-libraries.html"><span>Bibliothèques</span><span class="st st-redige">rédigé</span></a></li>
+</ul>
+<h2>Assets</h2><ul>
+<li><a href="assets-models.html"><span>Modèles et textures</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-tracks.html"><span>Circuits et cartes</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-pictures.html"><span>Images et écrans</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-text.html"><span>Polices et texte</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-audio.html"><span>Musiques et effets</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-animations.html"><span>Animations et film-titre</span><span class="st st-redige">rédigé</span></a></li>
+</ul>
+<h2>Décompilation</h2><ul>
+<li><a href="rebuild-and-modify.html"><span>Reconstruire et modifier</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="hidden-content.html"><span>Contenu caché et version augmentée</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="progress.html"><span>Progression</span><span class="st st-genere">généré</span></a></li>
+</ul>
+</nav>
+<!-- /wiki:nav -->
+<main id="contenu">
+<div class="eyebrow">MOTEUR · AUDIO</div>
+<h1>Le pilote audio</h1>
+<p class="intro">Le son est un lecteur de modules de type tracker avec effets (arpège, vibrato, glissements, portamento), deux mixeurs ARM exécutés depuis la RAM et une sortie DMA double tampon. Le pilote se nomme lui-même dans la cartouche ; le même moteur se retrouve dans Driv3r, par les données. Le jeu ne lui parle que par une petite façade, entièrement écrite en C. Pour écouter les musiques : <a href="assets-audio.html">Musiques et effets</a>.</p>
+<div class="notice"><strong>Ce n'est pas le pilote de Nintendo.</strong> Beaucoup de jeux GBA utilisent la bibliothèque m4a. Celui-ci non : la cartouche nomme son pilote <em>GBAModPlay</em> (spec audio §1), et il lit des modules à motifs.</div>
+
+<h2 id="couches">Où il se trouve</h2>
+<table>
+<tr><th>Couche</th><th>Plage</th><th>Contenu</th></tr>
+<tr><td><code>data_front</code></td><td><code>0x080001D0..</code></td><td>la banque d'effets (<code>0x08000210</code>), les formes d'onde, les neuf modules à partir de <code>0x0803A2C8</code>, les échantillons</td></tr>
+<tr><td><code>sound_driver</code></td><td><code>0x08135C84..0x08141300</code></td><td>le lecteur Thumb ; 70 fonctions, toutes nommées</td></tr>
+<tr><td><code>sound_arm</code></td><td><code>0x08141320..0x08141584</code></td><td>les routines DMA et de cadence, ARM derrière des passerelles Thumb</td></tr>
+<tr><td><code>sound_mixer_packed</code></td><td><code>0x0814158C..0x081418DC</code></td><td>les deux mixeurs, stockés compressés LZ77, exécutés depuis la RAM ; sources : <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/packed/mixer_one_channel.s"><code>mixer_one_channel.s</code></a> (celui du jeu) et <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/packed/mixer_all_channels.s"><code>mixer_all_channels.s</code></a> (jamais demandé)</td></tr>
+</table>
+
+<h2 id="modules">Les modules</h2>
+<p>Neuf modules, adressés uniquement par la table <code>sMusicModules</code> (<code>0x0877B834</code>) : ce qu'on se passe dans le code est un index. Un module est une liste d'ordres (à <code>+0x14C</code>, close par <code>0xFF</code>) et des motifs d'un bloc par canal, lus en cinq flux dont le volume (flux 2) et la colonne d'effet (flux 3) ; un tick dure <code>2,5 / tempo</code> s et une ligne fait <code>speed</code> ticks, avec deux troncatures entières que le rendu du projet reproduit exactement.</p>
+<table>
+<tr><th>Numéro</th><th>Musique</th><th>Qui la demande</th></tr>
+<tr><td>0 à 6</td><td>les courses</td><td><code>race_open.c</code> : au hasard, ou celle que nomme un octet de la sauvegarde, qu'aucun menu de la cartouche n'écrit ; la même reprend après une pause</td></tr>
+<tr><td>3</td><td>aussi le film du titre</td><td><code>title_effects.c</code> <span class="ev ev-emu">observé (émulateur)</span></td></tr>
+<tr><td>7</td><td>les menus, le garage, le salon en lien</td><td><code>MUSIC_TITLE</code> : onze appels ; seul module à huit canaux, joué à 21 024 Hz</td></tr>
+<tr><td>8</td><td>un record battu</td><td><code>race_results.c</code></td></tr>
+<tr><td>9</td><td>le module 7 encore</td><td><code>race_frame.c</code> : la pause</td></tr>
+</table>
+
+<h2 id="facade">La façade du jeu <span class="ev ev-match">apparié</span></h2>
+<p><code>sound_control.c</code> (<code>0x080FCD2C..0x080FD24C</code>) :</p>
+<ul>
+<li><code>Sound_PlayEvent(event, unused)</code> est la seule façon de faire un son (342 sites d'appel). Il refuse les événements hors de 1 à 63 (réponse <code>0x7F</code>), prend un gain du réglage d'effets <code>e</code> — <code>2e</code> pour l'événement 5, <code>9 (e + e/4)</code> pour 20, 21, 27 et 28, <code>9e</code> sinon —, remplace huit événements par 22 à 29 quand la caméra est <a href="#sons-course">sous un toit</a> (octet <code>+0x751</code> du contexte), et appelle <code>Effects_Play(id, 0, sEffectChannels[id], gain)</code>. Au réglage 0, le jeu demande les mêmes effets et le mixeur les parcourt, mais au gain 0. <strong>Le réglage compte deux fois</strong> : <code>Mixer_MixEffects</code> multiplie encore ce gain par le volume du pilote, huit fois le même réglage. Un choc est mélangé au gain 72 au réglage 8, 18 au réglage 4, 1 au réglage 1 : la moitié du réglage donne le quart du son. Aucun canal n'est prêt entre le démarrage du pilote et l'ouverture d'un module : un effet demandé à ce moment est refusé (réponse −4).</li>
+<li><code>Music_Request(module)</code> répond 0 si le module joue déjà. Sinon, en allant au module 7 il coupe le pilote et le relance à 21 024 Hz ; en quittant le module 7, à 10 512 Hz. Il lance le module depuis <code>sMusicModules</code> (le 9 utilise les données du 7) et note l'index dans <code>gMusicPlaying</code>. Sa réponse est ce que laisse <code>Player_Start</code> : la source n'a pas de <code>return</code> final.</li>
+<li><code>Sound_Start</code> remplit <code>gSoundConfig</code> (28 octets : tampon de travail, bloc de <code>0x2000</code>, table d'instruments <code>0x080431FC</code>, banque d'effets <code>0x08000210</code>, genre de mixeur) et appelle <code>Driver_InitRate(config, 0, 4, 2)</code> : cadence 0 (10 512 Hz), quatre canaux d'effets, son direct en mode 2. Volume de musique <code>min(8 × gMusicVolume, 63)</code>, d'effets <code>8 × gEffectsVolume</code>.</li>
+<li><code>Sound_StartFast</code> fait de même à la cadence 4 (21 024 Hz) avec un tampon de <code>0x6AC</code> octets ; rien ne l'appelle.</li>
+<li><code>Music_RefreshVolume</code> règle <code>min(9 × s, 63)</code> (le chemin du fondu du front end) ; <code>Effects_RefreshVolume</code> <code>8 × e</code>. D'autres fonctions coupent les volumes, arrêtent la musique ou un effet ; cinq fonctions vides sont entre elles.</li>
+</ul>
+
+<h2 id="sons-course">Les sons d'une course</h2>
+<div class="scroll"><table><thead><tr><th>Son</th><th class="n">Effet</th><th class="n">Sous un toit</th><th>Quand</th></tr></thead><tbody>
+<tr><td>Moteur</td><td class="n">20</td><td class="n">27</td><td>tout le temps ; plus le régime monte, plus il est aigu (de 3 200 à 8 800 Hz)</td></tr>
+<tr><td>Pneus</td><td class="n">16</td><td class="n">26</td><td>tant qu'ils fument ; plus aigu avec la vitesse</td></tr>
+<tr><td>Choc</td><td class="n">1</td><td class="n">22</td><td>un mur, une voiture, un véhicule, ou une retombée après 5 à 8 images en l'air</td></tr>
+<tr><td>Choc fort</td><td class="n">3</td><td class="n">24</td><td>un mur à plus de 25,6 m/s (92 km/h), un choc violent, une retombée après plus de 8 images</td></tr>
+<tr><td>Changement de vitesse</td><td class="n">5 ou 6</td><td class="n">les mêmes</td><td>6 quand les pièces de nitro valent au moins 64 points ; aucun son pendant le nitro</td></tr>
+<tr><td>Nitro</td><td class="n">10</td><td class="n">29</td><td>quand il s'allume</td></tr>
+<tr><td>Fin du nitro</td><td class="n">8</td><td class="n">8</td><td>quand il s'arrête</td></tr>
+</tbody></table></div>
+<p><strong>Le jeu change de sons sous un pont ou dans un tunnel.</strong> Dès que la caméra entre dans un secteur qui a un plafond, huit effets en remplacent huit autres. Le moteur, les pneus et le nitro repartent aussitôt avec leur nouveau son. 24 des 32 pistes ont de tels passages ; les quais n'en ont aucun.</p>
+<ul>
+<li><strong>Un choc trop faible coupe quand même le précédent</strong> : le jeu arrête d'abord les deux sons de choc, puis regarde si le nouveau est assez fort.</li>
+<li><strong>Un mur ne s'entend qu'une fois</strong>, tant que la voiture ne l'a pas quitté.</li>
+<li><strong>Les bips du compte à rebours sont muets</strong> : ils demandent l'événement 0, que le jeu refuse.</li>
+<li><strong>Vitesses et nitro partagent un canal</strong> : chaque son coupe le précédent.</li>
+<li><strong>La pause coupe les quatre canaux</strong> ; le moteur repart au retour en course.</li>
+</ul>
+<p><code>race_sound_model.py</code> retrouve ces sons depuis les seules touches tenues et le secteur de la caméra. Sur 36 courses, les 115 552 relevés comparés sont identiques à ceux du jeu. <span class="ev ev-emu">observé (émulateur)</span> Les effets s'écoutent sur la page <a href="assets-audio.html#effets">Musiques et effets</a>.</p>
+
+<h2 id="sons-underground">Les sons du mode underground</h2>
+<p>Le <a href="engine-career.html#underground">mode abandonné</a> n'utilise que trois effets : 13 quand on change de ligne, 14 pour un choix, 15 pour un retour.</p>
+<p><strong>Sauvegarder rend muet.</strong> Écrire ou relire la sauvegarde relance le pilote de son. Jusqu'à l'image suivante, il n'a plus de canal pour les effets, et ce que le jeu demande est refusé. Le mode sauvegarde souvent, donc des sons manquent :</p>
+<div class="scroll"><table><thead><tr><th>Choix</th><th>Ce qui s'entend</th></tr></thead><tbody>
+<tr><td>Accepter le message d'un rival</td><td>rien : la sauvegarde passe avant le son</td></tr>
+<tr><td>Passer à l'épreuve suivante</td><td>rien, pour la même raison</td></tr>
+<tr><td>Sauvegarder depuis le menu</td><td>rien à l'ouverture du message, seulement le bouton qui le ferme</td></tr>
+<tr><td>Continuer la partie gardée</td><td>le son est coupé au bout d'une image</td></tr>
+<tr><td>Échange de voiture</td><td>rien, quel que soit le bouton : ce dialogue ne demande aucun son</td></tr>
+</tbody></table></div>
+<p>Sur 42 parties, 738 des 5 640 effets demandés sont refusés. Les 272 285 relevés comparés sont identiques à ceux du jeu, sauvegardes et messages compris. Le mode est ouvert en écrivant la mémoire. Ses courses ont les sons des autres : 48 courses des quatre types, 371 817 relevés, aucun écart. <span class="ev ev-emu">observé (émulateur)</span></p>
+
+<h2 id="pilote">Le pilote</h2>
+<p>La spec audio (plus de cent sections) lit le mixeur, l'échelle des cadences, les instruments (l'emplacement 0 des échantillons est la table d'instruments), le pas en virgule fixe 20.12 sur les octets, le volume, le vibrato lu dans le code, les treize effets que le moteur implémente, la banque d'effets et l'ordonnancement DMA. Les neuf modules sont rendus par <code>scripts/render_audio.py</code> depuis la cartouche seule, et le résultat est celui du jeu, <strong>octet pour octet</strong> : les neuf modules joués en entier, 6 980 160 octets du tampon de mixage, aucun écart (<code>probe_music_mix.py</code>). La musique du titre, que le jeu lance seul, est identique aussi, fondu compris. <span class="ev ev-emu">observé (émulateur)</span></p>
+<p id="wav-compares"><strong>Les fichiers WAV sont ce que le jeu mélange.</strong> <code>probe_sample_mix.py</code> calcule le mixage avec les échantillons et les tables exportés, puis le compare au tampon du jeu : chaque échantillon des 118 fichiers, chacun des 26 effets lancé par le jeu, et dix courses entières avec leur musique. Pour les courses seules, 20 153 936 octets, dont 5 890 520 non nuls, sans aucun écart (spec audio §107). <span class="ev ev-emu">observé (émulateur)</span></p>
+<h3>Une trame de son</h3>
+<ol>
+<li>L'interruption d'image appelle <code>Driver_Tick</code> : le tampon que la DMA vient de finir est rendu au mixeur.</li>
+<li>À chaque pas du tempo, une ligne du motif est lue pour chaque canal (<code>sound_row.c</code>) : note, instrument, volume, effet.</li>
+<li>Les effets de la ligne changent la hauteur et le volume à chaque tick (<code>sound_gain.c</code>, <code>effect_apply_row.s</code>). Les ticks ont leur propre compte : ils glissent un peu par rapport aux lignes.</li>
+<li>Les canaux sont additionnés dans un tampon (<code>mixer_mix_music.s</code>, puis le mixeur copié en RAM) et la DMA l'envoie à la sortie.</li>
+</ol>
+<p>Tout le pilote est en C <span class="ev ev-match">apparié</span>, sauf deux routines en assembleur commenté, les routines de DMA et les deux mixeurs. Ses tables de périodes et de pas sont calculées dans <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/data/sound_steps.c"><code>sound_steps.c</code></a>. Les modules sont écrits comme un tracker les montre : voir <a href="rebuild-and-modify.html#contenu-jeu">Reconstruire et modifier</a>.</p>
+<div class="todo"><strong>À compléter.</strong> Dans huit courses sur l'émulateur, chacune des sept musiques de course a joué quand une sauvegarde écrite la demandait, d'après le numéro que le jeu garde en mémoire (<code>probe_race_song.py</code>). Ce que le haut-parleur d'une console fait de ce tampon n'a pas été écouté (<a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/STATUS.md#open-questions">question Q2</a>).</div>
+<p class="source">Sources : <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/specs/NFSU2_AUDIO.md">specs/NFSU2_AUDIO.md</a> (§1, §5, §19, §24, §25, §34, §42, §43, §106), section « Sound » de <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a>.</p>
+
+<h2 id="fichiers-c">Fichiers C de ce sujet</h2>
+<!-- wiki:auto cfiles -->
+<p><strong>15</strong> fichier(s) C, <strong>9 272</strong> octets, <strong>96</strong> fonctions appariées sur ce sujet <span class="ev ev-match">apparié</span>. Chaque fichier se compile en octets identiques à la cartouche.</p><div class="scroll"><table><thead><tr><th>Fichier</th><th>Plage (bus)</th><th class="n">Octets</th><th class="n">Fonctions</th><th>Sujet</th></tr></thead><tbody><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/sound_control.c"><code>sound_control.c</code></a></td><td><code>0x080FCD2C..0x080FD24C</code></td><td class="n">1 312</td><td class="n">19</td><td>the game&#x27;s side of the sound driver</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/sound_step.c"><code>sound_step.c</code></a></td><td><code>0x08135C84..0x08135D28</code></td><td class="n">164</td><td class="n">2</td><td>the driver: a pitch index to a rate, mode A&#x27;s pitch index from a note</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/sound_dma.c"><code>sound_dma.c</code></a></td><td><code>0x08135D28..0x08135F60</code></td><td class="n">568</td><td class="n">5</td><td>the driver: a channel&#x27;s step, direct sound&#x27;s DMA and timer set up and stopped</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/sound_player.c"><code>sound_player.c</code></a></td><td><code>0x08135F60..0x08136090</code></td><td class="n">304</td><td class="n">4</td><td>the driver: modules opened on the two players, effect channels carried over</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/sound_output.c"><code>sound_output.c</code></a></td><td><code>0x08136090..0x08136234</code></td><td class="n">420</td><td class="n">8</td><td>the driver: sound off and on, gains, volumes, rate request, the frame&#x27;s buffer, the rate applied at the tick and the fade&#x27;s climb</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/sound_tone.c"><code>sound_tone.c</code></a></td><td><code>0x08136234..0x0813629C</code></td><td class="n">104</td><td class="n">1</td><td>the driver&#x27;s 440 Hz test tone</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/sound_tick.c"><code>sound_tick.c</code></a></td><td><code>0x0813629C..0x08136C2C</code></td><td class="n">2 448</td><td class="n">26</td><td>the driver&#x27;s frame, heap, mixer install, module reservation, initialiser, module start and requests, and a music channel&#x27;s cell decoded</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/sound_row.c"><code>sound_row.c</code></a></td><td><code>0x08136C2C..0x08136D3C</code></td><td class="n">272</td><td class="n">2</td><td>the driver: a module&#x27;s row decoded and applied, the loop flag</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/sound_effects.c"><code>sound_effects.c</code></a></td><td><code>0x0813711C..0x08137260</code></td><td class="n">324</td><td class="n">3</td><td>the driver&#x27;s echo: two delay lines set up, its level, the echo mixed over a half (<code>Echo_Mix</code>)</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/sound_mix_effects.c"><code>sound_mix_effects.c</code></a></td><td><code>0x08137260..0x081372F4</code></td><td class="n">148</td><td class="n">1</td><td>the driver&#x27;s effects mixer: the effect channels mixed into a half</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/sound_play.c"><code>sound_play.c</code></a></td><td><code>0x081372F4..0x0813773C</code></td><td class="n">1 096</td><td class="n">7</td><td>the driver&#x27;s effect player: an effect started on a channel chosen by priority (nothing calls it) or on the one given, its gain and rate, silenced, tested; the volume slide</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/sound_gain.c"><code>sound_gain.c</code></a></td><td><code>0x0813773C..0x08137C8C</code></td><td class="n">1 360</td><td class="n">6</td><td>the driver: the tone portamento (<code>Effect_TonePortamento</code>), the vibrato (<code>Effect_Vibrato</code>), the pitch slides down and up (<code>Effect_SlidePitchDown</code>, <code>Effect_SlidePitchUp</code>), a channel&#x27;s gain restored, and the effects tick that runs them for each music channel and rebuilds its step (<code>Player_TickEffects</code>)</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/sound_tempo.c"><code>sound_tempo.c</code></a></td><td><code>0x08137C8C..0x08137CE0</code></td><td class="n">84</td><td class="n">2</td><td>the driver: the tempo read and set</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/sound_tempo_loop.c"><code>sound_tempo_loop.c</code></a></td><td><code>0x081381E8..0x08138220</code></td><td class="n">56</td><td class="n">1</td><td>the driver: the row timing worked out from the tempo in an endless loop, called from nowhere</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/sound_arm.s"><code>sound_arm.s</code></a></td><td><code>0x08141320..0x08141584</code></td><td class="n">612</td><td class="n">9</td><td>the driver&#x27;s hand-written ARM behind Thumb veneers: the DMA restarts, a mixer&#x27;s second build, the VCOUNT waits, a run filler (kept in assembly)</td></tr></tbody></table></div>
+<!-- /wiki:auto cfiles -->
+
+<!-- wiki:auto footer -->
+<footer><p>Blocs générés par <code>scripts/build_wiki.py build</code> depuis output/code_map.json (carte du 2026-12-26 02:28 UTC), le journal de décompilation, STATUS.md et les manifestes d'assets. Le texte hors des blocs est rédigé à la main d'après <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a> et les specs ; en cas de désaccord, ces documents font foi.</p><p>Les images, sons et modèles sont extraits de la cartouche et restent locaux (dossiers non versionnés) ; voir <a href="index.html#regenerer">comment les régénérer</a>.</p></footer>
+<!-- /wiki:auto footer -->
+</main></div></body></html>

@@ -1,0 +1,18 @@
+start,module,confidence,evidence
+0x08000000,header,confirmed-within-scope,the cartridge header: rom:0x000000..0x0000C0
+0x080000C0,crt0,corroborated,the ARM start-up code and interrupt handler with their literal words; src/crt0.s links identical over 0x080000C0..0x08000210
+0x08000210,data_front,corroborated,data before the program's code from the sound effects' directory on; map_cartridge stores
+0x080FBE74,main,candidate,the first Thumb code; a clean cut of the call graph at 0x080FCB0C ends it (nothing above calls below)
+0x080FCB0C,game,candidate,the game's code: no clean cut inside it for a map of modules, since its units call each other both ways; src/game splits it into files
+0x08133AF0,serial,candidate,a layer: none of its 32 functions calls below 0x08133AF0; the cartridge declares MultiSioSync4Sio32Load010918
+0x081358DC,eeprom,candidate,the EEPROM routines call only each other; the cartridge declares EEPROM_V124
+0x08135C60,syscall_cpuset,confirmed-within-scope,two BIOS call stubs: swi 0x0B and swi 0x05
+0x08135C84,sound_driver,candidate,a layer: none of its 82 functions calls below 0x08135C84; its step tables end at 0x08141300 (render_audio.STEP_TABLE_END)
+0x08141300,syscall_div,confirmed-within-scope,four BIOS call stubs: swi 0x06 and 0x07 and their remainder forms; padded with zeros to 0x08141320
+0x08141320,sound_arm,corroborated,the sound driver's hand-written routines: ARM behind Thumb veneers; each aligned to 16 bytes; specs/NFSU2_AUDIO.md section 57; find_direct_sound.DMA_ARM_HELPERS
+0x08141584,syscall_lz77,confirmed-within-scope,two BIOS call stubs: swi 0x11 and swi 0x12
+0x0814158C,sound_mixer_packed,corroborated,the two mixers stored as LZ77 streams (160 and 1004 bytes of ARM unpacked); render_audio.MIXER_STREAMS
+0x081418DC,engine,candidate,a layer: none of its functions calls below it; opens on its first function after the packed mixers; pictures; OAM; text; atlases; memory
+0x08149060,renderer,corroborated,the ARM renderer; its last instruction is the bx lr at 0x0814E13C; the copy to IWRAM (0x5000 bytes to 0x03000400) runs 28 bytes past it
+0x0814E140,runtime,corroborated,libgcc's fifteen _call_via_rN thunks open it at 0x0814E140; a layer (no function calls below it); 51 returns by pop {pc} against 9 bx: built without interwork
+0x08150138,data_back,corroborated,data after the code: the asset stores of the cartridge map

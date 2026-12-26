@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HUD and race display — NFSU2 GBA</title><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#contenu">Skip to content</a><div class="layout">
+<!-- wiki:nav -->
+<script src="media.js"></script>
+<div class="langbar" role="navigation" aria-label="Language"><strong aria-current="true" lang="en">English</strong> · <a href="fr/engine-hud.html" hreflang="fr" lang="fr" onclick="this.href=this.href.split('#')[0]+location.hash">Français</a></div>
+<nav class="side" aria-label="Wiki navigation">
+<a class="brand" href="index.html">NFSU2 GBA — engine wiki</a>
+<h2>Wiki</h2><ul>
+<li><a href="index.html"><span>Home</span><span class="st st-redige">written</span></a></li>
+</ul>
+<h2>Engine</h2><ul>
+<li><a href="engine-overview.html"><span>Overview and memory</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-states.html"><span>States and screens</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-world.html"><span>The world: sectors and track</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-entities.html"><span>Entities</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-cars.html"><span>Cars: state and dressing</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-physics.html"><span>Car physics</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-opponents.html"><span>Opponents and traffic</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-rendering.html"><span>Rendering</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-hud.html" aria-current="page"><span>HUD and race display</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-audio.html"><span>Sound driver</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-link.html"><span>Link play</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-career.html"><span>Career, profile and save</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-front-end.html"><span>Front end, title and credits</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-libraries.html"><span>Libraries</span><span class="st st-redige">written</span></a></li>
+</ul>
+<h2>Assets</h2><ul>
+<li><a href="assets-models.html"><span>Models and textures</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-tracks.html"><span>Tracks and maps</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-pictures.html"><span>Pictures and screens</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-text.html"><span>Fonts and text</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-audio.html"><span>Music and effects</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-animations.html"><span>Animations and title film</span><span class="st st-redige">written</span></a></li>
+</ul>
+<h2>Decompilation</h2><ul>
+<li><a href="rebuild-and-modify.html"><span>Rebuild and modify</span><span class="st st-redige">written</span></a></li>
+<li><a href="hidden-content.html"><span>Hidden content and the augmented build</span><span class="st st-redige">written</span></a></li>
+<li><a href="progress.html"><span>Progress</span><span class="st st-genere">generated</span></a></li>
+</ul>
+</nav>
+<!-- /wiki:nav -->
+<main id="contenu">
+<div class="eyebrow">ENGINE · RACE DISPLAY</div>
+<h1>The HUD and the race display</h1>
+<p class="intro">The display drawn over a race is the world's sprite group: 16-byte items, each showing a picture of the race. The race mode chooses which are visible and which "drawers" fill them. Everything described here is <span class="ev ev-match">matched</span>.</p>
+<div class="shots">
+<figure><img src="screenshots/race_circuit_hud.png" alt="Circuit HUD: POS 4/4, LAP 1/1, TIME, BEST, rev counter and speed"><figcaption>Circuit: place, lap, time spent, record, rev counter. <span class="ev ev-emu">emulator capture</span></figcaption></figure>
+<figure><img src="screenshots/race_drag_hud.png" alt="Drag HUD: vertical rev bar, POS, TIME, BEST"><figcaption>Drag: the vertical gauge and the gear. <span class="ev ev-emu">emulator capture</span></figcaption></figure>
+<figure><img src="screenshots/race_drag_130mph.png" alt="A drag race under way, speed shown"><figcaption>A drag race under way (capture <code>race_drag_130mph</code>). <span class="ev ev-emu">emulator capture</span></figcaption></figure>
+</div>
+
+<h2 id="elements">The items</h2>
+<p>Each item shows the picture of its <code>+0x06</code> (a digit, for numbers). At the start every item is shown and the one the race mode (<code>0x030058A0</code>) has no use for is hidden; then, unless <code>0x03005858</code> is 0, a set of items chosen by race mode is handed to its drawers with the followed car's state (<code>0x030059C4</code>). The digits come from a division routine called through <code>0x030066F4</code> (remainder at <code>0x030066E0</code>).</p>
+<table>
+<tr><th>Item</th><th>How it is worked out</th></tr>
+<tr><td>speed, three digits</td><td>state <code>+0x5C</code> / <code>0x163C</code>, times 256/411 when <code>gMetricUnits</code> (<code>0x03000050</code>) is 0: the speed goes from km/h to miles an hour</td></tr>
+<tr><td>place</td><td>the car's place and the number of cars in the race; in a lap knock-out, only those still racing</td></tr>
+<tr><td>score</td><td>a six-digit number read at <code>0x03006384</code></td></tr>
+<tr><td>time left</td><td><code>m:ss</code>: the limit less the race's frames (<code>0x030059C8</code>) in hundredths. A time trial reads the event's limit (<code>0x0877B8D8</code>) or, outside the career, one lap's on that track (<code>0x0877B878</code>) times the laps; a drift reads <code>0x03006368</code>. Below zero this routine declares the race lost and starts the "timed out" message; the digits blink every eight frames under ten seconds</td></tr>
+<tr><td>time spent</td><td>blinks after 9:50; after ten minutes, this routine disqualifies the player</td></tr>
+<tr><td>record to beat</td><td>read from <code>gRecords</code></td></tr>
+<tr><td>tachometer</td><td>in a drag, the needle's height, from the engine speed (state <code>+0x54</code>) against <code>+0x46C</code>, moved sideways by a sine, and a light that is green while the engine speed is within 199 turns a minute of the shift point (never in reverse or in sixth), light grey otherwise</td></tr>
+<tr><td>gear</td><td>1 to 6, reverse and neutral as pictures 10 and 11</td></tr>
+<tr><td>lap</td><td>the lap against the race's laps</td></tr>
+<tr><td>gauge, bar, unit</td><td>the gauge turns its needle by the engine speed (every race but the drag); the bar shows the nitrous left; the unit follows the language; a drag has the engine's heat as well (<code>hud_gauges.c</code>)</td></tr>
+</table>
+<p><strong>The display worked out.</strong> <code>hud_model.py</code> rebuilds each item from the car and the race: speed, gear, place, lap, engine gauge, the tachometer's needle, nitrous, time, the drift's points. The display is drawn after the cars move but before the places are worked out: the place and lap shown are the previous frame's. Over the 59 recorded races, the 72,157 frames read are all explained, but 2 that show a car state no reading caught. A few readings fall in the middle of the drawing, for instance between the needle and its sideways offset, which a sine call separates. <span class="ev ev-emu">observed (emulator)</span></p>
+
+<h2 id="messages">Messages</h2>
+<p>Six slots at <code>0x030061A0</code> each show one item with a picture, blinking with bit 2 of the timer and counted down each frame. Sixteen messages for each kind of race (slot, item, picture) sit in five tables picked by the race tests; <code>RaceMessage_Get</code> (<code>hud_modes.c</code>) returns one of them. Starting a message copies its item and picture into its slot and sets the timer to the time asked (at most <code>0xF4</code> frames) with bits 1 and 2, over a running message or only into a free slot; stopping one clears the timer and hides the item. The relays of <code>hud_gauges.c</code> start a message for the player only.</p>
+<p>The shift hint chooses messages 13, 9 and 10 (see <a href="engine-cars.html#boite">Cars</a>).</p>
+<p><strong>The messages worked out.</strong> <code>messages_model.py</code> follows the six slots frame by frame. In a drag, each gear up shows one of three hints by the engine speed: near the shift point (within 199), below it or above it. In the other races, "wrong way" appears after 24 frames in which the player's progress goes back, and goes once it moves on again. A message blinks: it is shown four frames in eight. Over the 59 races, the slots are exact at every reading, and the drags' 48 hints are predicted. <span class="ev ev-emu">observed (emulator)</span></p>
+<p><strong>The race's ends.</strong> None of the 59 races is lost: six more races bring the ends about, by writing the memory or holding a key. A drift's time limit lowered gives "time out"; the clock moved to nearly ten minutes gives the disqualification; in a drag, R held stops the gears going up, the engine heats ("engine hot" past 0x50000) and blows; a direction held throws the car into a wall or another car. Each end forces its message; the heat is predicted frame by frame, and the slots are exact over the 2,410 readings. <span class="ev ev-emu">observed (emulator)</span></p>
+<p><strong>The drift driven the wrong way.</strong> A drift driven the wrong way is lost: the U-turn sign shows after 25 frames, and the disqualification falls four seconds later. Stopping is not enough at once: the time runs as long as the sign shows, and it takes about a second without going back to clear it. And while the disqualified car still goes back, the way out waits. A circuit driven backwards is never lost, it only shows the sign; a drag shows nothing. The probe's pilot turned round on three circuits, with the keys alone. <span class="ev ev-emu">observed (emulator)</span></p>
+<p><strong>From the end to the exit.</strong> <code>race_end_model.py</code> follows what comes next. A lost race starts a delay of 0xC000, taken down by each frame's step (about 46 frames); once it runs out, the exit code becomes 1 and the screen darkens in eight frames. The finish does not go that way: the player's car's own routine, a frame after the line, sets the exit code and starts the fade; the "finished" phase comes only once the fade is over. The frame rate (<code>gFrameRate</code>) follows from the step. Over 65 races, 74,632 readings, none apart. <span class="ev ev-emu">observed (emulator)</span></p>
+
+<h2 id="points">A points race's score <span class="ev ev-match">matched</span></h2>
+<p>The six-digit number at <code>0x03006384</code> is <code>gRaceScore</code>, the score of a drift, the only points race. At the start <code>Race_SetTimeLimit</code> sets the time limit <code>0x03006368</code> (the career event's, or the circuit's by its record pair, always 150, times the laps of <code>0x030057C0</code>, times 60, in hundredths of a second: 1 min 30 a lap), sets the multiplier <code>0x0300636C</code> to 1 and clears the score, the points <code>0x03006378</code> and the flags <code>0x03006364</code>.</p>
+<p>A frame (<code>Drift_ScoreFrame</code>, <span class="ev ev-match">matched</span>) counts points during a slide, begun at more than about 5 degrees off the heading and above a speed, with the square of the speed and the angle, and raises the multiplier up to 5 by the thresholds at <code>rom:0x78C13C</code>. The same routine banks them (score += points × multiplier, at most 999,999) past 9,999 or when the slide ends; <code>Drift_BankPoints</code> does the same sum at the finish line. Both show an <code>if</code> whose two arms are the same, the constant 1,500 of its test still loaded for nothing.</p>
+<h3 id="drift">The drift, measured <span class="ev ev-emu">observed (emulator)</span></h3>
+<ul>
+<li><strong>A slide</strong> starts above 55 km/h, the tyres burning rubber, the car more than 5 degrees off its heading. It lasts while the car turns by more than 1.4 degrees a frame or still burns rubber, then a quarter of a second.</li>
+<li><strong>The points of a frame</strong> grow with the square of the speed over 43 km/h, with the angle in degrees and with the angle again (up to 22.5 degrees), scaled by the frame's length.</li>
+<li><strong>The multiplier</strong> rises to 2, 3, 4 and 5 as the slide's points reach 200, 400, 800 and 1,600. At the slide's end the points are banked, times the multiplier. A wall loses them and puts the multiplier back to 1.</li>
+<li><strong>The multiplier falls</strong> by one each time a second and a half goes by under 55 km/h: twice here, from 3 to 1, after the pilot braked.</li>
+<li><strong>The clock runs during the frame.</strong> The waits are counted in <code>gRaceFrames</code>, which the screen's interrupt advances 60 times a second. The points read it one or two counts past the frame before's end, now and then one more for the slide than for the multiplier. When the routine has written nothing at one screen's end and everything at the next, it may have read either count: the model takes the earlier one only when only that one gives the game's counters (6 frames of 53,976).</li>
+</ul>
+<p><code>drift_model.py</code> works this out again: over thirty-six drifts played on mGBA with the eighteen cars its counters are the game's in all 53,976 frames, and the final score is exact.</p>
+<p><strong>The rare banks.</strong> The simple pilot makes some 80 points a slide and runs out of time before the lap is done. <code>probe_drift_bank.py</code> writes in the memory to bring them about, then compares each frame with the model (12,173 frames of 12,173 right, in six drifts):</p>
+<ul>
+<li><strong>Past 9,999 points</strong> they are banked at once and the slide goes on (4 of 4).</li>
+<li><strong>The score</strong> stops at 999,999.</li>
+<li><strong>At the finish</strong> the line banks the points that wait, multiplied (2 of 2).</li>
+<li><strong>When the time runs out</strong> nothing banks them: they are lost, and the slide still counts them while the screen fades.</li>
+</ul>
+<p><strong>The time-out.</strong> The time display decides it once a frame: the time left is the limit less the clock's frames × 100 / 60, in hundredths, and the race fails below zero. For a limit of 90 seconds, the clock's last frame with time left is the 5,400th. When the player hides the race display, this routine does not run and the race has no limit; the <a href="hidden-content.html#fautes">augmented build</a> puts that right. In four drifts the game failed in the first game frame past that count, or the next, as the model allows.</p>
+
+<h2 id="images">The display's pictures</h2>
+<p>The race directory's 155 pictures (countdown, gauges, icons, labels in the four languages) are exported; 151 are in sure colours, in the scene's object palette. They can all be seen on <a href="assets-pictures.html#toutes">Pictures and screens</a>.</p>
+<h3>The messages</h3>
+<p>Each kind of race has its list of messages (<a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/data/race_message_tables.c"><code>race_message_tables.c</code></a>): where each is shown and by which item.</p>
+<!-- wiki:auto table-messages -->
+<div class="scroll"><table><thead><tr><th>Message</th><th>Circuit, knock-out</th><th>Time trial</th><th>Drift</th><th>Drag</th><th>Free run</th></tr></thead><tbody><tr><td>disqualified</td><td>23, 0</td><td>–</td><td>31, 0</td><td>30, 0</td><td>19, 0</td></tr><tr><td>timed out</td><td>–</td><td>16, 1</td><td>31, 1</td><td>–</td><td>–</td></tr><tr><td>wrong way</td><td>24, 0</td><td>15, 0</td><td>29, 0</td><td>31, 0</td><td>20, 0</td></tr><tr><td>engine hot</td><td>–</td><td>–</td><td>–</td><td>33, 0</td><td>–</td></tr><tr><td>engine blown</td><td>–</td><td>–</td><td>–</td><td>33, 1</td><td>–</td></tr><tr><td>no. 5</td><td>–</td><td>–</td><td>30, 0</td><td>–</td><td>–</td></tr><tr><td>no. 6</td><td>–</td><td>–</td><td>30, 1</td><td>–</td><td>–</td></tr><tr><td>no. 7</td><td>–</td><td>–</td><td>30, 2</td><td>–</td><td>–</td></tr><tr><td>no. 8</td><td>–</td><td>–</td><td>30, 3</td><td>–</td><td>–</td></tr><tr><td>shift up</td><td>–</td><td>–</td><td>–</td><td>32, 0</td><td>–</td></tr><tr><td>shift down</td><td>–</td><td>–</td><td>–</td><td>32, 1</td><td>–</td></tr><tr><td>no. 11</td><td>–</td><td>–</td><td>–</td><td>32, 2</td><td>–</td></tr><tr><td>no. 12</td><td>–</td><td>–</td><td>–</td><td>32, 3</td><td>–</td></tr><tr><td>shift now</td><td>–</td><td>–</td><td>–</td><td>32, 4</td><td>–</td></tr><tr><td>crashed</td><td>–</td><td>–</td><td>–</td><td>34, 0</td><td>–</td></tr></tbody></table></div>
+<!-- /wiki:auto table-messages -->
+<p class="source">Sources: "The race display" of <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a>; log, batches 36 to 41.</p>
+
+<h2 id="fichiers-c">C files on this subject</h2>
+<!-- wiki:auto cfiles -->
+<p><strong>7</strong> C file(s), <strong>5,676</strong> bytes, <strong>49</strong> matched functions on this subject <span class="ev ev-match">matched</span>. Each file compiles to bytes identical to the cartridge.</p><div class="scroll"><table><thead><tr><th>File</th><th>Range (bus)</th><th class="n">Bytes</th><th class="n">Functions</th><th>Subject</th></tr></thead><tbody><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/race_hud.c"><code>race_hud.c</code></a></td><td><code>0x08107EB0..0x08108300</code></td><td class="n">1,104</td><td class="n">5</td><td>the race display&#x27;s items by race mode</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/hud_items.c"><code>hud_items.c</code></a></td><td><code>0x08108300..0x081088A4</code></td><td class="n">1,444</td><td class="n">7</td><td>speed, place, score, timers, record, tachometer</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/hud_gauges.c"><code>hud_gauges.c</code></a></td><td><code>0x08108AEC..0x08108D6C</code></td><td class="n">640</td><td class="n">18</td><td>gear, gauges, lap, units, message relays</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/hud_modes.c"><code>hud_modes.c</code></a></td><td><code>0x08108D6C..0x08108FB8</code></td><td class="n">588</td><td class="n">10</td><td>one-item switches, two race kinds&#x27; sets, the message picker</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/race_messages.c"><code>race_messages.c</code></a></td><td><code>0x081088A4..0x08108AEC</code></td><td class="n">584</td><td class="n">4</td><td>the message slots: reset, each frame, stop, start</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/drift_score.c"><code>drift_score.c</code></a></td><td><code>0x08118D60..0x08119228</code></td><td class="n">1,224</td><td class="n">2</td><td>a points race&#x27;s time limit and counters set, and the frame that counts its drift points and banks them (<code>Drift_ScoreFrame</code>)</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/drift_bank.c"><code>drift_bank.c</code></a></td><td><code>0x08119228..0x08119284</code></td><td class="n">92</td><td class="n">3</td><td>the points banked, the multiplier reset, a routine answering 1</td></tr></tbody></table></div>
+<!-- /wiki:auto cfiles -->
+
+<!-- wiki:auto footer -->
+<footer><p>Blocks generated by <code>scripts/build_wiki.py build</code> from output/code_map.json (map of 2026-12-26 02:28 UTC), the decompilation log, STATUS.md and the asset manifests. The text around the blocks is written by hand from <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a> and the specs; where they disagree, those documents decide.</p><p>Images, sounds and models are extracted from the cartridge and stay local (untracked folders); see <a href="index.html#regenerer">how to regenerate them</a>.</p></footer>
+<!-- /wiki:auto footer -->
+</main></div></body></html>

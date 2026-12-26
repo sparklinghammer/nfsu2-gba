@@ -1,0 +1,51 @@
+/* rom:0x78D8A4..0x78D94C -- the frame of each of the front end's screens, run by
+ * FrontEnd_Run (front_end_states.c); a positive answer starts the fade out. */
+#include "global.h"
+#include "game_state.h"
+#include "routine_tables.h"
+
+const ScreenRoutine sScreenRunners[SCREEN_COUNT] =
+{
+    [SCREEN_MAIN_MENU] = MainMenu_Run,
+    [SCREEN_RACE_NOW] = RaceNow_Run,
+    [SCREEN_RACE_TYPE] = RaceType_Run,
+    [SCREEN_TRACK_CHOICE] = TrackChoice_Run,
+    [SCREEN_CUSTOM_RACE] = CustomRace_Run,
+    [SCREEN_EVENT_EDITOR] = EventEditor_Run,
+    [SCREEN_OPTIONS] = OptionsMenu_Run,
+    [SCREEN_AUDIO] = AudioMenu_Run,
+    [SCREEN_SETTINGS] = Settings_Run,
+    [SCREEN_LANGUAGE] = SelectLanguage_Run,
+    [SCREEN_CREDITS] = CreditsMenu_Run,
+    [SCREEN_MINI_GAMES] = MiniGames_Run,
+    [SCREEN_CAR_MENU] = CarMenu_Run,
+    [SCREEN_PERFORMANCE] = Performance_Run,
+    [SCREEN_PACKAGE_GROUP] = PackageGroup_Run,
+    [SCREEN_CHALLENGE] = ChallengeMenu_Run,
+    [SCREEN_CIRCUIT] = CircuitMenu_Run,
+    [SCREEN_EVENTS] = EventsList_Run,
+    [SCREEN_EVENT_INFO] = EventInfo_Run,
+    [SCREEN_AFTER_EVENT] = ChallengeChoice_Run,
+    [SCREEN_NAME_ENTRY] = NameEntry_Run,
+    [SCREEN_RACE_PAUSE] = PauseRows_Run,
+    [SCREEN_ENGINE_TUNING] = EngineTuning_Run,
+    [SCREEN_NITROUS_TUNING] = NitrousTuning_Run,
+    [SCREEN_PROFILE] = ProfileMenu_Run,
+    [SCREEN_VIEW_PROFILE] = ViewProfile_Run,
+    [SCREEN_EDIT_LICENSE] = EditLicense_Run,
+    [SCREEN_AGE] = AgeScreen_Run,
+    [SCREEN_PRESSURE_TUNING] = PressureTuning_Run,
+    [SCREEN_DYNO_RUN] = DynoRun_Run,
+    [SCREEN_PLAYER_STATS] = PlayerStats_Run,
+    [SCREEN_ENGINE_TUNING_RESULTS] = MiniGameResults_Run,
+    [SCREEN_MINI_GAME_RULES] = MiniGameRules_Run,
+    [SCREEN_LINK_SETUP] = LinkSetup_Run,
+    [SCREEN_LOBBY] = MultiplayerScreen_Run,
+    [SCREEN_HIGH_SCORES] = HighScores_Run,
+    [SCREEN_PRESSURE_TUNING_RESULTS] = PressureTuningResults_Run,
+    [SCREEN_DYNO_RUN_RESULTS] = DynoRunResults_Run,
+    [SCREEN_LINK_ERROR] = LinkError_Run,
+    [SCREEN_CHALLENGE_LIST] = ChallengeList_Run,
+    [SCREEN_MINI_GAME_PAUSE] = MiniGamePause_Run,
+    [SCREEN_RANDOM_RACE] = RandomRace_Run,
+};

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overview and memory — NFSU2 GBA</title><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#contenu">Skip to content</a><div class="layout">
+<!-- wiki:nav -->
+<script src="media.js"></script>
+<div class="langbar" role="navigation" aria-label="Language"><strong aria-current="true" lang="en">English</strong> · <a href="fr/engine-overview.html" hreflang="fr" lang="fr" onclick="this.href=this.href.split('#')[0]+location.hash">Français</a></div>
+<nav class="side" aria-label="Wiki navigation">
+<a class="brand" href="index.html">NFSU2 GBA — engine wiki</a>
+<h2>Wiki</h2><ul>
+<li><a href="index.html"><span>Home</span><span class="st st-redige">written</span></a></li>
+</ul>
+<h2>Engine</h2><ul>
+<li><a href="engine-overview.html" aria-current="page"><span>Overview and memory</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-states.html"><span>States and screens</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-world.html"><span>The world: sectors and track</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-entities.html"><span>Entities</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-cars.html"><span>Cars: state and dressing</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-physics.html"><span>Car physics</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-opponents.html"><span>Opponents and traffic</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-rendering.html"><span>Rendering</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-hud.html"><span>HUD and race display</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-audio.html"><span>Sound driver</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-link.html"><span>Link play</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-career.html"><span>Career, profile and save</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-front-end.html"><span>Front end, title and credits</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-libraries.html"><span>Libraries</span><span class="st st-redige">written</span></a></li>
+</ul>
+<h2>Assets</h2><ul>
+<li><a href="assets-models.html"><span>Models and textures</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-tracks.html"><span>Tracks and maps</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-pictures.html"><span>Pictures and screens</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-text.html"><span>Fonts and text</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-audio.html"><span>Music and effects</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-animations.html"><span>Animations and title film</span><span class="st st-redige">written</span></a></li>
+</ul>
+<h2>Decompilation</h2><ul>
+<li><a href="rebuild-and-modify.html"><span>Rebuild and modify</span><span class="st st-redige">written</span></a></li>
+<li><a href="hidden-content.html"><span>Hidden content and the augmented build</span><span class="st st-redige">written</span></a></li>
+<li><a href="progress.html"><span>Progress</span><span class="st st-genere">generated</span></a></li>
+</ul>
+</nav>
+<!-- /wiki:nav -->
+<main id="contenu">
+<div class="eyebrow">ENGINE · OVERVIEW</div>
+<h1>Overview and memory map</h1>
+<p class="intro">The cartridge is 8 MiB. Thumb code runs from <code>0x080FBE74</code> to <code>0x08149060</code>, then comes ARM code; everything else is data. The program is a stack of layers where calls go towards higher addresses: the game calls its libraries, never the other way round.</p>
+
+<h2 id="couches">The image's layers</h2>
+<figure class="wide"><a href="screenshots/cartridge-map.png"><img src="screenshots/cartridge-map.png" alt="The map of the cartridge, each area in the colour of what it holds"></a><figcaption>The 8 MiB of the cartridge, and what they hold.</figcaption></figure>
+<div class="diagram layers" role="list" aria-label="The image's layers, from low to high address">
+<div class="data" role="listitem"><code>0x08000000</code><strong>header</strong><span>the cartridge header</span></div>
+<div class="arm" role="listitem"><code>0x080000C0</code><strong>crt0</strong><span>the ARM start-up stub and the interrupt dispatcher</span></div>
+<div class="data" role="listitem"><code>0x08000210</code><strong>data_front</strong><span>the first megabyte: sound (samples, modules), then tables</span></div>
+<div class="thumb" role="listitem"><code>0x080FBE74</code><strong>main</strong><span>the main loop, the frame tick, the scene set-up</span></div>
+<div class="thumb" role="listitem"><code>0x080FCB0C</code><strong>game</strong><span>the game: states, front end, race, career, save, link, physics</span></div>
+<div class="thumb" role="listitem"><code>0x08133AF0</code><strong>serial</strong><span>the link cable driver (<code>MultiSioSync4Sio32Load010918</code>) and the frame limiter</span></div>
+<div class="thumb" role="listitem"><code>0x081358DC</code><strong>eeprom</strong><span>the save chip (<code>EEPROM_V124</code>)</span></div>
+<div class="thumb" role="listitem"><code>0x08135C60</code><strong>syscall_cpuset</strong><span>BIOS calls <code>CpuSet</code>, <code>SoftReset</code>, <code>VBlankIntrWait</code></span></div>
+<div class="thumb" role="listitem"><code>0x08135C84</code><strong>sound_driver</strong><span>the music and effects player</span></div>
+<div class="thumb" role="listitem"><code>0x08141300</code><strong>syscall_div</strong><span>BIOS calls <code>Div</code>, <code>DivArm</code></span></div>
+<div class="arm" role="listitem"><code>0x08141320</code><strong>sound_arm</strong><span>the sound driver's DMA and timing routines, behind Thumb veneers</span></div>
+<div class="thumb" role="listitem"><code>0x08141584</code><strong>syscall_lz77</strong><span>BIOS calls <code>LZ77UnCompWram</code>, <code>LZ77UnCompVram</code></span></div>
+<div class="arm" role="listitem"><code>0x0814158C</code><strong>sound_mixer_packed</strong><span>the two mixers, stored LZ77-packed and run from RAM</span></div>
+<div class="thumb" role="listitem"><code>0x081418DC</code><strong>engine</strong><span>the library the game stands on: palettes, pictures, OAM, text, atlases, memory, random numbers</span></div>
+<div class="arm" role="listitem"><code>0x08149060</code><strong>renderer</strong><span>the world renderer, copied to IWRAM <code>0x03000304</code> and run there</span></div>
+<div class="thumb" role="listitem"><code>0x0814E140</code><strong>runtime</strong><span>libgcc: <code>_call_via_rN</code>, division, <code>memset</code>, <code>memcpy</code>, soft float</span></div>
+<div class="data" role="listitem"><code>0x08150138</code><strong>data_back</strong><span>the asset stores: pictures, textures, tracks, title film, text</span></div>
+</div>
+<p class="source">Source: <code>ghidra/modules.csv</code> and section 1 of <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a>. A layer is cut where the call graph allows it: nothing in it calls below its start. Green bar: Thumb; purple: ARM; grey: data.</p>
+<p>Each layer as measured, regenerated from the code map:</p>
+<!-- wiki:auto modules -->
+<div class="scroll"><table><thead><tr><th>Layer</th><th>Start</th><th>End</th><th class="n">Functions</th><th class="n">Named</th><th class="n">Thumb</th><th class="n">ARM</th><th class="n">Data</th><th class="n">Unknown</th></tr></thead><tbody><tr><td><code>header</code></td><td><code>0x08000000</code></td><td><code>0x080000C0</code></td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">192</td><td class="n">0</td></tr><tr><td><code>crt0</code></td><td><code>0x080000C0</code></td><td><code>0x08000210</code></td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">336</td><td class="n">0</td><td class="n">0</td></tr><tr><td><code>data_front</code></td><td><code>0x08000210</code></td><td><code>0x080FBE74</code></td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">1,031,267</td><td class="n">0</td></tr><tr><td><code>main</code></td><td><code>0x080FBE74</code></td><td><code>0x080FCB0C</code></td><td class="n">14</td><td class="n">6</td><td class="n">2,372</td><td class="n">0</td><td class="n">816</td><td class="n">0</td></tr><tr><td><code>game</code></td><td><code>0x080FCB0C</code></td><td><code>0x08133AF0</code></td><td class="n">1,119</td><td class="n">983</td><td class="n">197,734</td><td class="n">68</td><td class="n">25,240</td><td class="n">0</td></tr><tr><td><code>serial</code></td><td><code>0x08133AF0</code></td><td><code>0x081358DC</code></td><td class="n">32</td><td class="n">32</td><td class="n">6,820</td><td class="n">0</td><td class="n">744</td><td class="n">0</td></tr><tr><td><code>eeprom</code></td><td><code>0x081358DC</code></td><td><code>0x08135C60</code></td><td class="n">7</td><td class="n">7</td><td class="n">788</td><td class="n">0</td><td class="n">100</td><td class="n">0</td></tr><tr><td><code>syscall_cpuset</code></td><td><code>0x08135C60</code></td><td><code>0x08135C84</code></td><td class="n">3</td><td class="n">3</td><td class="n">34</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr><tr><td><code>sound_driver</code></td><td><code>0x08135C84</code></td><td><code>0x08141300</code></td><td class="n">93</td><td class="n">70</td><td class="n">8,318</td><td class="n">0</td><td class="n">19,760</td><td class="n">0</td></tr><tr><td><code>syscall_div</code></td><td><code>0x08141300</code></td><td><code>0x08141320</code></td><td class="n">4</td><td class="n">4</td><td class="n">20</td><td class="n">0</td><td class="n">12</td><td class="n">0</td></tr><tr><td><code>sound_arm</code></td><td><code>0x08141320</code></td><td><code>0x08141584</code></td><td class="n">6</td><td class="n">6</td><td class="n">38</td><td class="n">496</td><td class="n">70</td><td class="n">0</td></tr><tr><td><code>syscall_lz77</code></td><td><code>0x08141584</code></td><td><code>0x0814158C</code></td><td class="n">2</td><td class="n">2</td><td class="n">8</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr><tr><td><code>sound_mixer_packed</code></td><td><code>0x0814158C</code></td><td><code>0x081418DC</code></td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">848</td><td class="n">0</td></tr><tr><td><code>engine</code></td><td><code>0x081418DC</code></td><td><code>0x08149060</code></td><td class="n">298</td><td class="n">270</td><td class="n">28,646</td><td class="n">228</td><td class="n">1,312</td><td class="n">0</td></tr><tr><td><code>renderer</code></td><td><code>0x08149060</code></td><td><code>0x0814E140</code></td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">20,704</td><td class="n">0</td><td class="n">0</td></tr><tr><td><code>runtime</code></td><td><code>0x0814E140</code></td><td><code>0x08150138</code></td><td class="n">68</td><td class="n">66</td><td class="n">7,804</td><td class="n">0</td><td class="n">264</td><td class="n">0</td></tr><tr><td><code>data_back</code></td><td><code>0x08150138</code></td><td><code>0x08800000</code></td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">8</td><td class="n">6,541,275</td><td class="n">8</td></tr></tbody></table></div><p class="source">Source: <code>modules</code> of output/code_map.json, cut by <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/ghidra/modules.csv">ghidra/modules.csv</a>; "Data" also counts literal and table words, "Functions" the cases of the <code>switch</code> statements. Map of 2026-12-26 02:28 UTC.</p>
+<!-- /wiki:auto modules -->
+
+<h3>Which way calls go</h3>
+<p>Nothing in <code>game</code> calls <code>main</code>; no library (from <code>serial</code> to <code>runtime</code>) calls a function below its own start, so none calls back into the game. The exception is the <code>game</code> layer itself, whose units call each other both ways. <span class="ev ev-read">read</span></p>
+<p>Calls through a pointer go through libgcc's <code>_call_via_rN</code> veneers (for example <code>Pages_FillGrey</code> calls the fill routine pointed to by <code>0x030066FC</code> that way).</p>
+
+<h2 id="trame">Start-up and the frame</h2>
+<ul>
+<li><code>Crt0_Start</code> (<a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/crt0.s"><code>crt0.s</code></a>, ARM) sets the two stacks, gives its interrupt handler to the BIOS and calls <code>Main_Start</code>. <code>Crt0_IrqHandler</code> serves one interrupt at a time: the sound or the cable first, then the frame, then the line; a cartridge pulled out cuts the sound and stops everything.</li>
+<li><code>Main_SetUpScene</code> (<code>0x080FBE74</code>) sets the game's defaults once, at the start: the language, the volumes, the opponents and laps, the records. The save is read afterwards.</li>
+<li><code>Main_Loop</code> (<code>0x080FC568</code>) is the main loop, driven by the phase <code>gMainPhase</code> (<code>0x030059D0</code>); every change of state sets it back to 0, most often through <code>State_Set</code>.</li>
+<li><code>Main_TickFrame</code> (<code>0x080FC2D8</code>) is the interrupt routine of each frame: it advances four counters (the race's only while it runs), runs the sound driver in three calls, and resets the console when A, B, Select and Start are held together.</li>
+<li><code>Main_LimitFrameRate</code> (<code>0x08133AF0</code>) is the frame limiter: the link game calls it with 2, and the silencing of the sound with 4.</li>
+</ul>
+<h3>A race's frame, in order <span class="ev ev-match">matched</span></h3>
+<ol>
+<li><code>Game_RunFrame</code> measures the last frame's time and takes <code>gFrameRate</code> from it, the step of all the physics (kept within 10 to 100; 15 in a link race).</li>
+<li>The hidden page is chosen, the other is shown (<code>Pages_ChooseDrawPage</code>, <code>Bitmap_ShowPage</code>).</li>
+<li><code>Race_RunFrame</code>: the race's counter, the engine's sound, the tinted windows, the track's moving parts;</li>
+<li>each entity's routine: cars, triggers, objects; then the camera, the traffic, the drift's points;</li>
+<li>the sky, then the <a href="engine-rendering.html">world</a> by the code in IWRAM, then the display in sprites;</li>
+<li>the race's end, each car's distance, the places, the wrong way, the pause.</li>
+<li>The sprites are sent, the fade moves, the buttons are read for the next frame.</li>
+</ol>
+<h3>Around a scene <span class="ev ev-match">matched</span></h3>
+<p>Around a scene, some of the work is done once at the start, some at each opening, some every frame (<code>system_setup.c</code>, <code>main_start.c</code>):</p>
+<ul>
+<li>as a scene opens, the 128 sprites are reset (<code>Sprites_ResetAll</code>);</li>
+<li>at the start, a routine of 0x48 bytes is copied from <code>0x08133AA8</code> to IWRAM <code>0x030001C0</code>, and a table of three words at <code>0x03005890</code> receives the interrupt handlers: an empty handler (<code>0x080FCD28</code>), <code>Main_TickFrame</code> and that routine (<code>Interrupts_SetUp</code>);</li>
+<li>the display mode is set: 3 when byte <code>+0x08</code> of the pages (<code>0x03006670</code>) is 15, 4 otherwise (by <code>Main_Start</code>, once at the start; <code>Display_SetBitmapMode</code> does the same, but nothing calls it);</li>
+<li>each frame, the page to draw into is chosen and stored in the view's first word, <code>0x03000080</code> (<code>Pages_ChooseDrawPage</code>), and this console's input is recorded, from the cable in a link race (<code>Input_ReadFrame</code>);</li>
+<li>the seven memory blocks taken at the start are never given back: <code>Main_Start</code> frees them only after the main loop, which never ends; palettes go through a shadow behind <code>0x0300594C</code> (<code>Palette_Load</code>, <code>Palette_CopyToShadow</code>).</li>
+</ul>
+
+<h2 id="memoire">Memory</h2>
+<figure class="wide"><a href="screenshots/video-memory.png"><img src="screenshots/video-memory.png" alt="The console's video memory during a race: two pages, palettes, sprites"></a><figcaption>The video memory during a race, read from the running game.</figcaption></figure>
+<h3>ROM: the tables the matched code reads</h3>
+<table>
+<tr><th>Address</th><th>Name</th><th>Shape</th></tr>
+<tr><td><code>0x081DE018</code></td><td><code>sPaletteBanks</code></td><td>512 bytes a bank, 256 colours</td></tr>
+<tr><td><code>0x081E0018</code></td><td><code>sPictureDirectory</code></td><td>the menus' pictures, 36 bytes each</td></tr>
+<tr><td><code>0x08786C78</code>, <code>0x08786CE0</code></td><td><code>sStateOpeners</code>, <code>sStateRunners</code></td><td>one routine a state, or 0</td></tr>
+<tr><td><code>0x0877B834</code></td><td><code>sMusicModules</code></td><td>nine words: the modules' addresses</td></tr>
+<tr><td><code>0x0877B858</code></td><td><code>sEffectChannels</code></td><td>one byte an effect: its channel</td></tr>
+<tr><td><code>0x0878D9D4</code></td><td><code>sEventRecords</code></td><td>eighty events of 14 bytes</td></tr>
+<tr><td><code>0x0878DE34</code></td><td><code>sCarMenuNames</code></td><td>eighteen cars of 8 bytes</td></tr>
+<tr><td><code>0x08784EC0</code></td><td><code>sCarHandling</code></td><td>records of 332 bytes, one a car</td></tr>
+<tr><td><code>0x0875B738</code></td><td><code>sReciprocals</code></td><td>32,767 words, <code>2^24 / n</code> for n from 1</td></tr>
+</table>
+<p>No byte of the cartridge is left out of the sources any more. Each table and its file: <a href="rebuild-and-modify.html#tables">Rebuild and modify</a>; the map, address by address: <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ROM_MAP.md">docs/NFSU2_ROM_MAP.md</a>.</p>
+
+<h3>IWRAM (<code>0x03000000</code>, 32 KiB)</h3>
+<p>The renderer's ARM code is copied to <code>0x03000304</code> (<code>0x5200</code> bytes, from <code>rom:0x149060</code>) and runs there, away from the cartridge bus. The rest holds the game's globals, the heap and the stack. The named globals:</p>
+<div class="scroll"><table>
+<tr><th>Address</th><th>Name</th><th>What it holds</th></tr>
+<tr><td><code>0x03000000..0x0300000C</code></td><td><code>gCreditsTimer</code>, <code>gCreditsPage</code>, <code>gCreditsLine</code></td><td>the credits</td></tr>
+<tr><td><code>0x03000048</code></td><td><code>gMusicPlaying</code></td><td>the module playing, -1 for none</td></tr>
+<tr><td><code>0x03005544</code></td><td><code>gCarProfiles</code></td><td>a pointer to the eighteen car records of 51 bytes</td></tr>
+<tr><td><code>0x0300554C</code>, <code>0x0300595C</code></td><td><code>gEffectsVolume</code>, <code>gMusicVolume</code></td><td>the volume settings</td></tr>
+<tr><td><code>0x030057B0</code></td><td><code>gLanguage</code></td><td>0 English, 1 French, 2 Italian, 3 German</td></tr>
+<tr><td><code>0x030058AC</code></td><td><code>gContext</code></td><td>the pointer to the context block (EWRAM)</td></tr>
+<tr><td><code>0x030058F8</code></td><td><code>gCurrentCar</code></td><td>the car in use</td></tr>
+<tr><td><code>0x03005960</code></td><td><code>gRecords</code></td><td>108 words of records to beat, in three tables</td></tr>
+<tr><td><code>0x030059D0</code></td><td><code>gMainPhase</code></td><td>the main loop's phase</td></tr>
+<tr><td><code>0x03006060</code></td><td><code>gSoundConfig</code></td><td>the sound driver's configuration</td></tr>
+<tr><td><code>0x03006080</code></td><td><code>gState</code></td><td>the program state</td></tr>
+<tr><td><code>0x03006490</code>, <code>0x030064A0</code></td><td><code>gTwisterIndex</code>, <code>gTwisterWords</code></td><td>the second random generator</td></tr>
+<tr><td><code>0x03006520..0x03006550</code></td><td><code>gLinkSelf</code>, <code>gLinkPlayers</code>, <code>gLinkStatus</code></td><td>link play</td></tr>
+</table></div>
+<p>Every variable and every named field are in the <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_RAM_MAP.md">RAM map</a>.</p>
+
+<h3>EWRAM: the context</h3>
+<p><code>gContext</code> points to one block that most of the game reads: the profile, the career, the settings and the race being built. <code>struct Context</code> in <code>include/global.h</code> declares by offset the fields the matched code touches. A few of them:</p>
+<div class="scroll"><table>
+<tr><th>Offset</th><th>Field</th><th>Meaning</th></tr>
+<tr><td><code>+0x04C</code></td><td><code>gameMode</code></td><td>one block a mode; the race mode once a race is built</td></tr>
+<tr><td><code>+0x04E</code></td><td><code>raceLaps</code>, <code>raceOpponents</code>, <code>raceTraffic</code></td><td>4, 2 and 2 bits</td></tr>
+<tr><td><code>+0x0FC</code></td><td><code>points</code></td><td>the points the shop takes; 10 in a new profile</td></tr>
+<tr><td><code>+0x1F4</code></td><td><code>ownedCars</code></td><td>one bit a car owned (18 bits)</td></tr>
+<tr><td><code>+0x20E</code></td><td><code>profileNibbles[38]</code></td><td>the levels bought of each performance part, one bit a level, four bits a part in the save</td></tr>
+<tr><td><code>+0x274</code>, <code>+0x275</code></td><td><code>partsProgress</code>, <code>carProgress</code></td><td>the steps of the parts catalogue and of the car ladder</td></tr>
+<tr><td><code>+0x414</code></td><td><code>requestedScreen</code></td><td>the front-end screen to open next</td></tr>
+<tr><td><code>+0x4AC</code></td><td><code>header</code></td><td>the 64-byte profile header the save copies whole</td></tr>
+<tr><td><code>+0x755</code></td><td><code>racePhase</code></td><td>the race's phase (8, 9, 10: three ways to lose)</td></tr>
+<tr><td><code>+0x75E</code></td><td><code>stats[STAT_COUNT]</code></td><td>ten counters: distance, top speed, collisions, nitrous, …</td></tr>
+</table></div>
+<p>Every variable and every named field are in the <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_RAM_MAP.md">RAM map</a>.</p>
+
+<h3>VRAM, palette and OAM</h3>
+<p>The world is shown in <strong>bitmap mode 4</strong>: two 240 × 160 pages at 8 bits a pixel, a 256-colour palette rebuilt during each frame; no hardware background is used for the world (in mode 4, BG2 is the bitmap itself). The menus also use 8-bit pictures copied onto both pages. Sprites (OAM) carry the race display and the small pictures in 4-bit tiles; the <code>Oam_*</code> routines of the <code>engine</code> layer set a sprite's shape, position, mode, mosaic, colours, tile and palette.</p>
+<p>The two pages take turns: one is drawn into while the other is shown.</p>
+
+<h2 id="jamais">Code that never runs <span class="ev ev-match">matched</span></h2>
+<p>Following each call from the start, <strong>536</strong> of the 1,520 functions are never reached (46,758 bytes, 15.2 % of the code): 232 in the libraries, 209 in the game, 95 empty. The game's keep the trace of ideas given up:</p>
+<ul>
+<li><strong>Objects thrown at the player</strong>: an entity was to throw one now and then at the player's car (<code>Thrower_Run</code>, <code>ThrownObject_Throw</code>). They would have done damage, taken from a health nothing counts down (<code>Entity_TakeDamage</code>).</li>
+<li><strong>The rain</strong>, light or heavy (<code>Rain_Move</code>), <a href="hidden-content.html#pluie">since switched on in a separate ROM</a>; its drops' memory is still reserved at each start.</li>
+<li><strong>A plan of the track</strong> in lines, a sector and its walls (<code>Map_DrawNode</code>).</li>
+<li><strong>Everything opened</strong> at once: parts, cars, mini-games, events (<code>UnlockAll_Run</code>).</li>
+<li><strong>A grade of 0 to 3</strong> for the car, from its parts (<code>Career_GradeCar</code>), and <strong>how often rivals challenge</strong>, left at one time in three.</li>
+<li><strong>Times exchanged</strong> at the end of a <a href="engine-link.html">linked</a> race (<code>LinkRace_ShareResults</code>).</li>
+<li><strong>Cars hitting each other</strong> as two turned boxes (<code>Car_CollideEntities</code>).</li>
+</ul>
+<p>Two facts about the whole game: it computes <strong>nothing in floating point</strong>, and the sound driver's echo and second music are never used. Found by <code>unused_code.py</code>; details in the section "Code that never runs" of <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a>.</p>
+
+<h2 id="contenus">Contents the game never asks for <span class="ev ev-read">read</span></h2>
+<ul>
+<li><strong>Screens nothing opens</strong>: the makers' event editor (<code>EventEditor_Run</code>, eighteen settings; its row of the main menu is always hidden), the whole underground mode and its dialogs, the license to change and the age, a choice after an event (restart, next event, quit), the credits from the pause. 111 functions serve only behind them.</li>
+<li><strong>190 texts of 861</strong>: 131 that no code able to run names, 39 kept for those screens, 20 whose case never comes (18 of them names of rims, vinyls and roof scoops past the garage's last level). They show ideas given up: the weather (<code>TEXT_WEATHER_RAIN</code>), a jukebox (<code>TEXT_JUKEBOX</code>), a sound test, a difficulty, a handicap, a turning view, three performance kits, window tints, several games to load or delete.</li>
+<li><strong>The choice of the race's song</strong>: its menu is gone, but the save still holds the setting (<code>0x150</code>: 0 at random, 1 to 7 for a given song), and it works. <span class="ev ev-emu">measured on emulator</span></li>
+<li><strong>Four sound effects</strong>: <a href="../output/effects/effect_09.wav">9</a>, <a href="../output/effects/effect_12.wav">12</a>, <a href="../output/effects/effect_21.wav">21</a> and <a href="../output/effects/effect_28.wav">28</a>. The count-down and a purchase ask for an empty effect: they are silent. The nine pieces of music are all used.</li>
+<li><strong>37 menu pictures</strong> and 4 race pictures that no code names; <strong>eleven models</strong> that no placement names and that the game as shipped never draws: two vehicles, three street lamps, a telephone kiosk, a skip, a works vehicle, a skyscraper, a fountain, a plate.</li>
+</ul>
+<p>What each would take to switch on: <a href="hidden-content.html">Hidden content and the augmented build</a>. Found by <code>unused_content.py</code> (<code>--list unasked</code> gives the texts' keys); details in the section "Contents never asked for" of <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a>.</p>
+
+<h2 id="langages">C, Thumb and ARM</h2>
+<table>
+<tr><th>Part</th><th>Compiler and options</th></tr>
+<tr><td>the game</td><td>agbcc <code>-O2 -mthumb-interwork -fhex-asm -fprologue-bugfix</code>; <code>util.c</code> and its copy add <code>-finline-functions</code></td></tr>
+<tr><td>the renderer</td><td>the same C, compiled as ARM by <code>agbcc_arm</code>; eight routines stay in assembly</td></tr>
+<tr><td>the cable</td><td>without optimisation, <code>-O0</code></td></tr>
+<tr><td>libgcc and newlib</td><td>agbcc's own, built by <code>old_agbcc -O2</code></td></tr>
+<tr><td>the start, the BIOS, the mixers</td><td>the original's assembly</td></tr>
+</table>
+<p>Each file's options are in <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/cflags.csv">src/cflags.csv</a>. What stays in assembly is listed on <a href="rebuild-and-modify.html#assembleur">Rebuild and modify</a>.</p>
+<p>What matching shows of the original programmers' habits: <code>inline</code> functions used freely, macros or copied blocks for families of handlers, bit fields and unions for packed records, unused locals, small slips kept by the compiler, a function that falls off its end after an early <code>return 0</code>. Details: section 6 of <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a> and the kit's agbcc card.</p>
+
+<h2 id="fichiers-c">C files on this subject</h2>
+<!-- wiki:auto cfiles -->
+<p><strong>7</strong> C file(s), <strong>3,840</strong> bytes, <strong>17</strong> matched functions on this subject <span class="ev ev-match">matched</span>. Each file compiles to bytes identical to the cartridge.</p><div class="scroll"><table><thead><tr><th>File</th><th>Range (bus)</th><th class="n">Bytes</th><th class="n">Functions</th><th>Subject</th></tr></thead><tbody><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/crt0.s"><code>crt0.s</code></a></td><td><code>0x080000C0..0x08000210</code></td><td class="n">336</td><td class="n">2</td><td>the ARM start-up code and the interrupt handler, with their literal words (kept in assembly)</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/scene_setup.c"><code>scene_setup.c</code></a></td><td><code>0x080FBE74..0x080FC00C</code></td><td class="n">408</td><td class="n">1</td><td>the game&#x27;s defaults at start-up: scenes, volumes, race settings, records</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/main_start.c"><code>main_start.c</code></a></td><td><code>0x080FC00C..0x080FC2D8</code></td><td class="n">716</td><td class="n">1</td><td>the game&#x27;s start: the memory taken, the context and the display set up, the sprites cleared, the save read, the main loop run, the memory given back</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/frame_tick.c"><code>frame_tick.c</code></a></td><td><code>0x080FC2D8..0x080FC460</code></td><td class="n">392</td><td class="n">1</td><td>the frame&#x27;s interrupt routine: counters, the sound driver, the sky gradient, the reset keys</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/main_loop.c"><code>main_loop.c</code></a></td><td><code>0x080FC568..0x080FC950</code></td><td class="n">1,000</td><td class="n">1</td><td>the main loop by phase: the front end&#x27;s states, a race opened and ended, the next state chosen</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/game_frame.c"><code>game_frame.c</code></a></td><td><code>0x080FC950..0x080FCB0C</code></td><td class="n">444</td><td class="n">1</td><td>the game&#x27;s frame: its steps, the lost link, Main_Loop, the fades and the shake</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/system_setup.c"><code>system_setup.c</code></a></td><td><code>0x080FCB0C..0x080FCD2C</code></td><td class="n">544</td><td class="n">10</td><td>sprites, palettes, pages, input, handlers, blocks</td></tr></tbody></table></div>
+<!-- /wiki:auto cfiles -->
+
+<!-- wiki:auto footer -->
+<footer><p>Blocks generated by <code>scripts/build_wiki.py build</code> from output/code_map.json (map of 2026-12-26 02:28 UTC), the decompilation log, STATUS.md and the asset manifests. The text around the blocks is written by hand from <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a> and the specs; where they disagree, those documents decide.</p><p>Images, sounds and models are extracted from the cartridge and stay local (untracked folders); see <a href="index.html#regenerer">how to regenerate them</a>.</p></footer>
+<!-- /wiki:auto footer -->
+</main></div></body></html>
