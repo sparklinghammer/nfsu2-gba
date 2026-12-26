@@ -2,6 +2,9 @@
 
 *[Version française](README.fr.md)*
 
+This decompilation was made with GBA dev in mind, to build docs and wiki, and learn from all of the work done in this game so we can make our own homebrews and games with good systems.
+You can come say hello on our [Discord server](https://discord.gg/UAmhDExrK8), where we work on improving always further what can be done on GBA using the modern tools, including the help of AI.
+
 The Game Boy Advance game of 2004, written again as readable sources that **rebuild the cartridge byte for byte**.
 This repository lets you do three things:
 
