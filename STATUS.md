@@ -78,16 +78,16 @@ older sections of the specs write ROM offsets without `rom:`. The 18 functions s
 ## Next experiment
 
 The published repository follows the commits of this one: after each batch, `build_release.py`,
-`build_github_wiki.py`, then a commit there. What is left is settled only with the owner, when they choose: Q2 (a real
-console) and Q3 (whether the new races are pleasant and fair).
+`build_github_wiki.py`, the kit's last look, then a commit there, and a push when the owner agrees. What is left is
+settled only with the owner, when they choose: Q2 (a real console) and Q3 (whether the new races are pleasant and
+fair).
 
 ## Last verified
 
-2026-12-26, batch 719. Run on that date:
+2027-01-01, batch 720. Run on that date:
 
 - `scripts/close_batch.py check`: image identical, every test, the wiki's links, the documents, the catalogue, the
   doctor.
-- `python build.py media` in a copy of the published repository: the 434 pictures of the cartridge that the wiki shows
-  come back, and its 53 screenshots, published in `wiki/screenshots/`, stay the same bytes.
-- The exhibition, served on this machine: its 123 sounds decode and play, a city and a car turn in the viewer, the
-  garage opens in both languages, no request fails. The rules of `.htaccess` were not tried on a host.
+- In a copy taken from GitHub, outside the kit: `python build.py`, `test`, `media`, `site`, `contents`, `modified` and
+  `augmented`, each to its end; `git status` stays empty.
+- Online: every page of the wiki, every link and picture answers.

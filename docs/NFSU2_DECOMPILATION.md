@@ -29832,6 +29832,40 @@ share is stored once. The pages say so now.
 
 - `docs/NFSU2_ENGINE.md`: only a comment of `include/world.h` changed, and the page never calls a sector convex.
 
+## Stage 5, batch 720: the published repository is checked again, and its way is every project's (2027-01-01)
+
+**Questions and coverage.**
+
+None answered or opened. Q2 and Q3 stay set aside by the owner. No row of the coverage changes.
+
+No byte of the rebuilt cartridge changes. The owner asked, on 2027-01-01, for a second look at all that was made to
+publish this project, and for instructions that let every other project be prepared the same way.
+
+**What was checked again, and held.** The published folder made again from the commit is the one online but for the
+owner's own edit, byte for byte: 756 files, and 51 for the wiki on GitHub. A fresh copy taken from GitHub, in a folder
+outside the kit, rebuilt the cartridge, passed every test, wrote all the media back, built the modified and the
+augmented images, and left nothing that Git would take. Online, the 48 pages of the wiki answer, with their 5,464
+links and 53 pictures.
+
+**Two things had changed since.** The owner had added a paragraph to the README on the site, on what this work is for
+and where to meet: it is in `release/README.md` now, and in French beside it, or the next build would have erased it.
+And an edit made on the site is signed with the address that the account shows there, which can be a private one:
+only the account's own settings prevent that.
+
+**The last checks had been scripts of a day.** They read the authors, the private words, the bytes and the texts of the
+cartridge, the links online; they were lost with the folder that held them. They are commands of the kit now, in
+`release.py`, with the generator, the converter to GitHub's wiki and the exhibition, each driven by a settings file of
+the project. With the settings that describe this project, the kit's tools give back what this project's own scripts
+give, but for a line of one test that leads out of the repository, which they take away, and a column of GitHub's wiki
+that said nothing but "WAV". This project's own scripts stay here, and work as before.
+
+**The common way was tried by others.** Readers who had nothing but the guide prepared copies of two other projects,
+up to the push. What stopped them is mended in the guide and in the tools.
+
+**Documents left as they are.**
+
+- none of those that tell how the project is published; the others do not speak of it.
+
 ## Rules for the sources (stages 3 to 5)
 
 From the kit's workflow: the compiler as shipped (agbcc, and agbcc_arm

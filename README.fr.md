@@ -2,6 +2,11 @@
 
 *[English version](README.md)*
 
+Cette décompilation a été faite en pensant au développement sur GBA : construire une documentation et un wiki, et
+apprendre de tout le travail contenu dans ce jeu, pour faire nos propres homebrews et nos propres jeux avec de bons
+systèmes. Venez dire bonjour sur notre [serveur Discord](https://discord.gg/UAmhDExrK8), où nous travaillons à
+toujours améliorer ce qu'on peut faire sur GBA avec les outils modernes, y compris l'aide de l'IA.
+
 Le jeu Game Boy Advance de 2004, réécrit en sources lisibles qui **reconstruisent la cartouche octet pour octet**. Ce
 dépôt permet trois choses :
 
