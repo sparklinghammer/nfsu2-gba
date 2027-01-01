@@ -8,36 +8,36 @@
 <nav class="side" aria-label="Navigation du wiki">
 <a class="brand" href="index.html">NFSU2 GBA — wiki du moteur</a>
 <h2>Wiki</h2><ul>
-<li><a href="index.html"><span>Accueil</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="index.html">Accueil</a></li>
 </ul>
 <h2>Moteur</h2><ul>
-<li><a href="engine-overview.html"><span>Vue d&#x27;ensemble et mémoire</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="engine-states.html"><span>États et écrans</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="engine-world.html"><span>Le monde : secteurs et piste</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="engine-entities.html"><span>Entités</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="engine-cars.html"><span>Voitures : état et habillage</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="engine-physics.html"><span>Physique des voitures</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="engine-opponents.html"><span>Adversaires et trafic</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="engine-rendering.html"><span>Rendu</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="engine-hud.html"><span>HUD et affichage de course</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="engine-audio.html"><span>Pilote audio</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="engine-link.html"><span>Jeu en lien</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="engine-career.html"><span>Carrière, profil et sauvegarde</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="engine-front-end.html"><span>Front end, titre et générique</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="engine-libraries.html"><span>Bibliothèques</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-overview.html">Vue d&#x27;ensemble et mémoire</a></li>
+<li><a href="engine-states.html">États et écrans</a></li>
+<li><a href="engine-world.html">Le monde : secteurs et piste</a></li>
+<li><a href="engine-entities.html">Entités</a></li>
+<li><a href="engine-cars.html">Voitures : état et habillage</a></li>
+<li><a href="engine-physics.html">Physique des voitures</a></li>
+<li><a href="engine-opponents.html">Adversaires et trafic</a></li>
+<li><a href="engine-rendering.html">Rendu</a></li>
+<li><a href="engine-hud.html">HUD et affichage de course</a></li>
+<li><a href="engine-audio.html">Pilote audio</a></li>
+<li><a href="engine-link.html">Jeu en lien</a></li>
+<li><a href="engine-career.html">Carrière, profil et sauvegarde</a></li>
+<li><a href="engine-front-end.html">Front end, titre et générique</a></li>
+<li><a href="engine-libraries.html">Bibliothèques</a></li>
 </ul>
 <h2>Assets</h2><ul>
-<li><a href="assets-models.html"><span>Modèles et textures</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="assets-tracks.html"><span>Circuits et cartes</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="assets-pictures.html"><span>Images et écrans</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="assets-text.html" aria-current="page"><span>Polices et texte</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="assets-audio.html"><span>Musiques et effets</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="assets-animations.html"><span>Animations et film-titre</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-models.html">Modèles et textures</a></li>
+<li><a href="assets-tracks.html">Circuits et cartes</a></li>
+<li><a href="assets-pictures.html">Images et écrans</a></li>
+<li><a href="assets-text.html" aria-current="page">Polices et texte</a></li>
+<li><a href="assets-audio.html">Musiques et effets</a></li>
+<li><a href="assets-animations.html">Animations et film-titre</a></li>
 </ul>
 <h2>Décompilation</h2><ul>
-<li><a href="rebuild-and-modify.html"><span>Reconstruire et modifier</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="hidden-content.html"><span>Contenu caché et version augmentée</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="progress.html"><span>Progression</span><span class="st st-genere">généré</span></a></li>
+<li><a href="rebuild-and-modify.html">Reconstruire et modifier</a></li>
+<li><a href="hidden-content.html">Contenu caché et version augmentée</a></li>
+<li><a href="progress.html">Progression</a></li>
 </ul>
 </nav>
 <!-- /wiki:nav -->
@@ -52,16 +52,16 @@
 <span><b>7 961</b>octets de texte non indexé</span>
 </div>
 
-<h2 id="table">La table à clés <span class="ev ev-read">lu</span></h2>
+<h2 id="table">La table à clés</h2>
 <p>À <code>rom:0x78714C</code>, 4 305 pointeurs : cinq banques de 861 — les clés <code>TEXT_*</code>, puis l'anglais, le français, l'italien et l'allemand. L'index d'une valeur est l'index de sa clé plus 861 par langue ; ce décalage est mesuré sur les clés qui nomment leur propre valeur, pas supposé. <code>Text_ResolveString</code> (<code>0x081079E8</code>) choisit la banque par <code>gLanguage</code> et donne la chaîne « manquante » à <code>0x0878B490</code> pour une traduction d'une lettre ou moins (voir <a href="engine-front-end.html#texte">Le texte à l'écran</a>).</p>
 <p>Export : <code>reports/strings_keyed.json</code> (local, non versionné), par <code>scripts/extract_strings.py --languages</code>. Les noms de peintures, par exemple, sont les clés <code>TEXT_UGBODY_PAINTS&lt;n&gt;</code>.</p>
 
-<h2 id="non-indexe">Le texte non indexé <span class="ev ev-read">lu</span></h2>
+<h2 id="non-indexe">Le texte non indexé</h2>
 <p>Les 7 961 octets à <code>rom:0x754F93</code> : douze noms de pilotes et la chaîne <code>INVALID LANGUAGE</code> (pointeurs à <code>0x78B4A4</code>), le générique en anglais, français et italien (l'allemand montre l'anglais), et 40 surnoms. Le premier octet d'une ligne du générique est son style, un décalage de palette (0 pour les noms, <code>0x10</code> pour les titres) ; les lignes légales ignorent le leur ; une ligne française n'a pas son chiffre et perd son guillemet. Export : <code>reports/strings_unkeyed.json</code> par <code>scripts/export_unkeyed_text.py</code>.</p>
 <div class="shots">
-<figure><img loading="lazy" src="../screenshots/credits_english_page02.png" alt="Générique anglais, page 2"><figcaption>Générique anglais, page 2. <span class="ev ev-emu">capture émulateur</span> EXP-0038</figcaption></figure>
-<figure><img loading="lazy" src="../screenshots/credits_french_page02.png" alt="Générique français, page 2"><figcaption>Générique français, page 2. <span class="ev ev-emu">capture émulateur</span> EXP-0038</figcaption></figure>
-<figure><img loading="lazy" src="../screenshots/credits_french_page57.png" alt="Générique français, page 57"><figcaption>Générique français, page 57. <span class="ev ev-emu">capture émulateur</span> EXP-0038</figcaption></figure>
+<figure><img loading="lazy" src="../screenshots/credits_english_page02.png" alt="Générique anglais, page 2"><figcaption>Générique anglais, page 2. EXP-0038</figcaption></figure>
+<figure><img loading="lazy" src="../screenshots/credits_french_page02.png" alt="Générique français, page 2"><figcaption>Générique français, page 2. EXP-0038</figcaption></figure>
+<figure><img loading="lazy" src="../screenshots/credits_french_page57.png" alt="Générique français, page 57"><figcaption>Générique français, page 57. EXP-0038</figcaption></figure>
 </div>
 
 <h2 id="polices">Les polices</h2>
@@ -73,6 +73,6 @@
 <p class="source">Sources : overview §4 « Text », model spec §8eg, §8em, §8eq ; <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/specs/NFSU2_TEXT_AND_EVENTS.md">specs/NFSU2_TEXT_AND_EVENTS.md</a> §1. Le wiki ne recopie pas le texte du jeu : il renvoie aux exports locaux.</p>
 
 <!-- wiki:auto footer -->
-<footer><p>Blocs générés par <code>scripts/build_wiki.py build</code> depuis output/code_map.json (carte du 2027-01-01 06:58 UTC), le journal de décompilation, STATUS.md et les manifestes d'assets. Le texte hors des blocs est rédigé à la main d'après <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a> et les specs ; en cas de désaccord, ces documents font foi.</p><p>Les images, sons et modèles sont extraits de la cartouche et restent locaux (dossiers non versionnés) ; voir <a href="index.html#regenerer">comment les régénérer</a>.</p></footer>
+<footer><p>Blocs générés par <code>scripts/build_wiki.py build</code> depuis output/code_map.json (carte du 2027-01-01 08:37 UTC), le journal de décompilation, STATUS.md et les manifestes d'assets. Le texte hors des blocs est rédigé à la main d'après <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a> et les specs ; en cas de désaccord, ces documents font foi.</p><p>Les images, sons et modèles sont extraits de la cartouche et restent locaux (dossiers non versionnés) ; voir <a href="index.html#regenerer">comment les régénérer</a>.</p></footer>
 <!-- /wiki:auto footer -->
 </main></div></body></html>

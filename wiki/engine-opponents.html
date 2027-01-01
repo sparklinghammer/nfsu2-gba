@@ -8,36 +8,36 @@
 <nav class="side" aria-label="Wiki navigation">
 <a class="brand" href="index.html">NFSU2 GBA — engine wiki</a>
 <h2>Wiki</h2><ul>
-<li><a href="index.html"><span>Home</span><span class="st st-redige">written</span></a></li>
+<li><a href="index.html">Home</a></li>
 </ul>
 <h2>Engine</h2><ul>
-<li><a href="engine-overview.html"><span>Overview and memory</span><span class="st st-redige">written</span></a></li>
-<li><a href="engine-states.html"><span>States and screens</span><span class="st st-redige">written</span></a></li>
-<li><a href="engine-world.html"><span>The world: sectors and track</span><span class="st st-redige">written</span></a></li>
-<li><a href="engine-entities.html"><span>Entities</span><span class="st st-redige">written</span></a></li>
-<li><a href="engine-cars.html"><span>Cars: state and dressing</span><span class="st st-redige">written</span></a></li>
-<li><a href="engine-physics.html"><span>Car physics</span><span class="st st-redige">written</span></a></li>
-<li><a href="engine-opponents.html" aria-current="page"><span>Opponents and traffic</span><span class="st st-redige">written</span></a></li>
-<li><a href="engine-rendering.html"><span>Rendering</span><span class="st st-redige">written</span></a></li>
-<li><a href="engine-hud.html"><span>HUD and race display</span><span class="st st-redige">written</span></a></li>
-<li><a href="engine-audio.html"><span>Sound driver</span><span class="st st-redige">written</span></a></li>
-<li><a href="engine-link.html"><span>Link play</span><span class="st st-redige">written</span></a></li>
-<li><a href="engine-career.html"><span>Career, profile and save</span><span class="st st-redige">written</span></a></li>
-<li><a href="engine-front-end.html"><span>Front end, title and credits</span><span class="st st-redige">written</span></a></li>
-<li><a href="engine-libraries.html"><span>Libraries</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-overview.html">Overview and memory</a></li>
+<li><a href="engine-states.html">States and screens</a></li>
+<li><a href="engine-world.html">The world: sectors and track</a></li>
+<li><a href="engine-entities.html">Entities</a></li>
+<li><a href="engine-cars.html">Cars: state and dressing</a></li>
+<li><a href="engine-physics.html">Car physics</a></li>
+<li><a href="engine-opponents.html" aria-current="page">Opponents and traffic</a></li>
+<li><a href="engine-rendering.html">Rendering</a></li>
+<li><a href="engine-hud.html">HUD and race display</a></li>
+<li><a href="engine-audio.html">Sound driver</a></li>
+<li><a href="engine-link.html">Link play</a></li>
+<li><a href="engine-career.html">Career, profile and save</a></li>
+<li><a href="engine-front-end.html">Front end, title and credits</a></li>
+<li><a href="engine-libraries.html">Libraries</a></li>
 </ul>
 <h2>Assets</h2><ul>
-<li><a href="assets-models.html"><span>Models and textures</span><span class="st st-redige">written</span></a></li>
-<li><a href="assets-tracks.html"><span>Tracks and maps</span><span class="st st-redige">written</span></a></li>
-<li><a href="assets-pictures.html"><span>Pictures and screens</span><span class="st st-redige">written</span></a></li>
-<li><a href="assets-text.html"><span>Fonts and text</span><span class="st st-redige">written</span></a></li>
-<li><a href="assets-audio.html"><span>Music and effects</span><span class="st st-redige">written</span></a></li>
-<li><a href="assets-animations.html"><span>Animations and title film</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-models.html">Models and textures</a></li>
+<li><a href="assets-tracks.html">Tracks and maps</a></li>
+<li><a href="assets-pictures.html">Pictures and screens</a></li>
+<li><a href="assets-text.html">Fonts and text</a></li>
+<li><a href="assets-audio.html">Music and effects</a></li>
+<li><a href="assets-animations.html">Animations and title film</a></li>
 </ul>
 <h2>Decompilation</h2><ul>
-<li><a href="rebuild-and-modify.html"><span>Rebuild and modify</span><span class="st st-redige">written</span></a></li>
-<li><a href="hidden-content.html"><span>Hidden content and the augmented build</span><span class="st st-redige">written</span></a></li>
-<li><a href="progress.html"><span>Progress</span><span class="st st-genere">generated</span></a></li>
+<li><a href="rebuild-and-modify.html">Rebuild and modify</a></li>
+<li><a href="hidden-content.html">Hidden content and the augmented build</a></li>
+<li><a href="progress.html">Progress</a></li>
 </ul>
 </nav>
 <!-- /wiki:nav -->
@@ -46,7 +46,7 @@
 <h1>The opponents and the traffic</h1>
 <p class="intro">An opponent follows a line drawn in advance, aims at a point twenty to forty metres ahead and steers to it. It does not brake, change gear or try to overtake: the changes of lane at random and the catch-up are what gives the race its life.</p>
 
-<h2 id="trame">An opponent's frame <span class="ev ev-match">matched</span></h2>
+<h2 id="trame">An opponent's frame</h2>
 <ol>
 <li><code>Car_RunOnPath</code> (<code>entity_triggers.c</code>) is the routine of its type of entity; it calls <code>Car_FollowPath</code>.</li>
 <li><code>Car_FollowPath</code> (<code>track_walls.c</code>) chooses the point aimed at and the angle to it.</li>
@@ -54,7 +54,7 @@
 </ol>
 <p>The player's car follows the same path, driven the same way, once the race is over and in the demonstration.</p>
 
-<h2 id="visee">The point aimed at <span class="ev ev-match">matched</span></h2>
+<h2 id="visee">The point aimed at</h2>
 <ul>
 <li>The car's place is projected on the segment of the <a href="engine-world.html#chemin">path</a> it drives on.</li>
 <li>The point aimed at is that projection moved on by one second of the way: never less than 20 m, never more than 40.</li>
@@ -63,7 +63,7 @@
 <li>Within 7.5 m of the next point, the car goes on to the next segment.</li>
 </ul>
 
-<h2 id="raccourcis">The shortcuts <span class="ev ev-match">matched</span></h2>
+<h2 id="raccourcis">The shortcuts</h2>
 <p>A point of the path can hold a branch. The player is never led off. An opponent always comes back to the main line where the branch leads there; otherwise a random byte decides, by the career's level (<code>sBranchChances</code>):</p>
 <table>
 <tr><th>Level</th><th class="n">Threshold</th><th class="n">Chances of taking the shortcut</th></tr>
@@ -74,7 +74,7 @@
 <p>That level is the one of the <strong>last career race</strong> started, even in a custom race: just after switching on, the opponents take none. The same event gave its three rivals no shortcut, then 3, 4 and 3 with a level 3 left in memory.</p>
 <p>The car then takes the middle lane again. For one frame, as it enters the branch and as it leaves it, it aims a point further than its own.</p>
 
-<h2 id="voies">The lanes and the steering <span class="ev ev-read">read</span></h2>
+<h2 id="voies">The lanes and the steering</h2>
 <ul>
 <li>Five lanes, 0 to 4; 2 is the middle one.</li>
 <li>Above 23 km/h and within 45 degrees of its heading, the car changes lane every 122 to 129 frames, up or down by whether the race's counter is odd or even. At the edge it comes back inwards.</li>
@@ -86,11 +86,11 @@
 <li>A car stopped for too long is put back on the path: after 150 frames if the player cannot see it, after 250 in any case.</li>
 </ul>
 
-<h2 id="moteur">The engine <span class="ev ev-emu">observed (emulator)</span></h2>
+<h2 id="moteur">The engine</h2>
 <p>An opponent has no gearbox. Before the race <code>Race_BracketPhase</code> works out a force at twenty speeds, with the Golf GTI's engine (record 14) whatever the car, and the opponents' parts: one table serves them all; during the race its rims gain that table's value times the throttle (1.2 nearly always), the wheel's share, the event's scale and the catch-up.</p>
 <p><strong>The brakes are never used.</strong> The code brakes before a corner of the path, but above a speed that the corner sets; the sharpest of the 32 tracks sets it at 303 km/h. What stops an opponent is the player's car: at less than 4.8 m in front of it, its wheels are blocked (<code>Opponent_CheckCarsAhead</code>).</p>
 
-<h2 id="rattrapage">The catch-up <span class="ev ev-emu">observed (emulator)</span></h2>
+<h2 id="rattrapage">The catch-up</h2>
 <p>On a circuit and in a drag, <code>CatchUp_ScaleSpeed</code> first scales the force by the difficulty:</p>
 <table>
 <tr><th>Race</th><th class="n">EASY</th><th class="n">DEFAULT</th><th class="n">HARD</th></tr>
@@ -120,7 +120,7 @@
 </ul>
 <p><code>predict_opponents_drive.py</code> finds what the wheels gain, within 0.01 m/s, in 1,961 frames of 1,992 on a circuit and in 9,571 of 9,624 in six drags, at the three difficulties. In the others the gap with the player changes its step during the frame.</p>
 
-<h2 id="simulation">A race simulated outside the game <span class="ev ev-emu">observed (emulator)</span></h2>
+<h2 id="simulation">A race simulated outside the game</h2>
 <p><code>simulate_race.py</code> joins all of the above: the path, the lanes, the engine, the <a href="engine-physics.html">physics</a>, the walls, the shocks, the jumps, the laps, the places and the <a href="#trafic-regles">traffic</a>. It starts from the grid and is given by the game, recorded on mGBA, only the length of each frame, the first free entity and, for this table, the player's car. Nineteen races on eight tracks, with a light, medium or heavy traffic, give 87,332 frames of opponents:</p>
 <table>
 <tr><th>Started again from the game each frame</th><th>Found right</th></tr>
@@ -150,18 +150,18 @@
 <p><strong>After the player's finish.</strong> From the frame after its finish the game lets the car go: it leaves the steering and the pedals alone, brakes, and reads the left arrow for the buttons until the screen has faded out, seven or eight frames later. The model does the same. Played to the end with <code>--whole</code>, six circuits (18,564 frames, four with traffic) and three drags stay exact to their last frame, the opponents rolling on after their own finish included (33,965 car-frames).</p>
 <p><strong>The title film's car.</strong> The title puts the player's car on the stadium's path as an entity of type 41, driven by the opponents' routine, but in the menus' world (<code>gWorldIsRace</code> clear). Four things change there: the drive runs twice a frame, with half a step each time; a sharp bend is taken slower (<code>0xB0000</code> instead of <code>0x1B0000</code>); the push on the wheels is sixteen times weaker; the body runs on the player's four wheels (<code>Car_RunPhysics</code>), pulled by <code>gBodyPull</code>, and is not laid back on the ground. The model does the same: over three runs of the film, 1,606 frames, every field of the car is the game's (<code>probe_title_car.py</code>).</p>
 
-<h2 id="qui">Who races <span class="ev ev-read">read</span></h2>
+<h2 id="qui">Who races</h2>
 <p>The race's seed draws one group of three opponents out of six (<code>Race_SetUpCars</code>); each has its car and its paint in <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/data/opponents.c"><code>opponents.c</code></a>. A career event adds a scale to their force and their parts' level: see <a href="engine-career.html#table-epreuves">the eighty events</a>. A quick race sets that scale to 0.44.</p>
 
-<h2 id="trafic">The traffic <span class="ev ev-match">matched</span></h2>
+<h2 id="trafic">The traffic</h2>
 <!-- wiki:auto table-traffic -->
 <div class="scroll"><table><thead><tr><th>Traffic</th><th class="n">Vehicles at once</th><th class="n">Reach of a spawn point</th><th class="n">Frames between two vehicles</th></tr></thead><tbody><tr><td>none</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr><tr><td>light</td><td class="n">4</td><td class="n">1300</td><td class="n">80</td></tr><tr><td>medium</td><td class="n">6</td><td class="n">1300</td><td class="n">50</td></tr><tr><td>heavy</td><td class="n">8</td><td class="n">1300</td><td class="n">30</td></tr></tbody></table></div>
 <!-- /wiki:auto table-traffic -->
 <p>A spawn point within reach of the player puts a vehicle at the start of its segment. When no point is in reach and fewer than four vehicles are about, the player brings one onto the path itself, more than 64 m away, provided no vehicle is within 9.6 m of that place. A link race and a drift have no traffic. The career's drags all have light traffic: the points' reach is doubled there, from 115 to 163 m, and the player brings no vehicle.</p>
-<p><strong>Four sleeping points</strong> <span class="ev ev-emu">observed (emulator)</span>: one in Old City, one in Archway, two in the reversed Fairground Drag. They lack the bit that would run them every frame; only the renderer runs them, when their sector is drawn. So they bring vehicles only while the player looks their way.</p>
+<p><strong>Four sleeping points</strong>: one in Old City, one in Archway, two in the reversed Fairground Drag. They lack the bit that would run them every frame; only the renderer runs them, when their sector is drawn. So they bring vehicles only while the player looks their way.</p>
 <p>Seven vehicles: ambulance, bus, saloon, fire engine, hatchback, delivery van, pick-up (<a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/data/drift_traffic.c"><code>drift_traffic.c</code></a>). <code>Traffic_RunVehicle</code> is kept as <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/asm/traffic_run_vehicle.s">commented assembly</a>.</p>
 
-<h3 id="trafic-regles">What the vehicles do <span class="ev ev-emu">observed (emulator)</span></h3>
+<h3 id="trafic-regles">What the vehicles do</h3>
 <ul>
 <li><strong>A metre a frame.</strong> A vehicle moves by a fixed length each frame, half of it when it comes from a point of type 45. At 23 frames a game second this makes 83 km/h; it slows down when the game does, unlike the cars.</li>
 <li><strong>It never speeds up.</strong> The code has steps for it, but sets the speed back each frame: a step lasts one frame only.</li>
@@ -185,10 +185,10 @@
 
 <h2 id="fichiers-c">C files on this subject</h2>
 <!-- wiki:auto cfiles -->
-<p><strong>8</strong> C file(s), <strong>7,400</strong> bytes, <strong>29</strong> matched functions on this subject <span class="ev ev-match">matched</span>. Each file compiles to bytes identical to the cartridge.</p><div class="scroll"><table><thead><tr><th>File</th><th>Range (bus)</th><th class="n">Bytes</th><th class="n">Functions</th><th>Subject</th></tr></thead><tbody><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/ai_driver.c"><code>ai_driver.c</code></a></td><td><code>0x081045D0..0x081047F4</code></td><td class="n">548</td><td class="n">1</td><td>an opponent&#x27;s drive force held back when the car followed or a car ahead stands near (<code>Opponent_CheckCarsAhead</code>)</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/catch_up.c"><code>catch_up.c</code></a></td><td><code>0x081047F4..0x08104B80</code></td><td class="n">908</td><td class="n">2</td><td>the opponents&#x27; catch-up, the drive force table</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/traffic.c"><code>traffic.c</code></a></td><td><code>0x08119284..0x08119BA8</code></td><td class="n">2,340</td><td class="n">5</td><td>the traffic&#x27;s level set, the vehicles the player brings, the two spawn points, and the spawner (<code>Traffic_Spawn</code>: a vehicle put on the path past the player&#x27;s sight or at a spawn point, unless a car or another vehicle is near)</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/traffic_car.c"><code>traffic_car.c</code></a></td><td><code>0x08130B90..0x08130E38</code></td><td class="n">680</td><td class="n">2</td><td>a traffic car driven ahead, and an entity stepped along its path</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/traffic_sector.c"><code>traffic_sector.c</code></a></td><td><code>0x0811A3C8..0x0811A4FC</code></td><td class="n">308</td><td class="n">2</td><td>the sector holding the search place, a path&#x27;s point index wrapped</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/traffic_tests.c"><code>traffic_tests.c</code></a></td><td><code>0x0811A4FC..0x0811A628</code></td><td class="n">300</td><td class="n">11</td><td>near a racing car, vehicles to their routine, the row of bit tests, five empty hooks and one answering 0</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/track_walls.c"><code>track_walls.c</code></a></td><td><code>0x08130434..0x08130B90</code></td><td class="n">1,884</td><td class="n">3</td><td>a sector&#x27;s walls, the path stepper, a driven car led along the path</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/entity_triggers.c"><code>entity_triggers.c</code></a></td><td><code>0x0812CED4..0x0812D084</code></td><td class="n">432</td><td class="n">3</td><td>three entity routines: a proximity trigger, a set-up, a car</td></tr></tbody></table></div>
+<p><strong>8</strong> C file(s), <strong>7,400</strong> bytes, <strong>29</strong> matched functions on this subject. Each file compiles to bytes identical to the cartridge.</p><div class="scroll"><table><thead><tr><th>File</th><th>Range (bus)</th><th class="n">Bytes</th><th class="n">Functions</th><th>Subject</th></tr></thead><tbody><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/ai_driver.c"><code>ai_driver.c</code></a></td><td><code>0x081045D0..0x081047F4</code></td><td class="n">548</td><td class="n">1</td><td>an opponent&#x27;s drive force held back when the car followed or a car ahead stands near (<code>Opponent_CheckCarsAhead</code>)</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/catch_up.c"><code>catch_up.c</code></a></td><td><code>0x081047F4..0x08104B80</code></td><td class="n">908</td><td class="n">2</td><td>the opponents&#x27; catch-up, the drive force table</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/traffic.c"><code>traffic.c</code></a></td><td><code>0x08119284..0x08119BA8</code></td><td class="n">2,340</td><td class="n">5</td><td>the traffic&#x27;s level set, the vehicles the player brings, the two spawn points, and the spawner (<code>Traffic_Spawn</code>: a vehicle put on the path past the player&#x27;s sight or at a spawn point, unless a car or another vehicle is near)</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/traffic_car.c"><code>traffic_car.c</code></a></td><td><code>0x08130B90..0x08130E38</code></td><td class="n">680</td><td class="n">2</td><td>a traffic car driven ahead, and an entity stepped along its path</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/traffic_sector.c"><code>traffic_sector.c</code></a></td><td><code>0x0811A3C8..0x0811A4FC</code></td><td class="n">308</td><td class="n">2</td><td>the sector holding the search place, a path&#x27;s point index wrapped</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/traffic_tests.c"><code>traffic_tests.c</code></a></td><td><code>0x0811A4FC..0x0811A628</code></td><td class="n">300</td><td class="n">11</td><td>near a racing car, vehicles to their routine, the row of bit tests, five empty hooks and one answering 0</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/track_walls.c"><code>track_walls.c</code></a></td><td><code>0x08130434..0x08130B90</code></td><td class="n">1,884</td><td class="n">3</td><td>a sector&#x27;s walls, the path stepper, a driven car led along the path</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/entity_triggers.c"><code>entity_triggers.c</code></a></td><td><code>0x0812CED4..0x0812D084</code></td><td class="n">432</td><td class="n">3</td><td>three entity routines: a proximity trigger, a set-up, a car</td></tr></tbody></table></div>
 <!-- /wiki:auto cfiles -->
 
 <!-- wiki:auto footer -->
-<footer><p>Blocks generated by <code>scripts/build_wiki.py build</code> from output/code_map.json (map of 2027-01-01 06:58 UTC), the decompilation log, STATUS.md and the asset manifests. The text around the blocks is written by hand from <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a> and the specs; where they disagree, those documents decide.</p><p>Images, sounds and models are extracted from the cartridge and stay local (untracked folders); see <a href="index.html#regenerer">how to regenerate them</a>.</p></footer>
+<footer><p>Blocks generated by <code>scripts/build_wiki.py build</code> from output/code_map.json (map of 2027-01-01 08:37 UTC), the decompilation log, STATUS.md and the asset manifests. The text around the blocks is written by hand from <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a> and the specs; where they disagree, those documents decide.</p><p>Images, sounds and models are extracted from the cartridge and stay local (untracked folders); see <a href="index.html#regenerer">how to regenerate them</a>.</p></footer>
 <!-- /wiki:auto footer -->
 </main></div></body></html>

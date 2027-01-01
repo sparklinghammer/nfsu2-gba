@@ -29866,6 +29866,32 @@ up to the push. What stopped them is mended in the guide and in the tools.
 
 - none of those that tell how the project is published; the others do not speak of it.
 
+## Stage 5, batch 721: the wiki's pages without badges (2027-01-01)
+
+**Questions and coverage.**
+
+none: None answered or opened. Q2 and Q3 stay set aside by the owner. No row of the coverage changes.
+
+No byte of the rebuilt cartridge changes. The owner asked, on 2027-01-01, for the badges to leave the wiki: "matched",
+"read", "observed (emulator)", "to do" after a sentence, a title or a caption, and "written" beside each page of the
+menu. They stood everywhere, said the same thing on each line, and hid the text.
+
+**What left.** Every badge of the 48 pages, the legend of the home page, the state of the pages in the menu and on the
+cards of the home page, and the label "To do." of three boxes, whose sentences stay. The blocks that `build_wiki.py`
+writes give none any more, and the register of the pages holds no word for them.
+
+**What was said by a badge alone is said by the sentence.** The colours of car 2's atlas are those of a race capture;
+the view and the light of a map's picture are the export's; the code of the physics is C that gives the cartridge's
+bytes, or commented assembly. The evidence has not moved: it is in the specs, the engine page and the code map, which
+the pages link to.
+
+**The rule is every project's.** The kit's wiki guide, its models and its tools follow it: `wiki.py unmark` takes the
+badges out of an older wiki.
+
+**Documents left as they are.**
+
+- none: no other document speaks of the badges.
+
 ## Rules for the sources (stages 3 to 5)
 
 From the kit's workflow: the compiler as shipped (agbcc, and agbcc_arm

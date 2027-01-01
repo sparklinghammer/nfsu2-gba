@@ -25,11 +25,9 @@ nav.side .brand{display:block;color:var(--accent);font-weight:700;letter-spacing
 nav.side h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:0;margin:18px 0 6px;padding:0}
 nav.side ul{list-style:none;margin:0;padding:0}
 nav.side li{margin:0}
-nav.side a{display:flex;justify-content:space-between;gap:8px;padding:4px 8px;border-radius:6px;color:#d7e2ea;text-decoration:none;font-size:14px}
+nav.side a{display:block;padding:4px 8px;border-radius:6px;color:#d7e2ea;text-decoration:none;font-size:14px}
 nav.side a:hover{background:#18222c}
 nav.side a[aria-current="page"]{background:#24313d;color:#fff;box-shadow:inset 3px 0 0 var(--accent)}
-nav.side .st{flex:none;font-size:10px;padding:1px 6px;border-radius:9px;align-self:center;border:1px solid currentColor}
-.st-redige{color:var(--match)}.st-partiel{color:var(--reading)}.st-a-completer{color:var(--todo)}.st-genere{color:var(--read)}
 main{max-width:1180px;padding:36px 40px 60px;width:100%}
 .eyebrow{color:var(--accent);letter-spacing:.12em;font-weight:700;font-size:13px}
 .intro{max-width:880px;color:var(--muted);font-size:17px}
@@ -57,18 +55,13 @@ table{width:100%;border-collapse:collapse;margin:10px 0}
 th,td{text-align:left;border-bottom:1px solid var(--line);padding:8px 10px;vertical-align:top;font-size:14px}
 th{color:#fff;background:#18212a}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.notice,.todo,.source{border-left:4px solid var(--accent);padding:10px 18px;background:var(--panel);margin:18px 0;border-radius:0 8px 8px 0}
-.todo{border-color:var(--todo)}
-.todo>strong:first-child{color:var(--todo)}
+.notice,.source{border-left:4px solid var(--accent);padding:10px 18px;background:var(--panel);margin:18px 0;border-radius:0 8px 8px 0}
 .source{border-color:var(--read);font-size:14px;color:var(--muted)}
 details{margin:12px 0}
 summary{cursor:pointer;color:var(--accent)}
 audio{width:min(100%,360px);height:36px}
 .track{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin:12px 0}
 .track h3{margin:0 0 4px}
-.ev{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:0 7px;border-radius:9px;border:1px solid currentColor;vertical-align:1px;white-space:nowrap}
-figcaption .ev{white-space:normal}
-.ev-match{color:var(--match)}.ev-read{color:var(--read)}.ev-reading{color:var(--reading)}.ev-emu{color:var(--emu)}.ev-recon{color:var(--recon)}.ev-todo{color:var(--todo)}
 .bar{height:12px;background:#0c1116;border:1px solid var(--line);border-radius:7px;overflow:hidden;margin:6px 0 2px}
 .bar>i{display:block;height:100%;background:linear-gradient(90deg,#3aa86b,var(--match))}
 .diagram{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto}
@@ -92,7 +85,6 @@ main,nav.side{min-width:0}
   nav.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 16px}
   nav.side ul{display:flex;flex-wrap:wrap;gap:4px}
   nav.side a{padding:3px 8px;background:#151d25}
-  nav.side .st{display:none}
   main{padding:20px 16px 40px}
   .layers div{grid-template-columns:minmax(0,1fr)}
   .layers span{overflow-wrap:anywhere}

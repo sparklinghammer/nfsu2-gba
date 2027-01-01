@@ -8,46 +8,28 @@
     "fr": "NFSU2 GBA — wiki du moteur",
     "en": "NFSU2 GBA — engine wiki"
   },
-  "statuses": {
-    "redige": {
-      "fr": "rédigé",
-      "en": "written"
-    },
-    "partiel": {
-      "fr": "partiel",
-      "en": "partial"
-    },
-    "a-completer": {
-      "fr": "à compléter",
-      "en": "to do"
-    },
-    "genere": {
-      "fr": "généré",
-      "en": "generated"
-    }
-  },
   "music_labels": {
     "fr": {
-      "0": "Une des sept musiques de course (0 à 6), tirée au hasard (aucun menu de la cartouche ne permet de la choisir). <span class=\"ev ev-read\">lu</span>",
-      "1": "Une des sept musiques de course (0 à 6), tirée au hasard (aucun menu de la cartouche ne permet de la choisir). <span class=\"ev ev-read\">lu</span>",
-      "2": "Une des sept musiques de course (0 à 6), tirée au hasard (aucun menu de la cartouche ne permet de la choisir), sur un seul canal. <span class=\"ev ev-read\">lu</span>",
-      "3": "Une des musiques de course, et celle du film du titre. <span class=\"ev ev-emu\">observé (émulateur)</span> : corrélation d'enveloppe +0,74 contre +0,42 pour la suivante.",
-      "4": "Une des sept musiques de course (0 à 6), tirée au hasard (aucun menu de la cartouche ne permet de la choisir). <span class=\"ev ev-read\">lu</span>",
-      "5": "Une des sept musiques de course (0 à 6), tirée au hasard (aucun menu de la cartouche ne permet de la choisir). <span class=\"ev ev-read\">lu</span>",
-      "6": "Une des sept musiques de course (0 à 6), tirée au hasard (aucun menu de la cartouche ne permet de la choisir). <span class=\"ev ev-read\">lu</span>",
-      "7": "Les menus, le garage et la pause : le seul module à huit canaux, joué à 21 024 Hz (les autres à 10 512 Hz). <span class=\"ev ev-read\">lu</span>",
-      "8": "L'écran des résultats, quand un record est battu. <span class=\"ev ev-read\">lu</span>"
+      "0": "Une des sept musiques de course (0 à 6), tirée au hasard (aucun menu de la cartouche ne permet de la choisir).",
+      "1": "Une des sept musiques de course (0 à 6), tirée au hasard (aucun menu de la cartouche ne permet de la choisir).",
+      "2": "Une des sept musiques de course (0 à 6), tirée au hasard (aucun menu de la cartouche ne permet de la choisir), sur un seul canal.",
+      "3": "Une des musiques de course, et celle du film du titre : corrélation d'enveloppe +0,74 contre +0,42 pour la suivante.",
+      "4": "Une des sept musiques de course (0 à 6), tirée au hasard (aucun menu de la cartouche ne permet de la choisir).",
+      "5": "Une des sept musiques de course (0 à 6), tirée au hasard (aucun menu de la cartouche ne permet de la choisir).",
+      "6": "Une des sept musiques de course (0 à 6), tirée au hasard (aucun menu de la cartouche ne permet de la choisir).",
+      "7": "Les menus, le garage et la pause : le seul module à huit canaux, joué à 21 024 Hz (les autres à 10 512 Hz).",
+      "8": "L'écran des résultats, quand un record est battu."
     },
     "en": {
-      "0": "One of the seven races' pieces (0 to 6), drawn at random (no menu of the cartridge chooses it). <span class=\"ev ev-read\">read</span>",
-      "1": "One of the seven races' pieces (0 to 6), drawn at random (no menu of the cartridge chooses it). <span class=\"ev ev-read\">read</span>",
-      "2": "One of the seven races' pieces (0 to 6), drawn at random (no menu of the cartridge chooses it), on one channel. <span class=\"ev ev-read\">read</span>",
-      "3": "One of the races' pieces, and the title film's. <span class=\"ev ev-emu\">observed (emulator)</span>: envelope correlation +0.74 against +0.42 for the runner-up.",
-      "4": "One of the seven races' pieces (0 to 6), drawn at random (no menu of the cartridge chooses it). <span class=\"ev ev-read\">read</span>",
-      "5": "One of the seven races' pieces (0 to 6), drawn at random (no menu of the cartridge chooses it). <span class=\"ev ev-read\">read</span>",
-      "6": "One of the seven races' pieces (0 to 6), drawn at random (no menu of the cartridge chooses it). <span class=\"ev ev-read\">read</span>",
-      "7": "The menus, the garage and the pause: the only eight-channel module, played at 21,024 Hz (the others at 10,512 Hz). <span class=\"ev ev-read\">read</span>",
-      "8": "The results screen, when a record is beaten. <span class=\"ev ev-read\">read</span>"
+      "0": "One of the seven races' pieces (0 to 6), drawn at random (no menu of the cartridge chooses it).",
+      "1": "One of the seven races' pieces (0 to 6), drawn at random (no menu of the cartridge chooses it).",
+      "2": "One of the seven races' pieces (0 to 6), drawn at random (no menu of the cartridge chooses it), on one channel.",
+      "3": "One of the races' pieces, and the title film's: envelope correlation +0.74 against +0.42 for the runner-up.",
+      "4": "One of the seven races' pieces (0 to 6), drawn at random (no menu of the cartridge chooses it).",
+      "5": "One of the seven races' pieces (0 to 6), drawn at random (no menu of the cartridge chooses it).",
+      "6": "One of the seven races' pieces (0 to 6), drawn at random (no menu of the cartridge chooses it).",
+      "7": "The menus, the garage and the pause: the only eight-channel module, played at 21,024 Hz (the others at 10,512 Hz).",
+      "8": "The results screen, when a record is beaten."
     }
   },
   "sections": [
@@ -59,8 +41,8 @@
   "pages": [
     {"file": "index.html", "section": "accueil", "status": "redige",
      "title": {"fr": "Accueil", "en": "Home"},
-     "summary": {"fr": "Identité de la cartouche, chiffres clés, plan du wiki et niveaux de preuve.",
-                 "en": "The cartridge's identity, key figures, the wiki's map and the evidence levels."},
+     "summary": {"fr": "Identité de la cartouche, chiffres clés, et plan du wiki.",
+                 "en": "The cartridge's identity, key figures and the wiki's map."},
      "c_files": []},
     {"file": "engine-overview.html", "section": "moteur", "status": "redige",
      "title": {"fr": "Vue d'ensemble et mémoire", "en": "Overview and memory"},

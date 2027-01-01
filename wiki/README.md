@@ -127,10 +127,8 @@ Committed: the HTML pages, `style.css`, `media.js`, `garage3d.css`, `garage3d.js
 `wiki.json`, this file and `.gitignore`. The generated blocks are committed too, so the wiki reads
 correctly from a fresh checkout; rerun `build` before committing.
 
-## Evidence words
+## No badges
 
-The pages keep the project's distinctions: *apparié* (matched C, identical
-bytes), *lu* (read from a listing, data or capture), *lecture* (an
-interpretation from the shape of the code), *observé (émulateur)* (mGBA, not
-a console), *reconstruction* (exports, renders, presentation palettes) and
-*à compléter* (what is known and what is missing, nothing invented).
+A sentence carries no badge of its evidence or of its state, and the menu none of its
+pages' status (the owner's decision of 2027-01-01): a page says in its own words what is
+known and what was not checked, and links to the document that proves it.

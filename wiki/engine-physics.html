@@ -8,43 +8,43 @@
 <nav class="side" aria-label="Wiki navigation">
 <a class="brand" href="index.html">NFSU2 GBA — engine wiki</a>
 <h2>Wiki</h2><ul>
-<li><a href="index.html"><span>Home</span><span class="st st-redige">written</span></a></li>
+<li><a href="index.html">Home</a></li>
 </ul>
 <h2>Engine</h2><ul>
-<li><a href="engine-overview.html"><span>Overview and memory</span><span class="st st-redige">written</span></a></li>
-<li><a href="engine-states.html"><span>States and screens</span><span class="st st-redige">written</span></a></li>
-<li><a href="engine-world.html"><span>The world: sectors and track</span><span class="st st-redige">written</span></a></li>
-<li><a href="engine-entities.html"><span>Entities</span><span class="st st-redige">written</span></a></li>
-<li><a href="engine-cars.html"><span>Cars: state and dressing</span><span class="st st-redige">written</span></a></li>
-<li><a href="engine-physics.html" aria-current="page"><span>Car physics</span><span class="st st-redige">written</span></a></li>
-<li><a href="engine-opponents.html"><span>Opponents and traffic</span><span class="st st-redige">written</span></a></li>
-<li><a href="engine-rendering.html"><span>Rendering</span><span class="st st-redige">written</span></a></li>
-<li><a href="engine-hud.html"><span>HUD and race display</span><span class="st st-redige">written</span></a></li>
-<li><a href="engine-audio.html"><span>Sound driver</span><span class="st st-redige">written</span></a></li>
-<li><a href="engine-link.html"><span>Link play</span><span class="st st-redige">written</span></a></li>
-<li><a href="engine-career.html"><span>Career, profile and save</span><span class="st st-redige">written</span></a></li>
-<li><a href="engine-front-end.html"><span>Front end, title and credits</span><span class="st st-redige">written</span></a></li>
-<li><a href="engine-libraries.html"><span>Libraries</span><span class="st st-redige">written</span></a></li>
+<li><a href="engine-overview.html">Overview and memory</a></li>
+<li><a href="engine-states.html">States and screens</a></li>
+<li><a href="engine-world.html">The world: sectors and track</a></li>
+<li><a href="engine-entities.html">Entities</a></li>
+<li><a href="engine-cars.html">Cars: state and dressing</a></li>
+<li><a href="engine-physics.html" aria-current="page">Car physics</a></li>
+<li><a href="engine-opponents.html">Opponents and traffic</a></li>
+<li><a href="engine-rendering.html">Rendering</a></li>
+<li><a href="engine-hud.html">HUD and race display</a></li>
+<li><a href="engine-audio.html">Sound driver</a></li>
+<li><a href="engine-link.html">Link play</a></li>
+<li><a href="engine-career.html">Career, profile and save</a></li>
+<li><a href="engine-front-end.html">Front end, title and credits</a></li>
+<li><a href="engine-libraries.html">Libraries</a></li>
 </ul>
 <h2>Assets</h2><ul>
-<li><a href="assets-models.html"><span>Models and textures</span><span class="st st-redige">written</span></a></li>
-<li><a href="assets-tracks.html"><span>Tracks and maps</span><span class="st st-redige">written</span></a></li>
-<li><a href="assets-pictures.html"><span>Pictures and screens</span><span class="st st-redige">written</span></a></li>
-<li><a href="assets-text.html"><span>Fonts and text</span><span class="st st-redige">written</span></a></li>
-<li><a href="assets-audio.html"><span>Music and effects</span><span class="st st-redige">written</span></a></li>
-<li><a href="assets-animations.html"><span>Animations and title film</span><span class="st st-redige">written</span></a></li>
+<li><a href="assets-models.html">Models and textures</a></li>
+<li><a href="assets-tracks.html">Tracks and maps</a></li>
+<li><a href="assets-pictures.html">Pictures and screens</a></li>
+<li><a href="assets-text.html">Fonts and text</a></li>
+<li><a href="assets-audio.html">Music and effects</a></li>
+<li><a href="assets-animations.html">Animations and title film</a></li>
 </ul>
 <h2>Decompilation</h2><ul>
-<li><a href="rebuild-and-modify.html"><span>Rebuild and modify</span><span class="st st-redige">written</span></a></li>
-<li><a href="hidden-content.html"><span>Hidden content and the augmented build</span><span class="st st-redige">written</span></a></li>
-<li><a href="progress.html"><span>Progress</span><span class="st st-genere">generated</span></a></li>
+<li><a href="rebuild-and-modify.html">Rebuild and modify</a></li>
+<li><a href="hidden-content.html">Hidden content and the augmented build</a></li>
+<li><a href="progress.html">Progress</a></li>
 </ul>
 </nav>
 <!-- /wiki:nav -->
 <main id="contenu">
 <div class="eyebrow">ENGINE · PHYSICS</div>
 <h1>The cars' physics</h1>
-<p class="intro">A car is a <strong>rigid body</strong> on four springs: it has a mass, a momentum and a spin, and its tyres are what makes it go, turn and stop. All of this code is <span class="ev ev-match">matched</span> or kept as commented assembly; its units are known, and its figures were measured on the emulator. <span class="ev ev-emu">observed (emulator)</span></p>
+<p class="intro">A car is a <strong>rigid body</strong> on four springs: it has a mass, a momentum and a spin, and its tyres are what makes it go, turn and stop. All of this code is C that compiles to the cartridge's bytes, or kept as commented assembly; its units are known, and its figures were measured on the emulator.</p>
 
 <h2 id="unites">The units</h2>
 <p>80 of the world's units make a metre, and a place counts in 256ths of a unit. The y axis points down: to fall is to go towards positive y.</p>
@@ -113,7 +113,7 @@
 <li>the cars' turning counts for an 85th of what it should: only the speeds of the two centres matter.</li>
 </ul>
 
-<h2 id="mesures">What was measured <span class="ev ev-emu">observed (emulator)</span></h2>
+<h2 id="mesures">What was measured</h2>
 <p>Three scripts hold the model in metres, kilograms and newtons, work out each frame from the one before and compare with a race played on mGBA. The figures are what the car did over what the model says.</p>
 <div class="scroll"><table>
 <tr><th>Quantity</th><th class="n">Player</th><th class="n">Opponents</th></tr>
@@ -137,8 +137,8 @@
 <p>A port that wants the original's handling can take this file as it is; the next ones give the same rules in real units.</p>
 <p>A port can also start from <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/scripts/predict_car_motion.py"><code>predict_car_motion.py</code></a>, <code>predict_opponents_drive.py</code> and <code>predict_car_shocks.py</code>. <code>simulate_race.py</code> joins them and runs all the cars <a href="engine-opponents.html#simulation">outside the game</a>.</p>
 <p><strong>The lean on the screen.</strong> In a race <code>gSkipGrounding</code> (<code>0x03006158</code>) is set from the opening: the cars are not laid on their springs, and each is drawn with its body's rotation, the one the model works out to the unit. The springs stay as they were set up (six drifts, a circuit and a drag on mGBA). The state's two tilts are only read on the other branch, and the only routine that writes them is never called.</p>
-<p><strong>The springs the game never runs.</strong> <code>Car_SettleOnGround</code> is not the physics' suspension: it lays four body corners over four falling wheels, for the drawing. It runs only with the flag clear during the countdown or a frozen race, when the car is not driven, since the driving sets the flag again each frame. Every scene where the entities run (the races, the title) opens with the flag set, and the only one that clears it, the career's garage, runs no entity: on mGBA its words stay at their set-up values. <code>springs_model.py</code> follows the routine to the unit, and <code>probe_springs.py</code> makes the game run it by writing the flag and the phase: on twelve circuits the 2,388 frames compared are exact, slopes and wheels in the air included. <span class="ev ev-emu">observed (emulator)</span></p>
-<div class="todo"><strong>To do.</strong> A real console was not compared (<a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/STATUS.md#open-questions">question Q2</a>). The shocks with the traffic are on <a href="engine-opponents.html#trafic-regles">Opponents and traffic</a>.</div>
+<p><strong>The springs the game never runs.</strong> <code>Car_SettleOnGround</code> is not the physics' suspension: it lays four body corners over four falling wheels, for the drawing. It runs only with the flag clear during the countdown or a frozen race, when the car is not driven, since the driving sets the flag again each frame. Every scene where the entities run (the races, the title) opens with the flag set, and the only one that clears it, the career's garage, runs no entity: on mGBA its words stay at their set-up values. <code>springs_model.py</code> follows the routine to the unit, and <code>probe_springs.py</code> makes the game run it by writing the flag and the phase: on twelve circuits the 2,388 frames compared are exact, slopes and wheels in the air included.</p>
+<div class="notice">A real console was not compared (<a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/STATUS.md#open-questions">question Q2</a>). The shocks with the traffic are on <a href="engine-opponents.html#trafic-regles">Opponents and traffic</a>.</div>
 
 <h2 id="pieces">What a part gives</h2>
 <p>At each part's highest level, in per cent of the car as sold (<code>sPartPercents</code>, <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/data/car_tuning.c"><code>car_tuning.c</code></a>):</p>
@@ -150,10 +150,10 @@
 
 <h2 id="fichiers-c">C files on this subject</h2>
 <!-- wiki:auto cfiles -->
-<p><strong>12</strong> C file(s), <strong>12,880</strong> bytes, <strong>24</strong> matched functions on this subject <span class="ev ev-match">matched</span>. Each file compiles to bytes identical to the cartridge.</p><div class="scroll"><table><thead><tr><th>File</th><th>Range (bus)</th><th class="n">Bytes</th><th class="n">Functions</th><th>Subject</th></tr></thead><tbody><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/car_physics.c"><code>car_physics.c</code></a></td><td><code>0x0812A568..0x0812A9E0</code></td><td class="n">1,144</td><td class="n">2</td><td>the rigid body: two wheels&#x27; grip applied to it, its velocities from its momenta</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/car_frame.c"><code>car_frame.c</code></a></td><td><code>0x08129D9C..0x0812A424</code></td><td class="n">1,672</td><td class="n">1</td><td>a car&#x27;s frame of physics: each wheel&#x27;s depth under the track, its push along the ground&#x27;s normal, its grip against the slip and its spin; a landing&#x27;s sound and the best jump</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/car_bump.c"><code>car_bump.c</code></a></td><td><code>0x08127AB4..0x081281F8</code></td><td class="n">1,860</td><td class="n">2</td><td>two cars bumping: the impulse at the contact, velocities and spins, hit count, sound; the cars after one tested against it over a step</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/car_wall_push.c"><code>car_wall_push.c</code></a></td><td><code>0x081281F8..0x08128780</code></td><td class="n">1,416</td><td class="n">3</td><td>a car pushed off the walls&#x27; corners near its wheels, a car bounced off a wall (rigid body), the walls of a car&#x27;s node tested at a place</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/car_wall_hit.c"><code>car_wall_hit.c</code></a></td><td><code>0x08128780..0x081291C4</code></td><td class="n">2,628</td><td class="n">3</td><td>a car against the track and against another body: impulses, hit count, sound; an entity against every car</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/body_walls.c"><code>body_walls.c</code></a></td><td><code>0x081291C4..0x0812938C</code></td><td class="n">456</td><td class="n">1</td><td>a body (a thrown traffic vehicle) bounced off the walls of its node</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/body_math.c"><code>body_math.c</code></a></td><td><code>0x08129454..0x08129D9C</code></td><td class="n">2,376</td><td class="n">7</td><td>a bounce off a wall, quaternions and matrices, a vector made one long, a rigid body&#x27;s step and set-up</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/points_range.c"><code>points_range.c</code></a></td><td><code>0x0812938C..0x08129454</code></td><td class="n">200</td><td class="n">1</td><td>whether two moving points come within a range of each other (the nearest approach along the relative move)</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/wall_ahead.c"><code>wall_ahead.c</code></a></td><td><code>0x0812A424..0x0812A568</code></td><td class="n">324</td><td class="n">1</td><td>the first wall ahead of a car, among the nodes under its wheels</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/curve.c"><code>curve.c</code></a></td><td><code>0x08107480..0x081074EC</code></td><td class="n">108</td><td class="n">1</td><td>a curve read by interpolation</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/closing_speed.c"><code>closing_speed.c</code></a></td><td><code>0x08133044..0x081330EC</code></td><td class="n">168</td><td class="n">1</td><td>how fast two cars close on each other: a scale from their distance plus their relative velocity along the way between them</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/cars_push.c"><code>cars_push.c</code></a></td><td><code>0x081321C8..0x081323D8</code></td><td class="n">528</td><td class="n">1</td><td>the cars near one another pushed apart, their velocities along the way between them exchanged (nothing calls it)</td></tr></tbody></table></div>
+<p><strong>12</strong> C file(s), <strong>12,880</strong> bytes, <strong>24</strong> matched functions on this subject. Each file compiles to bytes identical to the cartridge.</p><div class="scroll"><table><thead><tr><th>File</th><th>Range (bus)</th><th class="n">Bytes</th><th class="n">Functions</th><th>Subject</th></tr></thead><tbody><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/car_physics.c"><code>car_physics.c</code></a></td><td><code>0x0812A568..0x0812A9E0</code></td><td class="n">1,144</td><td class="n">2</td><td>the rigid body: two wheels&#x27; grip applied to it, its velocities from its momenta</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/car_frame.c"><code>car_frame.c</code></a></td><td><code>0x08129D9C..0x0812A424</code></td><td class="n">1,672</td><td class="n">1</td><td>a car&#x27;s frame of physics: each wheel&#x27;s depth under the track, its push along the ground&#x27;s normal, its grip against the slip and its spin; a landing&#x27;s sound and the best jump</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/car_bump.c"><code>car_bump.c</code></a></td><td><code>0x08127AB4..0x081281F8</code></td><td class="n">1,860</td><td class="n">2</td><td>two cars bumping: the impulse at the contact, velocities and spins, hit count, sound; the cars after one tested against it over a step</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/car_wall_push.c"><code>car_wall_push.c</code></a></td><td><code>0x081281F8..0x08128780</code></td><td class="n">1,416</td><td class="n">3</td><td>a car pushed off the walls&#x27; corners near its wheels, a car bounced off a wall (rigid body), the walls of a car&#x27;s node tested at a place</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/car_wall_hit.c"><code>car_wall_hit.c</code></a></td><td><code>0x08128780..0x081291C4</code></td><td class="n">2,628</td><td class="n">3</td><td>a car against the track and against another body: impulses, hit count, sound; an entity against every car</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/body_walls.c"><code>body_walls.c</code></a></td><td><code>0x081291C4..0x0812938C</code></td><td class="n">456</td><td class="n">1</td><td>a body (a thrown traffic vehicle) bounced off the walls of its node</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/body_math.c"><code>body_math.c</code></a></td><td><code>0x08129454..0x08129D9C</code></td><td class="n">2,376</td><td class="n">7</td><td>a bounce off a wall, quaternions and matrices, a vector made one long, a rigid body&#x27;s step and set-up</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/points_range.c"><code>points_range.c</code></a></td><td><code>0x0812938C..0x08129454</code></td><td class="n">200</td><td class="n">1</td><td>whether two moving points come within a range of each other (the nearest approach along the relative move)</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/wall_ahead.c"><code>wall_ahead.c</code></a></td><td><code>0x0812A424..0x0812A568</code></td><td class="n">324</td><td class="n">1</td><td>the first wall ahead of a car, among the nodes under its wheels</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/curve.c"><code>curve.c</code></a></td><td><code>0x08107480..0x081074EC</code></td><td class="n">108</td><td class="n">1</td><td>a curve read by interpolation</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/closing_speed.c"><code>closing_speed.c</code></a></td><td><code>0x08133044..0x081330EC</code></td><td class="n">168</td><td class="n">1</td><td>how fast two cars close on each other: a scale from their distance plus their relative velocity along the way between them</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/cars_push.c"><code>cars_push.c</code></a></td><td><code>0x081321C8..0x081323D8</code></td><td class="n">528</td><td class="n">1</td><td>the cars near one another pushed apart, their velocities along the way between them exchanged (nothing calls it)</td></tr></tbody></table></div>
 <!-- /wiki:auto cfiles -->
 
 <!-- wiki:auto footer -->
-<footer><p>Blocks generated by <code>scripts/build_wiki.py build</code> from output/code_map.json (map of 2027-01-01 06:58 UTC), the decompilation log, STATUS.md and the asset manifests. The text around the blocks is written by hand from <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a> and the specs; where they disagree, those documents decide.</p><p>Images, sounds and models are extracted from the cartridge and stay local (untracked folders); see <a href="index.html#regenerer">how to regenerate them</a>.</p></footer>
+<footer><p>Blocks generated by <code>scripts/build_wiki.py build</code> from output/code_map.json (map of 2027-01-01 08:37 UTC), the decompilation log, STATUS.md and the asset manifests. The text around the blocks is written by hand from <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a> and the specs; where they disagree, those documents decide.</p><p>Images, sounds and models are extracted from the cartridge and stay local (untracked folders); see <a href="index.html#regenerer">how to regenerate them</a>.</p></footer>
 <!-- /wiki:auto footer -->
 </main></div></body></html>

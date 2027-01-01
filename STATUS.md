@@ -84,10 +84,8 @@ fair).
 
 ## Last verified
 
-2027-01-01, batch 720. Run on that date:
+2027-01-01, batch 721. Run on that date:
 
 - `scripts/close_batch.py check`: image identical, every test, the wiki's links, the documents, the catalogue, the
   doctor.
-- In a copy taken from GitHub, outside the kit: `python build.py`, `test`, `media`, `site`, `contents`, `modified` and
-  `augmented`, each to its end; `git status` stays empty.
-- Online: every page of the wiki, every link and picture answers.
+- The 48 pages compared with what they were: nothing else changed, and no sentence leans on a badge that is gone.

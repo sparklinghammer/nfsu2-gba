@@ -8,47 +8,47 @@
 <nav class="side" aria-label="Navigation du wiki">
 <a class="brand" href="index.html">NFSU2 GBA — wiki du moteur</a>
 <h2>Wiki</h2><ul>
-<li><a href="index.html"><span>Accueil</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="index.html">Accueil</a></li>
 </ul>
 <h2>Moteur</h2><ul>
-<li><a href="engine-overview.html"><span>Vue d&#x27;ensemble et mémoire</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="engine-states.html"><span>États et écrans</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="engine-world.html"><span>Le monde : secteurs et piste</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="engine-entities.html"><span>Entités</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="engine-cars.html"><span>Voitures : état et habillage</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="engine-physics.html"><span>Physique des voitures</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="engine-opponents.html"><span>Adversaires et trafic</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="engine-rendering.html"><span>Rendu</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="engine-hud.html" aria-current="page"><span>HUD et affichage de course</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="engine-audio.html"><span>Pilote audio</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="engine-link.html"><span>Jeu en lien</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="engine-career.html"><span>Carrière, profil et sauvegarde</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="engine-front-end.html"><span>Front end, titre et générique</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="engine-libraries.html"><span>Bibliothèques</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="engine-overview.html">Vue d&#x27;ensemble et mémoire</a></li>
+<li><a href="engine-states.html">États et écrans</a></li>
+<li><a href="engine-world.html">Le monde : secteurs et piste</a></li>
+<li><a href="engine-entities.html">Entités</a></li>
+<li><a href="engine-cars.html">Voitures : état et habillage</a></li>
+<li><a href="engine-physics.html">Physique des voitures</a></li>
+<li><a href="engine-opponents.html">Adversaires et trafic</a></li>
+<li><a href="engine-rendering.html">Rendu</a></li>
+<li><a href="engine-hud.html" aria-current="page">HUD et affichage de course</a></li>
+<li><a href="engine-audio.html">Pilote audio</a></li>
+<li><a href="engine-link.html">Jeu en lien</a></li>
+<li><a href="engine-career.html">Carrière, profil et sauvegarde</a></li>
+<li><a href="engine-front-end.html">Front end, titre et générique</a></li>
+<li><a href="engine-libraries.html">Bibliothèques</a></li>
 </ul>
 <h2>Assets</h2><ul>
-<li><a href="assets-models.html"><span>Modèles et textures</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="assets-tracks.html"><span>Circuits et cartes</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="assets-pictures.html"><span>Images et écrans</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="assets-text.html"><span>Polices et texte</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="assets-audio.html"><span>Musiques et effets</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="assets-animations.html"><span>Animations et film-titre</span><span class="st st-redige">rédigé</span></a></li>
+<li><a href="assets-models.html">Modèles et textures</a></li>
+<li><a href="assets-tracks.html">Circuits et cartes</a></li>
+<li><a href="assets-pictures.html">Images et écrans</a></li>
+<li><a href="assets-text.html">Polices et texte</a></li>
+<li><a href="assets-audio.html">Musiques et effets</a></li>
+<li><a href="assets-animations.html">Animations et film-titre</a></li>
 </ul>
 <h2>Décompilation</h2><ul>
-<li><a href="rebuild-and-modify.html"><span>Reconstruire et modifier</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="hidden-content.html"><span>Contenu caché et version augmentée</span><span class="st st-redige">rédigé</span></a></li>
-<li><a href="progress.html"><span>Progression</span><span class="st st-genere">généré</span></a></li>
+<li><a href="rebuild-and-modify.html">Reconstruire et modifier</a></li>
+<li><a href="hidden-content.html">Contenu caché et version augmentée</a></li>
+<li><a href="progress.html">Progression</a></li>
 </ul>
 </nav>
 <!-- /wiki:nav -->
 <main id="contenu">
 <div class="eyebrow">MOTEUR · AFFICHAGE DE COURSE</div>
 <h1>Le HUD et l'affichage de course</h1>
-<p class="intro">L'affichage posé sur une course est le groupe de sprites du monde : des éléments de 16 octets dont chacun montre une image de la course. Le mode de course choisit lesquels sont visibles et quels « dessinateurs » les remplissent. Tout ce qui est décrit ici est <span class="ev ev-match">apparié</span>.</p>
+<p class="intro">L'affichage posé sur une course est le groupe de sprites du monde : des éléments de 16 octets dont chacun montre une image de la course. Le mode de course choisit lesquels sont visibles et quels « dessinateurs » les remplissent. Tout ce qui est décrit ici est.</p>
 <div class="shots">
-<figure><img src="../screenshots/race_circuit_hud.png" alt="HUD de circuit : POS 4/4, LAP 1/1, TIME, BEST, compte-tours et vitesse"><figcaption>Circuit : place, tour, temps écoulé, record, compte-tours. <span class="ev ev-emu">capture émulateur</span></figcaption></figure>
-<figure><img src="../screenshots/race_drag_hud.png" alt="HUD de drag : barre de régime verticale, POS, TIME, BEST"><figcaption>Drag : la jauge verticale et le rapport. <span class="ev ev-emu">capture émulateur</span></figcaption></figure>
-<figure><img src="../screenshots/race_drag_130mph.png" alt="Course de drag lancée, vitesse affichée"><figcaption>Une course de drag lancée (capture <code>race_drag_130mph</code>). <span class="ev ev-emu">capture émulateur</span></figcaption></figure>
+<figure><img src="../screenshots/race_circuit_hud.png" alt="HUD de circuit : POS 4/4, LAP 1/1, TIME, BEST, compte-tours et vitesse"><figcaption>Circuit : place, tour, temps écoulé, record, compte-tours.</figcaption></figure>
+<figure><img src="../screenshots/race_drag_hud.png" alt="HUD de drag : barre de régime verticale, POS, TIME, BEST"><figcaption>Drag : la jauge verticale et le rapport.</figcaption></figure>
+<figure><img src="../screenshots/race_drag_130mph.png" alt="Course de drag lancée, vitesse affichée"><figcaption>Une course de drag lancée (capture <code>race_drag_130mph</code>).</figcaption></figure>
 </div>
 
 <h2 id="elements">Les éléments</h2>
@@ -66,20 +66,20 @@
 <tr><td>tour</td><td>le tour contre les tours de la course</td></tr>
 <tr><td>jauge, barre, unité</td><td>la jauge tourne son aiguille selon le régime (toutes les courses sauf le drag) ; la barre montre le nitro qui reste ; l'unité suit la langue ; un drag a en plus la chaleur du moteur (<code>hud_gauges.c</code>)</td></tr>
 </table>
-<p><strong>L'affichage calculé.</strong> <code>hud_model.py</code> refait chaque élément à partir de la voiture et de la course : vitesse, rapport, place, tour, jauge du moteur, aiguille du compte-tours, nitro, temps, points du drift. L'affichage est dessiné après le déplacement des voitures mais avant le calcul des places : la place et le tour montrés sont ceux de l'image précédente. Sur les 59 courses enregistrées, les 72 157 images relues sont toutes expliquées, sauf 2 qui montrent un état de la voiture qu'aucune lecture n'a saisi. Quelques lectures tombent au milieu du dessin, par exemple entre l'aiguille et son décalage horizontal, séparés par le calcul d'un sinus. <span class="ev ev-emu">observé (émulateur)</span></p>
+<p><strong>L'affichage calculé.</strong> <code>hud_model.py</code> refait chaque élément à partir de la voiture et de la course : vitesse, rapport, place, tour, jauge du moteur, aiguille du compte-tours, nitro, temps, points du drift. L'affichage est dessiné après le déplacement des voitures mais avant le calcul des places : la place et le tour montrés sont ceux de l'image précédente. Sur les 59 courses enregistrées, les 72 157 images relues sont toutes expliquées, sauf 2 qui montrent un état de la voiture qu'aucune lecture n'a saisi. Quelques lectures tombent au milieu du dessin, par exemple entre l'aiguille et son décalage horizontal, séparés par le calcul d'un sinus.</p>
 
 <h2 id="messages">Les messages</h2>
 <p>Six emplacements à <code>0x030061A0</code> montrent chacun un élément avec une image, clignotant avec le bit 2 du minuteur et décomptés à chaque trame. Seize messages par genre de course (emplacement, élément, image) sont rangés dans cinq tables choisies par les tests de course ; <code>RaceMessage_Get</code> (<code>hud_modes.c</code>) en rend un. Lancer un message copie son élément et son image dans son emplacement et règle le minuteur au temps demandé (au plus <code>0xF4</code> trames) avec les bits 1 et 2, par-dessus un message en cours ou seulement dans un emplacement libre ; l'arrêter efface le minuteur et cache l'élément. Les relais de <code>hud_gauges.c</code> ne lancent un message que pour le joueur.</p>
 <p>Le conseil de passage de rapport choisit les messages 13, 9 et 10 (voir <a href="engine-cars.html#boite">Voitures</a>).</p>
-<p><strong>Les messages calculés.</strong> <code>messages_model.py</code> suit les six emplacements image par image. En drag, chaque montée de rapport affiche l'un de trois conseils selon le régime : près du point de passage (à 199 tours près), en dessous ou au-dessus. Dans les autres courses, « mauvais sens » s'affiche après 24 images où la progression du joueur recule, et disparaît quand elle repart. Un message clignote : il est montré quatre images sur huit. Sur les 59 courses, les emplacements sont exacts à chaque lecture, et les 48 conseils des drags sont prédits. <span class="ev ev-emu">observé (émulateur)</span></p>
-<p><strong>Les fins de course.</strong> Aucune des 59 courses ne perd : six courses de plus les provoquent, en écrivant la mémoire ou en tenant une touche. Le temps limite d'un drift abaissé donne « temps écoulé » ; le chrono avancé à presque dix minutes donne la disqualification ; en drag, la touche R tenue empêche de monter les rapports, le moteur chauffe (message « moteur chaud » au-delà de 0x50000) puis casse ; une direction tenue jette la voiture contre un mur ou une autre voiture. Chaque fin force son message ; la chaleur est prédite image par image, et les emplacements sont exacts sur les 2 410 lectures. <span class="ev ev-emu">observé (émulateur)</span></p>
-<p><strong>Le drift à contresens.</strong> Un drift roulé à contresens est perdu : le panneau de demi-tour s'affiche après 25 images, puis la disqualification tombe quatre secondes plus tard. S'arrêter ne suffit pas tout de suite : le temps court tant que le panneau est affiché, et il faut environ une seconde sans reculer pour l'effacer. Et tant que la voiture disqualifiée continue à reculer, la sortie attend. Un circuit roulé à l'envers n'est jamais perdu, il ne montre que le panneau ; un drag ne montre rien. Le pilote de la sonde a fait demi-tour sur trois circuits, avec les seules touches. <span class="ev ev-emu">observé (émulateur)</span></p>
-<p><strong>De la fin à la sortie.</strong> <code>race_end_model.py</code> suit la suite. Une course perdue lance un délai de 0xC000, décompté du pas de chaque image (environ 46 images) ; à sa fin, le code de sortie passe à 1 et l'écran s'assombrit en huit images. L'arrivée ne passe pas par là : c'est la routine de la voiture du joueur, une image après la ligne, qui pose le code de sortie et lance le fondu ; la phase « arrivée » ne vient qu'une fois le fondu fini. La cadence de l'image (<code>gFrameRate</code>) se déduit du pas. Sur 65 courses, 74 632 lectures, aucune à part. <span class="ev ev-emu">observé (émulateur)</span></p>
+<p><strong>Les messages calculés.</strong> <code>messages_model.py</code> suit les six emplacements image par image. En drag, chaque montée de rapport affiche l'un de trois conseils selon le régime : près du point de passage (à 199 tours près), en dessous ou au-dessus. Dans les autres courses, « mauvais sens » s'affiche après 24 images où la progression du joueur recule, et disparaît quand elle repart. Un message clignote : il est montré quatre images sur huit. Sur les 59 courses, les emplacements sont exacts à chaque lecture, et les 48 conseils des drags sont prédits.</p>
+<p><strong>Les fins de course.</strong> Aucune des 59 courses ne perd : six courses de plus les provoquent, en écrivant la mémoire ou en tenant une touche. Le temps limite d'un drift abaissé donne « temps écoulé » ; le chrono avancé à presque dix minutes donne la disqualification ; en drag, la touche R tenue empêche de monter les rapports, le moteur chauffe (message « moteur chaud » au-delà de 0x50000) puis casse ; une direction tenue jette la voiture contre un mur ou une autre voiture. Chaque fin force son message ; la chaleur est prédite image par image, et les emplacements sont exacts sur les 2 410 lectures.</p>
+<p><strong>Le drift à contresens.</strong> Un drift roulé à contresens est perdu : le panneau de demi-tour s'affiche après 25 images, puis la disqualification tombe quatre secondes plus tard. S'arrêter ne suffit pas tout de suite : le temps court tant que le panneau est affiché, et il faut environ une seconde sans reculer pour l'effacer. Et tant que la voiture disqualifiée continue à reculer, la sortie attend. Un circuit roulé à l'envers n'est jamais perdu, il ne montre que le panneau ; un drag ne montre rien. Le pilote de la sonde a fait demi-tour sur trois circuits, avec les seules touches.</p>
+<p><strong>De la fin à la sortie.</strong> <code>race_end_model.py</code> suit la suite. Une course perdue lance un délai de 0xC000, décompté du pas de chaque image (environ 46 images) ; à sa fin, le code de sortie passe à 1 et l'écran s'assombrit en huit images. L'arrivée ne passe pas par là : c'est la routine de la voiture du joueur, une image après la ligne, qui pose le code de sortie et lance le fondu ; la phase « arrivée » ne vient qu'une fois le fondu fini. La cadence de l'image (<code>gFrameRate</code>) se déduit du pas. Sur 65 courses, 74 632 lectures, aucune à part.</p>
 
-<h2 id="points">Le score d'une course aux points <span class="ev ev-match">apparié</span></h2>
+<h2 id="points">Le score d'une course aux points</h2>
 <p>Le nombre à six chiffres de <code>0x03006384</code> est <code>gRaceScore</code>, le score d'un drift, la seule course aux points. Au départ, <code>Race_SetTimeLimit</code> fixe la limite de temps <code>0x03006368</code> (celle de l'épreuve de carrière, ou celle du circuit selon sa paire d'enregistrements, toujours 150, fois les tours de <code>0x030057C0</code>, fois 60, en centièmes de seconde : 1 min 30 par tour), remet le multiplicateur <code>0x0300636C</code> à 1 et efface le score, les points <code>0x03006378</code> et les drapeaux <code>0x03006364</code>.</p>
-<p>Une trame (<code>Drift_ScoreFrame</code>, <span class="ev ev-match">apparié</span>) compte des points pendant une glissade, commencée à plus de 5 degrés environ du cap et au-dessus d'une vitesse, selon le carré de la vitesse et l'angle, et monte le multiplicateur jusqu'à 5 selon les seuils de <code>rom:0x78C13C</code>. La même routine les encaisse (score += points × multiplicateur, au plus 999 999) au-delà de 9 999 ou à la fin du glissement ; <code>Drift_BankPoints</code> fait le même calcul à l'arrivée. On y voit un <code>if</code> aux deux branches identiques, dont la constante 1 500 reste chargée pour rien.</p>
-<h3 id="drift">Le drift, mesuré <span class="ev ev-emu">observé (émulateur)</span></h3>
+<p>Une trame (<code>Drift_ScoreFrame</code>) compte des points pendant une glissade, commencée à plus de 5 degrés environ du cap et au-dessus d'une vitesse, selon le carré de la vitesse et l'angle, et monte le multiplicateur jusqu'à 5 selon les seuils de <code>rom:0x78C13C</code>. La même routine les encaisse (score += points × multiplicateur, au plus 999 999) au-delà de 9 999 ou à la fin du glissement ; <code>Drift_BankPoints</code> fait le même calcul à l'arrivée. On y voit un <code>if</code> aux deux branches identiques, dont la constante 1 500 reste chargée pour rien.</p>
+<h3 id="drift">Le drift, mesuré</h3>
 <ul>
 <li><strong>Une glissade</strong> commence au-dessus de 55 km/h, pneus qui crissent, la voiture à plus de 5 degrés de son cap. Elle dure tant que la voiture tourne de plus de 1,4 degré par image ou crisse encore, puis un quart de seconde.</li>
 <li><strong>Les points d'une image</strong> croissent avec le carré de la vitesse rapportée à 43 km/h, avec l'angle en degrés et encore avec l'angle (jusqu'à 22,5 degrés), à la mesure de la durée de l'image.</li>
@@ -108,10 +108,10 @@
 
 <h2 id="fichiers-c">Fichiers C de ce sujet</h2>
 <!-- wiki:auto cfiles -->
-<p><strong>7</strong> fichier(s) C, <strong>5 676</strong> octets, <strong>49</strong> fonctions appariées sur ce sujet <span class="ev ev-match">apparié</span>. Chaque fichier se compile en octets identiques à la cartouche.</p><div class="scroll"><table><thead><tr><th>Fichier</th><th>Plage (bus)</th><th class="n">Octets</th><th class="n">Fonctions</th><th>Sujet</th></tr></thead><tbody><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/race_hud.c"><code>race_hud.c</code></a></td><td><code>0x08107EB0..0x08108300</code></td><td class="n">1 104</td><td class="n">5</td><td>the race display&#x27;s items by race mode</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/hud_items.c"><code>hud_items.c</code></a></td><td><code>0x08108300..0x081088A4</code></td><td class="n">1 444</td><td class="n">7</td><td>speed, place, score, timers, record, tachometer</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/hud_gauges.c"><code>hud_gauges.c</code></a></td><td><code>0x08108AEC..0x08108D6C</code></td><td class="n">640</td><td class="n">18</td><td>gear, gauges, lap, units, message relays</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/hud_modes.c"><code>hud_modes.c</code></a></td><td><code>0x08108D6C..0x08108FB8</code></td><td class="n">588</td><td class="n">10</td><td>one-item switches, two race kinds&#x27; sets, the message picker</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/race_messages.c"><code>race_messages.c</code></a></td><td><code>0x081088A4..0x08108AEC</code></td><td class="n">584</td><td class="n">4</td><td>the message slots: reset, each frame, stop, start</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/drift_score.c"><code>drift_score.c</code></a></td><td><code>0x08118D60..0x08119228</code></td><td class="n">1 224</td><td class="n">2</td><td>a points race&#x27;s time limit and counters set, and the frame that counts its drift points and banks them (<code>Drift_ScoreFrame</code>)</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/drift_bank.c"><code>drift_bank.c</code></a></td><td><code>0x08119228..0x08119284</code></td><td class="n">92</td><td class="n">3</td><td>the points banked, the multiplier reset, a routine answering 1</td></tr></tbody></table></div>
+<p><strong>7</strong> fichier(s) C, <strong>5 676</strong> octets, <strong>49</strong> fonctions appariées sur ce sujet. Chaque fichier se compile en octets identiques à la cartouche.</p><div class="scroll"><table><thead><tr><th>Fichier</th><th>Plage (bus)</th><th class="n">Octets</th><th class="n">Fonctions</th><th>Sujet</th></tr></thead><tbody><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/race_hud.c"><code>race_hud.c</code></a></td><td><code>0x08107EB0..0x08108300</code></td><td class="n">1 104</td><td class="n">5</td><td>the race display&#x27;s items by race mode</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/hud_items.c"><code>hud_items.c</code></a></td><td><code>0x08108300..0x081088A4</code></td><td class="n">1 444</td><td class="n">7</td><td>speed, place, score, timers, record, tachometer</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/hud_gauges.c"><code>hud_gauges.c</code></a></td><td><code>0x08108AEC..0x08108D6C</code></td><td class="n">640</td><td class="n">18</td><td>gear, gauges, lap, units, message relays</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/hud_modes.c"><code>hud_modes.c</code></a></td><td><code>0x08108D6C..0x08108FB8</code></td><td class="n">588</td><td class="n">10</td><td>one-item switches, two race kinds&#x27; sets, the message picker</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/race_messages.c"><code>race_messages.c</code></a></td><td><code>0x081088A4..0x08108AEC</code></td><td class="n">584</td><td class="n">4</td><td>the message slots: reset, each frame, stop, start</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/drift_score.c"><code>drift_score.c</code></a></td><td><code>0x08118D60..0x08119228</code></td><td class="n">1 224</td><td class="n">2</td><td>a points race&#x27;s time limit and counters set, and the frame that counts its drift points and banks them (<code>Drift_ScoreFrame</code>)</td></tr><tr><td><a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/src/game/drift_bank.c"><code>drift_bank.c</code></a></td><td><code>0x08119228..0x08119284</code></td><td class="n">92</td><td class="n">3</td><td>the points banked, the multiplier reset, a routine answering 1</td></tr></tbody></table></div>
 <!-- /wiki:auto cfiles -->
 
 <!-- wiki:auto footer -->
-<footer><p>Blocs générés par <code>scripts/build_wiki.py build</code> depuis output/code_map.json (carte du 2027-01-01 06:58 UTC), le journal de décompilation, STATUS.md et les manifestes d'assets. Le texte hors des blocs est rédigé à la main d'après <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a> et les specs ; en cas de désaccord, ces documents font foi.</p><p>Les images, sons et modèles sont extraits de la cartouche et restent locaux (dossiers non versionnés) ; voir <a href="index.html#regenerer">comment les régénérer</a>.</p></footer>
+<footer><p>Blocs générés par <code>scripts/build_wiki.py build</code> depuis output/code_map.json (carte du 2027-01-01 08:37 UTC), le journal de décompilation, STATUS.md et les manifestes d'assets. Le texte hors des blocs est rédigé à la main d'après <a href="https://github.com/sparklinghammer/nfsu2-gba/blob/main/docs/NFSU2_ENGINE.md">docs/NFSU2_ENGINE.md</a> et les specs ; en cas de désaccord, ces documents font foi.</p><p>Les images, sons et modèles sont extraits de la cartouche et restent locaux (dossiers non versionnés) ; voir <a href="index.html#regenerer">comment les régénérer</a>.</p></footer>
 <!-- /wiki:auto footer -->
 </main></div></body></html>

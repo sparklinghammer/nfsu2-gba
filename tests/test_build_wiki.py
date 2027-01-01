@@ -120,7 +120,6 @@ def make_project(root: Path) -> Path:
         "schema": build_wiki.SCHEMA,
         "languages": ["fr", "en"],
         "title": both("Wiki de test", "Test wiki"),
-        "statuses": {s: both(s + "-fr", s + "-en") for s in build_wiki.STATUSES},
         "music_labels": {"fr": {"0": "le module <code>0</code>"}, "en": {"0": "module <code>0</code>"}},
         "sections": [{"id": "a", "title": both("Accueil", "Home")}, {"id": "m", "title": both("Moteur", "Engine")},
                      {"id": "d", "title": both("Décomp", "Decomp")}],
